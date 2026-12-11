@@ -26,6 +26,11 @@
     <EmbeddedResource Remove="FinTrack.Tests/**" />
   </ItemGroup>
 
+  <!-- Build do CSS (Tailwind): arquivos de Node não vão pro publish. -->
+  <ItemGroup>
+    <Content Update="package.json;package-lock.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css" />
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map" />

@@ -1,0 +1,13 @@
+{
+  "name": "fintrack",
+  "private": true,
+  "description": "Build do CSS (Tailwind). O output.css fica versionado; só precisa rodar ao mudar classes.",
+  "scripts": {
+    "css:build": "tailwindcss -i ./Estilos/app.css -o ./wwwroot/css/output.css --minify",
+    "css:watch": "tailwindcss -i ./Estilos/app.css -o ./wwwroot/css/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

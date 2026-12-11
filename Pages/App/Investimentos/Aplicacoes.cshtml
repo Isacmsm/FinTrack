@@ -153,16 +153,16 @@
             var rendimento = Rendimento(item);
             var descricaoTaxa = DescreverTaxa(item);
         }
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-                <div class="fw-medium">
+                <div class="font-medium">
                     @TituloSubtipo(item.Subtipo)
                     @if (!string.IsNullOrWhiteSpace(item.Emissor))
                     {
-                        <span class="text-secondary">— @item.Emissor</span>
+                        <span class="text-slate-500">— @item.Emissor</span>
                     }
                 </div>
-                <div class="text-secondary small">
+                <div class="text-slate-500 text-sm">
                     @if (descricaoTaxa is not null)
                     {
                         <span>@descricaoTaxa</span>
@@ -181,15 +181,15 @@
                     }
                     @if (item.Status == "PENDING")
                     {
-                        <span class="badge text-bg-light border text-secondary ms-1">Em processamento</span>
+                        <span class="badge text-bg-light border text-slate-500 ml-1">Em processamento</span>
                     }
                 </div>
             </div>
-            <div class="text-end">
-                <div class="fw-semibold">@item.Saldo.ToString("C", culturaBr)</div>
+            <div class="text-right">
+                <div class="font-semibold">@item.Saldo.ToString("C", culturaBr)</div>
                 @if (item.ValorOriginal is decimal original && original > 0)
                 {
-                    <div class="small @(rendimento >= 0 ? "text-success" : "text-danger")">
+                    <div class="text-sm @(rendimento >= 0 ? "text-emerald-600" : "text-red-600")">
                         @(rendimento >= 0 ? "+ " : "")@rendimento.ToString("C", culturaBr) desde a aplicação
                     </div>
                 }
@@ -198,38 +198,38 @@
     </li>;
 }
 
-<h1 class="font-display fs-2 fw-bold text-dark mb-0">Aplicações</h1>
-<p class="text-secondary mt-1">Suas posições de investimento, sincronizadas via Meu Pluggy</p>
+<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Aplicações</h1>
+<p class="text-slate-500 mt-1">Suas posições de investimento, sincronizadas via Meu Pluggy</p>
 
 @if (Investimentos.Count > 0)
 {
-    <div class="card shadow-sm mt-3">
-        <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <span class="text-secondary">Patrimônio total em investimentos</span>
-            <span class="fs-4 fw-bold text-dark">@patrimonioTotal.ToString("C", culturaBr)</span>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body flex items-center justify-between flex-wrap gap-2">
+            <span class="text-slate-500">Patrimônio total em investimentos</span>
+            <span class="text-2xl font-bold text-slate-900">@patrimonioTotal.ToString("C", culturaBr)</span>
         </div>
     </div>
 }
 
-<div class="d-grid gap-3 mt-3">
+<div class="grid gap-4 mt-4">
     @foreach (var grupo in grupos)
     {
         var totalGrupo = grupo.Sum(i => i.Saldo);
 
         <div class="card shadow-sm">
             <div class="card-header bg-white">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-                    <span class="fw-semibold">@TituloTipo(grupo.Key)</span>
-                    <span class="fw-bold">@totalGrupo.ToString("C", culturaBr)</span>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="font-semibold">@TituloTipo(grupo.Key)</span>
+                    <span class="font-bold">@totalGrupo.ToString("C", culturaBr)</span>
                 </div>
-                <p class="text-secondary small mb-0 mt-1">@ExplicacaoTipo(grupo.Key)</p>
+                <p class="text-slate-500 text-sm mb-0 mt-1">@ExplicacaoTipo(grupo.Key)</p>
             </div>
 
             @if (grupo.Key == "FIXED_INCOME")
             {
                 var subgrupos = grupo.GroupBy(ChaveCondicao).OrderByDescending(sg => sg.Sum(i => i.Saldo));
 
-                <div class="px-3 py-2 small text-secondary border-bottom bg-light-subtle">
+                <div class="px-4 py-2 text-sm text-slate-500 border-b bg-slate-50">
                     A Pluggy não informa o nome da "caixinha" — separamos abaixo por condição de rendimento
                     (taxa/indexador), que se mantém igual dentro de uma mesma caixinha mesmo com o CDB sendo
                     renovado todo dia.
@@ -241,13 +241,13 @@
                         var (subtipo, condicao) = subgrupo.Key;
                         var qtd = subgrupo.Count();
 
-                        <details class="border-bottom" open="@(subgrupos.Count() == 1 ? "open" : null)">
-                            <summary class="px-3 py-2 d-flex align-items-center justify-content-between flex-wrap gap-2" style="cursor: pointer;">
+                        <details class="border-b" open="@(subgrupos.Count() == 1 ? "open" : null)">
+                            <summary class="px-4 py-2 flex items-center justify-between flex-wrap gap-2" style="cursor: pointer;">
                                 <span>
-                                    <span class="fw-medium">@(condicao ?? TituloSubtipo(subtipo))</span>
-                                    <span class="badge text-bg-light border text-secondary ms-1">@qtd posiç@(qtd == 1 ? "ão" : "ões")</span>
+                                    <span class="font-medium">@(condicao ?? TituloSubtipo(subtipo))</span>
+                                    <span class="badge text-bg-light border text-slate-500 ml-1">@qtd posiç@(qtd == 1 ? "ão" : "ões")</span>
                                 </span>
-                                <span class="fw-semibold">@totalSubgrupo.ToString("C", culturaBr)</span>
+                                <span class="font-semibold">@totalSubgrupo.ToString("C", culturaBr)</span>
                             </summary>
                             <ul class="list-group list-group-flush">
                                 @foreach (var inv in subgrupo.OrderBy(i => i.DataAplicacao))
@@ -274,7 +274,7 @@
     @if (Investimentos.Count == 0)
     {
         <div class="card shadow-sm">
-            <div class="card-body text-secondary small text-center py-4">
+            <div class="card-body text-slate-500 text-sm text-center py-6">
                 @if (TemSincronizacao)
                 {
                     <span>Nenhuma posição em aberto no momento — todas as aplicações sincronizadas já foram resgatadas.</span>
@@ -283,7 +283,7 @@
                 {
                     <span>
                         Nenhum investimento sincronizado ainda. Clique em Buscar/Atualizar em
-                        <a asp-page="/App/Configuracoes/Pluggy" class="text-decoration-none">Meu Pluggy</a> pra importar —
+                        <a asp-page="/App/Configuracoes/Pluggy" class="no-underline">Meu Pluggy</a> pra importar —
                         só funciona se o banco conectado também disponibilizar dados de investimento pra Pluggy.
                     </span>
                 }

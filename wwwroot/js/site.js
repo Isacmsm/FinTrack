@@ -1,7 +1,7 @@
 // Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 // for details on configuring this project to bundle and minify static web assets.
 
-// Exibe/esconde com a classe 'd-none' (Bootstrap). No Tailwind era 'hidden'.
+// Exibe/esconde com a classe 'd-none' (definida em Estilos/app.css).
 // Os campos de erro são selecionados por '.erro-input', uma classe semântica —
 // antes era '.text-red-500', que é classe de COR: se você mudasse a cor do
 // erro, o JS parava de achar os campos.

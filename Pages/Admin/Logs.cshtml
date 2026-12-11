@@ -25,43 +25,43 @@
     ViewData["Aba"] = "logs";
 }
 
-<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+<div class="flex items-center justify-between flex-wrap gap-2 mb-4">
     <div>
-        <h1 class="fs-4 fw-bold text-white mb-0">Log da aplicação</h1>
-        <p class="text-muted small mb-0">
+        <h1 class="text-2xl font-bold text-white mb-0">Log da aplicação</h1>
+        <p class="text-slate-500 text-sm mb-0">
             Um arquivo por dia, apagado depois de 15 dias. Erros inesperados dos handlers caem aqui com o
             stack trace inteiro. O que a Pluggy devolve <strong>não</strong> passa por aqui — fica em
-            <a href="/Admin/Pluggy" class="text-info">Pluggy</a>.
+            <a href="/Admin/Pluggy" class="text-sky-600">Pluggy</a>.
         </p>
     </div>
-    <div class="d-flex align-items-center gap-2">
-        <select id="seletorData" class="form-select form-select-sm bg-dark text-light border-secondary" style="width: auto;">
+    <div class="flex items-center gap-2">
+        <select id="seletorData" class="form-select form-select-sm bg-slate-900 text-slate-100 border-slate-600" style="width: auto;">
             @foreach (var d in Datas)
             {
                 <option value="@d">@d[6..8]/@d[4..6]/@d[..4]</option>
             }
         </select>
         <button class="btn btn-sm btn-outline-light" id="btnVer"><i class="bi bi-arrow-clockwise"></i></button>
-        <button class="btn btn-sm btn-outline-info" id="btnCopiar"><i class="bi bi-clipboard me-1"></i> Copiar</button>
+        <button class="btn btn-sm btn-outline-info" id="btnCopiar"><i class="bi bi-clipboard mr-1"></i> Copiar</button>
     </div>
 </div>
 
 @if (Datas.Count == 0)
 {
-    <div class="card card-admin p-4 text-center">
-        <p class="text-muted small mb-0">Nenhum arquivo de log em disco ainda.</p>
+    <div class="card card-admin p-6 text-center">
+        <p class="text-slate-500 text-sm mb-0">Nenhum arquivo de log em disco ainda.</p>
     </div>
 }
 else
 {
-    <div class="card card-admin p-3">
-        <div class="d-flex align-items-center gap-2 mb-3">
+    <div class="card card-admin p-4">
+        <div class="flex items-center gap-2 mb-4">
             <div class="input-group input-group-sm" style="max-width: 22rem;">
-                <span class="input-group-text bg-dark text-muted border-secondary"><i class="bi bi-funnel"></i></span>
-                <input type="text" id="filtro" class="form-control bg-dark text-light border-secondary"
+                <span class="input-group-text bg-slate-900 text-slate-500 border-slate-600"><i class="bi bi-funnel"></i></span>
+                <input type="text" id="filtro" class="form-control bg-slate-900 text-slate-100 border-slate-600"
                        placeholder="filtrar linhas (ex.: ERR, Pluggy, /App/)">
             </div>
-            <span class="small text-muted" id="contadorLinhas"></span>
+            <span class="text-sm text-slate-500" id="contadorLinhas"></span>
         </div>
 
         <pre class="log-viewer texto-corrido mb-0" id="conteudo">Carregando…</pre>
@@ -118,7 +118,7 @@ else
                 var botao = this;
                 navigator.clipboard.writeText($('#conteudo').text()).then(function () {
                     var antes = botao.innerHTML;
-                    botao.innerHTML = '<i class="bi bi-check2 me-1"></i> Copiado';
+                    botao.innerHTML = '<i class="bi bi-check2 mr-1"></i> Copiado';
                     setTimeout(function () { botao.innerHTML = antes; }, 1500);
                 });
             });

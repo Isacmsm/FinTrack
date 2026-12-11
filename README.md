@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet" alt=".NET 10" />
   <img src="https://img.shields.io/badge/EF%20Core-10-512BD4?logo=dotnet" alt="EF Core 10" />
   <img src="https://img.shields.io/badge/SQL%20Server-2025%20(Docker)-CC2927?logo=microsoftsqlserver" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap" alt="Bootstrap 5.3" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss" alt="Tailwind CSS 4" />
   <img src="https://img.shields.io/badge/jQuery-3.x-0769AD?logo=jquery" alt="jQuery" />
   <img src="https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow" alt="Status" />
 </p>
@@ -33,12 +33,13 @@ O projeto também serve como laboratório de estudo para a transição do **.NET
 | **Banco de dados** | SQL Server 2025 (Docker) |
 | **Acesso a dados** | Entity Framework Core 10 · Migrations |
 | **Autenticação** | Sessão + `IPasswordHasher` (PBKDF2). Sem ASP.NET Identity |
-| **Front-end** | Bootstrap 5.3 (CDN) · jQuery · AJAX |
+| **Front-end** | Tailwind CSS 4 · JS do Bootstrap 5.3 (só modal, collapse e dropdown) · jQuery · AJAX |
 | **Fontes** | Outfit (títulos) · Plus Jakarta Sans (corpo) |
 | **Paleta** | Tons de verde/esmeralda |
 
-> O projeto **não tem passo de build de front-end**: o Bootstrap vem por CDN, então não há `npm`,
-> `node_modules` nem CSS compilado. Rodar é `dotnet run`.
+> O CSS compilado (`wwwroot/css/output.css`) fica no repositório, então rodar continua sendo só
+> `dotnet run`. O Node só é necessário ao mexer em classes: `npm install` uma vez e depois
+> `npm run css:build` (ou `npm run css:watch`). A entrada é `Estilos/app.css`.
 
 ---
 
@@ -53,7 +54,7 @@ O projeto também serve como laboratório de estudo para a transição do **.NET
 | **Registro de usuário** | Criação de conta com validação de nome, e-mail e senha |
 | **Hash de senha** | `IPasswordHasher` (PBKDF2, salt por usuário). Contas antigas em texto puro são convertidas automaticamente no primeiro login |
 | **Verificação de sessão** | `VerificaSessaoFilter` protege toda a pasta `/App`, redirecionando quem não está logado |
-| **Layout autenticado** | Header + sidebar com 6 grupos de menu colapsáveis e dropdown de perfil, via componentes do Bootstrap (sem JS próprio) |
+| **Layout autenticado** | Header + sidebar com 6 grupos de menu colapsáveis e dropdown de perfil, via o JS do Bootstrap (sem JS próprio) |
 | **Layout de Acesso** | Layout compartilhado para login/registro com glass-morphism e animações |
 | **EF Core + Migrations** | DbContext e entidades mapeadas para as 6 tabelas; schema versionado em migrations |
 | **Validação em C#** | Classe `Validador`, que acumula erros e devolve um por campo |

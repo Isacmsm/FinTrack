@@ -36,6 +36,12 @@ public partial class FinTrackDbContext : DbContext
 
     public virtual DbSet<PluggyConta> PluggyContas { get; set; }
 
+    public virtual DbSet<Caixinha> Caixinhas { get; set; }
+
+    public virtual DbSet<PlanoLancamento> PlanoLancamentos { get; set; }
+
+    public virtual DbSet<PlanejamentoConfig> PlanejamentoConfigs { get; set; }
+
     public virtual DbSet<Orcamento> Orcamentos { get; set; }
 
     public virtual DbSet<MetaInvestimento> Metas { get; set; }
@@ -279,6 +285,62 @@ public partial class FinTrackDbContext : DbContext
                 .HasForeignKey(d => d.IdUser)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_PluggyConta_Usuario");
+        });
+
+        // Planejamento de meses futuros (página App/Planejamento).
+        modelBuilder.Entity<Caixinha>(entity =>
+        {
+            entity.ToTable("Caixinha");
+
+            entity.Property(e => e.Nome)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.SaldoAtual).HasColumnType("money");
+            entity.Property(e => e.AporteMensal).HasColumnType("money");
+            entity.Property(e => e.ValorMeta).HasColumnType("money");
+            entity.Property(e => e.DataAlvo).HasColumnType("date");
+            entity.Property(e => e.CriadoEm).HasColumnType("datetime");
+
+            entity.HasIndex(e => e.IdUser);
+
+            entity.HasOne<Usuario>().WithMany()
+                .HasForeignKey(d => d.IdUser)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_Caixinha_Usuario");
+        });
+
+        modelBuilder.Entity<PlanoLancamento>(entity =>
+        {
+            entity.ToTable("PlanoLancamento");
+
+            entity.Property(e => e.Mes).HasColumnType("date");
+            entity.Property(e => e.Descricao)
+                .HasMaxLength(150)
+                .IsUnicode(false);
+            entity.Property(e => e.Valor).HasColumnType("money");
+            entity.Property(e => e.CriadoEm).HasColumnType("datetime");
+
+            entity.HasIndex(e => new { e.IdUser, e.Mes });
+
+            entity.HasOne<Usuario>().WithMany()
+                .HasForeignKey(d => d.IdUser)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_PlanoLancamento_Usuario");
+        });
+
+        modelBuilder.Entity<PlanejamentoConfig>(entity =>
+        {
+            entity.ToTable("PlanejamentoConfig");
+
+            entity.HasKey(e => e.IdUser);
+            entity.Property(e => e.IdUser).ValueGeneratedNever();
+            entity.Property(e => e.TetoGastosMensal).HasColumnType("money");
+            entity.Property(e => e.AtualizadoEm).HasColumnType("datetime");
+
+            entity.HasOne<Usuario>().WithOne()
+                .HasForeignKey<PlanejamentoConfig>(d => d.IdUser)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_PlanejamentoConfig_Usuario");
         });
 
         modelBuilder.Entity<PluggyFaturaPagamento>(entity =>

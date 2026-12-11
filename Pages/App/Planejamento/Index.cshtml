@@ -1,0 +1,845 @@
+@page
+@using System.Globalization
+@using Microsoft.AspNetCore.Http
+@using FinTrack.Data
+@using FinTrack.Models
+@using Microsoft.EntityFrameworkCore
+@inject FinTrackDbContext Db
+@functions {
+
+    public ResultadoPlanejamento Resultado { get; set; } = new();
+    public List<Caixinha> Caixinhas { get; set; } = [];
+    public List<PlanoLancamento> Lancamentos { get; set; } = [];
+    public decimal Teto { get; set; }
+    public decimal SaldoInicial { get; set; }
+    public bool TemContaCorrente { get; set; }
+    public decimal TotalOrcamentoDespesas { get; set; }
+    public int Meses { get; set; } = 6;
+
+    public class TetoRequest
+    {
+        public decimal? Valor { get; set; }
+    }
+
+    public class CaixinhaRequest
+    {
+        public int? Id { get; set; }
+        public string Nome { get; set; } = "";
+        public decimal? SaldoAtual { get; set; }
+        public decimal? AporteMensal { get; set; }
+        public decimal? ValorMeta { get; set; }
+        public string? DataAlvo { get; set; }
+    }
+
+    public class LancamentoRequest
+    {
+        public int? Id { get; set; }
+        public string? Mes { get; set; }
+        public string Descricao { get; set; } = "";
+        public decimal? Valor { get; set; }
+        public bool Despesa { get; set; } = true;
+    }
+
+    public class ExcluirRequest
+    {
+        public int Id { get; set; }
+    }
+
+    private int IdUserAtual => HttpContext.Session.GetInt32("IdUser")!.Value;
+
+    public async Task OnGetAsync(int? meses)
+    {
+        var idUser = IdUserAtual;
+        Meses = meses is 3 or 6 or 12 ? meses.Value : 6;
+
+        var hoje = DateTime.Today;
+        var inicioMes = new DateTime(hoje.Year, hoje.Month, 1);
+
+        // Salário, aluguel, assinaturas: o que se repete vem de Recorrentes.
+        var recorrentes = await Db.Recorrentes
+            .Include(r => r.IdCategoriaNavigation)
+            .Where(r => r.IdUser == idUser && r.Ativo)
+            .ToListAsync();
+
+        // Faturas: mesmo cálculo das páginas Cartões e Faturas, então os
+        // valores batem com o que aparece lá (inclusive parcelas futuras).
+        var faturasPluggy = await Db.PluggyFaturas.Where(f => f.IdUser == idUser).ToListAsync();
+        var transacoesCartao = await Db.Transacoes
+            .Include(t => t.IdCategoriaNavigation)
+            .Where(t => t.IdUser == idUser && t.ContaTipo == "CREDIT")
+            .ToListAsync();
+        var pagamentos = await Db.PluggyFaturaPagamentos.Where(p => p.IdUser == idUser).ToListAsync();
+        var contas = await Db.PluggyContas.Where(c => c.IdUser == idUser).ToListAsync();
+        var limiteUsadoPorConta = contas
+            .Where(c => c.Tipo == "CREDIT")
+            .ToDictionary(c => c.ContaPluggyId, c => c.Saldo);
+        var faturas = FaturaCalculadora.Calcular(faturasPluggy, transacoesCartao, pagamentos, hoje, limiteUsadoPorConta);
+
+        // Ponto de partida: dinheiro nas contas correntes na última sincronização.
+        var correntes = contas.Where(c => c.Tipo == "BANK").ToList();
+        TemContaCorrente = correntes.Count > 0;
+        SaldoInicial = correntes.Sum(c => c.Saldo);
+
+        Teto = await Db.PlanejamentoConfigs
+            .Where(c => c.IdUser == idUser)
+            .Select(c => c.TetoGastosMensal)
+            .FirstOrDefaultAsync();
+
+        TotalOrcamentoDespesas = await Db.Orcamentos
+            .Where(o => o.IdUser == idUser && o.IdCategoriaNavigation.Tipo)
+            .SumAsync(o => (decimal?)o.Valor) ?? 0;
+
+        Lancamentos = await Db.PlanoLancamentos
+            .Where(l => l.IdUser == idUser && l.Mes >= inicioMes)
+            .OrderBy(l => l.Mes)
+            .ThenBy(l => l.Descricao)
+            .ToListAsync();
+
+        Caixinhas = await Db.Caixinhas
+            .Where(c => c.IdUser == idUser && c.Ativa)
+            .OrderBy(c => c.Nome)
+            .ToListAsync();
+
+        Resultado = PlanejamentoCalculadora.Calcular(new EntradaPlanejamento
+        {
+            Hoje = hoje,
+            Meses = Meses,
+            SaldoInicial = SaldoInicial,
+            TetoGastosMensal = Teto,
+            Recorrentes = recorrentes
+                .Select(r => new RecorrentePlano(r.Descricao, r.Valor, r.IdCategoriaNavigation.Tipo, r.DiaVencimento))
+                .ToList(),
+            Faturas = PlanejamentoCalculadora.FaturasEmAberto(faturas),
+            Lancamentos = Lancamentos
+                .Select(l => new LancamentoPlano(l.Mes, l.Descricao, l.Valor, l.Despesa))
+                .ToList(),
+            Caixinhas = Caixinhas
+                .Select(c => new CaixinhaPlano(c.Id, c.Nome, c.SaldoAtual, c.AporteMensal, c.ValorMeta, c.DataAlvo))
+                .ToList()
+        });
+    }
+
+    public Task<IActionResult> OnPostSalvarTetoAsync([FromBody] TetoRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+
+            new Validador()
+                .Exigir(request.Valor is >= 0, "valor", "Informe um valor (pode ser zero)")
+                .LancarSeInvalido();
+
+            var config = await Db.PlanejamentoConfigs.FirstOrDefaultAsync(c => c.IdUser == idUser);
+            if (config is null)
+            {
+                config = new PlanejamentoConfig { IdUser = idUser };
+                Db.PlanejamentoConfigs.Add(config);
+            }
+
+            config.TetoGastosMensal = request.Valor!.Value;
+            config.AtualizadoEm = DateTime.Now;
+
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
+    }
+
+    public Task<IActionResult> OnPostSalvarCaixinhaAsync([FromBody] CaixinhaRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+            var nome = request.Nome?.Trim() ?? "";
+            var dataAlvoValida = string.IsNullOrWhiteSpace(request.DataAlvo)
+                || DateTime.TryParseExact(request.DataAlvo, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
+
+            new Validador()
+                .Exigir(!string.IsNullOrWhiteSpace(nome), "nome", "Informe o nome da caixinha")
+                .Exigir(request.SaldoAtual is null or >= 0, "saldoAtual", "O valor guardado não pode ser negativo")
+                .Exigir(request.AporteMensal is >= 0, "aporteMensal", "Informe quanto quer guardar por mês (pode ser zero)")
+                .Exigir(request.ValorMeta is null or > 0, "valorMeta", "A meta precisa ser maior que zero")
+                .Exigir(dataAlvoValida, "dataAlvo", "Mês inválido")
+                .Exigir(string.IsNullOrWhiteSpace(request.DataAlvo) || request.ValorMeta is > 0, "valorMeta", "Pra usar um prazo, informe a meta")
+                .LancarSeInvalido();
+
+            DateTime? dataAlvo = string.IsNullOrWhiteSpace(request.DataAlvo)
+                ? null
+                : DateTime.ParseExact(request.DataAlvo, "yyyy-MM", CultureInfo.InvariantCulture);
+
+            Caixinha caixinha;
+            if (request.Id is int id)
+            {
+                caixinha = await Db.Caixinhas.FirstOrDefaultAsync(c => c.Id == id && c.IdUser == idUser)
+                    ?? throw new ErroDeNegocioException("Caixinha não encontrada");
+            }
+            else
+            {
+                caixinha = new Caixinha { IdUser = idUser, CriadoEm = DateTime.Now, Ativa = true };
+                Db.Caixinhas.Add(caixinha);
+            }
+
+            caixinha.Nome = nome;
+            caixinha.SaldoAtual = request.SaldoAtual ?? 0;
+            caixinha.AporteMensal = request.AporteMensal!.Value;
+            caixinha.ValorMeta = request.ValorMeta;
+            caixinha.DataAlvo = dataAlvo;
+
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
+    }
+
+    public Task<IActionResult> OnPostExcluirCaixinhaAsync([FromBody] ExcluirRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+            var caixinha = await Db.Caixinhas.FirstOrDefaultAsync(c => c.Id == request.Id && c.IdUser == idUser)
+                ?? throw new ErroDeNegocioException("Caixinha não encontrada");
+
+            Db.Caixinhas.Remove(caixinha);
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
+    }
+
+    public Task<IActionResult> OnPostSalvarLancamentoAsync([FromBody] LancamentoRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+            var descricao = request.Descricao?.Trim() ?? "";
+            var mesValido = DateTime.TryParseExact(request.Mes ?? "", "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var mes);
+
+            new Validador()
+                .Exigir(!string.IsNullOrWhiteSpace(descricao), "descricao", "Informe a descrição")
+                .Exigir(request.Valor is > 0, "valor", "Informe um valor maior que zero")
+                .Exigir(mesValido, "mes", "Informe o mês")
+                .LancarSeInvalido();
+
+            PlanoLancamento lancamento;
+            if (request.Id is int id)
+            {
+                lancamento = await Db.PlanoLancamentos.FirstOrDefaultAsync(l => l.Id == id && l.IdUser == idUser)
+                    ?? throw new ErroDeNegocioException("Lançamento não encontrado");
+            }
+            else
+            {
+                lancamento = new PlanoLancamento { IdUser = idUser, CriadoEm = DateTime.Now };
+                Db.PlanoLancamentos.Add(lancamento);
+            }
+
+            lancamento.Mes = new DateTime(mes.Year, mes.Month, 1);
+            lancamento.Descricao = descricao;
+            lancamento.Valor = request.Valor!.Value;
+            lancamento.Despesa = request.Despesa;
+
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
+    }
+
+    public Task<IActionResult> OnPostExcluirLancamentoAsync([FromBody] ExcluirRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+            var lancamento = await Db.PlanoLancamentos.FirstOrDefaultAsync(l => l.Id == request.Id && l.IdUser == idUser)
+                ?? throw new ErroDeNegocioException("Lançamento não encontrado");
+
+            Db.PlanoLancamentos.Remove(lancamento);
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
+    }
+}
+@{
+    ViewData["Title"] = "Planejamento";
+    var culturaBr = new CultureInfo("pt-BR");
+    string NomeMes(DateTime m) => m.ToString("MMM/yyyy", culturaBr);
+    string Dinheiro(decimal v) => v.ToString("C", culturaBr);
+
+    var meses = Resultado.Meses;
+    var mesesInteiros = meses.Where(m => !m.Parcial).ToList();
+    var sobraMedia = mesesInteiros.Count > 0 ? mesesInteiros.Average(m => m.Sobra) : 0;
+    var maisApertado = meses.Count > 0 ? meses.MinBy(m => m.SaldoFinal) : null;
+    var primeiroNegativo = meses.FirstOrDefault(m => m.SaldoFinal < 0);
+}
+
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+    <div>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Planejamento</h1>
+        <p class="text-slate-500 mt-1 mb-0">Como ficam os próximos meses com o que você já tem marcado</p>
+    </div>
+    <div class="flex items-center gap-2">
+        @foreach (var opcao in new[] { 3, 6, 12 })
+        {
+            <a href="?meses=@opcao" class="btn btn-sm @(Meses == opcao ? "btn-primary" : "btn-outline-secondary")">@opcao meses</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-6">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Saldo em conta hoje</p>
+                <p class="text-2xl font-bold text-slate-900 mb-0">@Dinheiro(SaldoInicial)</p>
+                @if (!TemContaCorrente)
+                {
+                    <p class="text-xs text-slate-500 mt-1 mb-0">Sincronize o Meu Pluggy pra trazer o saldo das contas.</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Sobra média por mês</p>
+                <p class="text-2xl font-bold @(sobraMedia >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@Dinheiro(sobraMedia)</p>
+                <p class="text-xs text-slate-500 mt-1 mb-0">Sem contar o mês atual</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Mês mais apertado</p>
+                @if (maisApertado is not null)
+                {
+                    <p class="text-2xl font-bold @(maisApertado.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600") mb-0">@Dinheiro(maisApertado.SaldoFinal)</p>
+                    <p class="text-xs text-slate-500 mt-1 mb-0">Saldo no fim de @NomeMes(maisApertado.Mes)</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <div class="flex items-start justify-between gap-2">
+                    <p class="text-slate-500 text-sm mb-1">Teto de gastos por mês</p>
+                    <button type="button" class="btn btn-sm btn-link p-0" onclick="abrirModalTeto()">Alterar</button>
+                </div>
+                <p class="text-2xl font-bold text-slate-900 mb-0">@Dinheiro(Teto)</p>
+                <p class="text-xs text-slate-500 mt-1 mb-0">Mercado, lazer, compras: o que não é fixo</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+
+@if (primeiroNegativo is not null)
+{
+    <div class="alert alert-warning">
+        Em <strong>@NomeMes(primeiroNegativo.Mes)</strong> o dinheiro não fecha: o saldo termina em
+        <strong>@Dinheiro(primeiroNegativo.SaldoFinal)</strong>. Dá pra ajustar o teto, os aportes das caixinhas
+        ou adiar algum lançamento planejado.
+    </div>
+}
+@if (Teto == 0)
+{
+    <div class="alert alert-secondary text-sm">
+        Você ainda não definiu um teto de gastos, então a projeção considera que nada além do que é fixo vai ser gasto.
+        @if (TotalOrcamentoDespesas > 0)
+        {
+            <span>Suas metas de despesa no Orçamento somam @Dinheiro(TotalOrcamentoDespesas).</span>
+        }
+        <button type="button" class="btn btn-sm btn-link p-0 align-baseline" onclick="abrirModalTeto()">Definir teto</button>
+    </div>
+}
+
+<!-- ============ PROJEÇÃO ============ -->
+<div class="card shadow-sm mb-6">
+    <div class="card-header bg-white flex items-center justify-between flex-wrap gap-2">
+        <span class="font-semibold">Mês a mês</span>
+        <span class="text-xs text-slate-500">
+            Entradas e despesas fixas vêm de <a asp-page="/App/ControleFinanceiro/Recorrentes">Recorrentes</a>;
+            faturas, do cartão sincronizado.
+        </span>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mês</th>
+                    <th class="text-right">Entradas</th>
+                    <th class="text-right">Faturas</th>
+                    <th class="text-right">Fixas</th>
+                    <th class="text-right">Planejadas</th>
+                    <th class="text-right">Caixinhas</th>
+                    <th class="text-right">Teto</th>
+                    <th class="text-right">Sobra</th>
+                    <th class="text-right">Saldo no fim</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in meses)
+                {
+                    <tr>
+                        <td class="whitespace-nowrap">
+                            <span class="font-medium capitalize">@NomeMes(m.Mes)</span>
+                            @if (m.Parcial)
+                            {
+                                <span class="badge text-bg-light ml-1">a partir de hoje</span>
+                            }
+                        </td>
+                        <td class="text-right text-emerald-600">@Dinheiro(m.TotalEntradas)</td>
+                        <td class="text-right">@Dinheiro(m.TotalFaturas)</td>
+                        <td class="text-right">@Dinheiro(m.TotalFixas)</td>
+                        <td class="text-right">@Dinheiro(m.TotalPlanejadas)</td>
+                        <td class="text-right">@Dinheiro(m.TotalCaixinhas)</td>
+                        <td class="text-right">@Dinheiro(m.Teto)</td>
+                        <td class="text-right font-semibold @(m.Sobra >= 0 ? "text-emerald-600" : "text-red-600")">@Dinheiro(m.Sobra)</td>
+                        <td class="text-right font-semibold @(m.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600")">@Dinheiro(m.SaldoFinal)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">
+        <details>
+            <summary class="text-sm font-medium text-slate-600">Ver o que entra em cada mês</summary>
+            <div class="grid gap-4 mt-4 sm:grid-cols-2 xl:grid-cols-3">
+                @foreach (var m in meses)
+                {
+                    <div class="rounded-xl border border-slate-200 p-4">
+                        <p class="font-semibold capitalize mb-2">@NomeMes(m.Mes)</p>
+                        @foreach (var (titulo, itens, cor) in new[]
+                        {
+                            ("Entradas", m.Entradas, "text-emerald-600"),
+                            ("Faturas", m.Faturas, "text-slate-700"),
+                            ("Fixas", m.Fixas, "text-slate-700"),
+                            ("Planejadas", m.Planejadas, "text-slate-700"),
+                            ("Caixinhas", m.Caixinhas, "text-slate-700")
+                        })
+                        {
+                            if (itens.Count == 0) continue;
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-2 mb-1">@titulo</p>
+                            <ul class="list-none pl-0 mb-0 text-sm">
+                                @foreach (var item in itens)
+                                {
+                                    <li class="flex justify-between gap-2"><span class="truncate">@item.Descricao</span><span class="@cor whitespace-nowrap">@Dinheiro(item.Valor)</span></li>
+                                }
+                            </ul>
+                        }
+                        @if (m.Teto > 0)
+                        {
+                            <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mt-2 mb-1">Teto de gastos</p>
+                            <p class="text-sm flex justify-between mb-0"><span>@(m.Parcial ? "Proporcional aos dias que faltam" : "Gastos do mês")</span><span>@Dinheiro(m.Teto)</span></p>
+                        }
+                    </div>
+                }
+            </div>
+        </details>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- ============ CAIXINHAS ============ -->
+    <div class="col-lg-7">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white flex items-center justify-between">
+                <span class="font-semibold">Caixinhas e objetivos</span>
+                <button type="button" class="btn btn-sm btn-primary" onclick="abrirModalCaixinha()">+ Nova caixinha</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Caixinha</th>
+                            <th class="text-right">Guardado</th>
+                            <th class="text-right">Por mês</th>
+                            <th>Previsão</th>
+                            <th class="text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in Resultado.Caixinhas)
+                        {
+                            var c = Caixinhas.First(x => x.Id == p.Id);
+                            <tr>
+                                <td>
+                                    <span class="font-medium">@p.Nome</span>
+                                    @if (p.ValorMeta is { } meta)
+                                    {
+                                        var pct = Math.Min(100, Math.Round(p.SaldoAtual / meta * 100));
+                                        <div class="progress mt-1" style="height: 6px;">
+                                            <div class="progress-bar" style="width: @pct.ToString(CultureInfo.InvariantCulture)%;"></div>
+                                        </div>
+                                        <span class="text-xs text-slate-500">Meta @Dinheiro(meta)@(p.DataAlvo is { } alvo ? $" até {NomeMes(alvo)}" : "")</span>
+                                    }
+                                </td>
+                                <td class="text-right">@Dinheiro(p.SaldoAtual)</td>
+                                <td class="text-right">@Dinheiro(p.AporteMensal)</td>
+                                <td class="text-sm">
+                                    @if (p.ValorMeta is null)
+                                    {
+                                        <span class="text-slate-500">Sem meta: @Dinheiro(p.SaldoNoFim) no fim do período</span>
+                                    }
+                                    else if (p.MetaJaAtingida)
+                                    {
+                                        <span class="badge text-bg-success">Meta atingida</span>
+                                    }
+                                    else if (p.MesAtingeMeta is { } atinge)
+                                    {
+                                        <span>Chega em <strong class="capitalize">@NomeMes(atinge)</strong></span>
+                                        @if (p.ChegaNoPrazo == false && p.AporteNecessario is { } necessario)
+                                        {
+                                            <div class="text-xs text-amber-600">Pra chegar no prazo: @Dinheiro(necessario)/mês</div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-slate-500">Sem aporte mensal, não chega</span>
+                                        @if (p.AporteNecessario is { } necessario)
+                                        {
+                                            <div class="text-xs text-amber-600">Pra chegar no prazo: @Dinheiro(necessario)/mês</div>
+                                        }
+                                    }
+                                </td>
+                                <td class="text-right whitespace-nowrap">
+                                    <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-caixinha"
+                                            data-id="@c.Id"
+                                            data-nome="@c.Nome"
+                                            data-saldo="@c.SaldoAtual.ToString(CultureInfo.InvariantCulture)"
+                                            data-aporte="@c.AporteMensal.ToString(CultureInfo.InvariantCulture)"
+                                            data-meta="@(c.ValorMeta?.ToString(CultureInfo.InvariantCulture) ?? "")"
+                                            data-alvo="@(c.DataAlvo?.ToString("yyyy-MM") ?? "")">Editar</button>
+                                    <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-caixinha" data-id="@c.Id">Excluir</button>
+                                </td>
+                            </tr>
+                        }
+                        @if (Caixinhas.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-slate-500 py-6">
+                                    Nenhuma caixinha ainda. Crie uma pra reserva de emergência, viagem ou o que quiser juntar.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ LANÇAMENTOS PLANEJADOS ============ -->
+    <div class="col-lg-5">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white flex items-center justify-between">
+                <span class="font-semibold">Entradas e saídas de um mês só</span>
+                <button type="button" class="btn btn-sm btn-primary" onclick="abrirModalLancamento()">+ Novo</button>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var l in Lancamentos)
+                {
+                    <li class="list-group-item flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-medium truncate">@l.Descricao</div>
+                            <div class="text-xs text-slate-500 capitalize">@NomeMes(l.Mes)</div>
+                        </div>
+                        <div class="flex items-center gap-4 whitespace-nowrap">
+                            <span class="font-semibold @(l.Despesa ? "text-red-600" : "text-emerald-600")">@(l.Despesa ? "- " : "+ ")@Dinheiro(l.Valor)</span>
+                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-lancamento"
+                                    data-id="@l.Id"
+                                    data-mes="@l.Mes.ToString("yyyy-MM")"
+                                    data-descricao="@l.Descricao"
+                                    data-valor="@l.Valor.ToString(CultureInfo.InvariantCulture)"
+                                    data-despesa="@l.Despesa.ToString().ToLowerInvariant()">Editar</button>
+                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-lancamento" data-id="@l.Id">Excluir</button>
+                        </div>
+                    </li>
+                }
+                @if (Lancamentos.Count == 0)
+                {
+                    <li class="list-group-item text-center text-slate-500 text-sm py-6">
+                        13º, férias, IPVA, uma viagem: o que só acontece num mês.
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: teto -->
+<div class="modal fade" id="modalTeto" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @Html.AntiForgeryToken()
+            <div class="modal-header">
+                <h5 class="modal-title">Teto de gastos por mês</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-sm text-slate-500">
+                    Quanto você pretende gastar por mês com o que não é fixo: mercado, lazer, delivery, compras.
+                    Despesas fixas ficam em Recorrentes.
+                </p>
+                <label for="tetoValor" class="form-label">Valor</label>
+                <input type="number" step="0.01" min="0" id="tetoValor" class="form-control" value="@Teto.ToString(CultureInfo.InvariantCulture)" />
+                <span class="erro-input text-red-600 text-sm d-none" id="erroValor"></span>
+                @if (TotalOrcamentoDespesas > 0)
+                {
+                    <button type="button" class="btn btn-sm btn-link p-0 mt-2" onclick="$('#tetoValor').val('@TotalOrcamentoDespesas.ToString(CultureInfo.InvariantCulture)')">
+                        Usar o total das metas de despesa do Orçamento (@Dinheiro(TotalOrcamentoDespesas))
+                    </button>
+                }
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnSalvarTeto" onclick="salvarTeto()">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: caixinha -->
+<div class="modal fade" id="modalCaixinha" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalCaixinha">Nova caixinha</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="caixinhaId" />
+
+                <div class="mb-4">
+                    <label for="caixinhaNome" class="form-label">Nome</label>
+                    <input type="text" id="caixinhaNome" class="form-control" placeholder="Ex.: Reserva de emergência" />
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <label for="caixinhaSaldo" class="form-label">Já guardado</label>
+                        <input type="number" step="0.01" min="0" id="caixinhaSaldo" class="form-control" placeholder="0,00" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroSaldoAtual"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="caixinhaAporte" class="form-label">Guardar por mês</label>
+                        <input type="number" step="0.01" min="0" id="caixinhaAporte" class="form-control" placeholder="0,00" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroAporteMensal"></span>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label for="caixinhaMeta" class="form-label">Meta (opcional)</label>
+                        <input type="number" step="0.01" min="0" id="caixinhaMeta" class="form-control" placeholder="0,00" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorMeta"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="caixinhaAlvo" class="form-label">Até quando (opcional)</label>
+                        <input type="month" id="caixinhaAlvo" class="form-control" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroDataAlvo"></span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 mt-2 mb-0">Quando a meta é atingida, a projeção para de guardar dinheiro nela.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnSalvarCaixinha" onclick="salvarCaixinha()">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: lançamento planejado -->
+<div class="modal fade" id="modalLancamento" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalLancamento">Nova entrada ou saída</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="lancamentoId" />
+
+                <div class="mb-4">
+                    <label class="form-label block">Tipo</label>
+                    <div class="btn-group w-full" role="group">
+                        <input type="radio" class="btn-check" name="lancamentoTipo" id="lancamentoSaida" value="true" autocomplete="off" checked>
+                        <label class="btn btn-outline-danger" for="lancamentoSaida">Saída</label>
+
+                        <input type="radio" class="btn-check" name="lancamentoTipo" id="lancamentoEntrada" value="false" autocomplete="off">
+                        <label class="btn btn-outline-success" for="lancamentoEntrada">Entrada</label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="lancamentoDescricao" class="form-label">Descrição</label>
+                    <input type="text" id="lancamentoDescricao" class="form-control" placeholder="Ex.: IPVA" />
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroDescricao"></span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label for="lancamentoMes" class="form-label">Mês</label>
+                        <input type="month" id="lancamentoMes" class="form-control" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroMes"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="lancamentoValor" class="form-label">Valor</label>
+                        <input type="number" step="0.01" min="0" id="lancamentoValor" class="form-control" placeholder="0,00" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorLancamento"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnSalvarLancamento" onclick="salvarLancamento()">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const modalTeto = new bootstrap.Modal(document.getElementById('modalTeto'));
+        const modalCaixinha = new bootstrap.Modal(document.getElementById('modalCaixinha'));
+        const modalLancamento = new bootstrap.Modal(document.getElementById('modalLancamento'));
+
+        function token() {
+            return $('input[name="__RequestVerificationToken"]').first().val();
+        }
+
+        function numero(seletor) {
+            const v = $(seletor).val();
+            return v === '' || v == null ? null : parseFloat(v);
+        }
+
+        function limparErrosPlanejamento() {
+            $('.erro-input').addClass('d-none').text('');
+            $('#erroGeral').addClass('d-none').text('');
+        }
+
+        // Mesmo formato que o site.js lê (errosInput + mensagem). Alguns nomes
+        // de campo se repetem entre os modais, então a busca fica dentro do
+        // modal aberto.
+        function mostrarErrosEm(prefixoModal, xhr, mapa) {
+            const resp = xhr.responseJSON;
+            if (xhr.status === 400 && resp) {
+                (resp.errosInput || []).forEach(function (erro) {
+                    const nome = erro.nomeInput;
+                    const id = (mapa && mapa[nome]) || ('erro' + nome.charAt(0).toUpperCase() + nome.slice(1));
+                    $(prefixoModal + ' #' + id).text(erro.mensagem).removeClass('d-none');
+                });
+                if (resp.mensagem) alert(resp.mensagem);
+            } else {
+                alert('Erro ao conectar. Tente novamente.');
+            }
+        }
+
+        function postar(handler, dados, botao, aoErrar) {
+            if (botao) $(botao).prop('disabled', true);
+            $.ajax({
+                url: '/App/Planejamento?handler=' + handler,
+                type: 'POST',
+                contentType: 'application/json',
+                headers: { 'RequestVerificationToken': token() },
+                data: JSON.stringify(dados),
+                success: function () { window.location.reload(); },
+                error: function (xhr) {
+                    if (botao) $(botao).prop('disabled', false);
+                    aoErrar(xhr);
+                }
+            });
+        }
+
+        // ---- Teto ----
+        function abrirModalTeto() {
+            limparErrosPlanejamento();
+            modalTeto.show();
+        }
+
+        function salvarTeto() {
+            limparErrosPlanejamento();
+            postar('SalvarTeto', { valor: numero('#tetoValor') }, '#btnSalvarTeto',
+                function (xhr) { mostrarErrosEm('#modalTeto', xhr); });
+        }
+
+        // ---- Caixinhas ----
+        function abrirModalCaixinha(c) {
+            limparErrosPlanejamento();
+            c = c || {};
+            $('#tituloModalCaixinha').text(c.id ? 'Editar caixinha' : 'Nova caixinha');
+            $('#caixinhaId').val(c.id || '');
+            $('#caixinhaNome').val(c.nome || '');
+            $('#caixinhaSaldo').val(c.saldo ?? '');
+            $('#caixinhaAporte').val(c.aporte ?? '');
+            $('#caixinhaMeta').val(c.meta ?? '');
+            $('#caixinhaAlvo').val(c.alvo || '');
+            modalCaixinha.show();
+        }
+
+        $(document).on('click', '.btn-editar-caixinha', function () {
+            const b = $(this);
+            abrirModalCaixinha({
+                id: b.data('id'), nome: b.data('nome'), saldo: b.data('saldo'),
+                aporte: b.data('aporte'), meta: b.data('meta'), alvo: b.data('alvo')
+            });
+        });
+
+        $(document).on('click', '.btn-excluir-caixinha', function () {
+            if (!confirm('Excluir esta caixinha do planejamento?')) return;
+            postar('ExcluirCaixinha', { id: $(this).data('id') }, null,
+                function () { alert('Erro ao excluir a caixinha.'); });
+        });
+
+        function salvarCaixinha() {
+            limparErrosPlanejamento();
+            const id = $('#caixinhaId').val();
+            postar('SalvarCaixinha', {
+                id: id ? parseInt(id) : null,
+                nome: $('#caixinhaNome').val(),
+                saldoAtual: numero('#caixinhaSaldo'),
+                aporteMensal: numero('#caixinhaAporte'),
+                valorMeta: numero('#caixinhaMeta'),
+                dataAlvo: $('#caixinhaAlvo').val() || null
+            }, '#btnSalvarCaixinha', function (xhr) { mostrarErrosEm('#modalCaixinha', xhr); });
+        }
+
+        // ---- Lançamentos de um mês ----
+        function abrirModalLancamento(l) {
+            limparErrosPlanejamento();
+            l = l || {};
+            $('#tituloModalLancamento').text(l.id ? 'Editar entrada ou saída' : 'Nova entrada ou saída');
+            $('#lancamentoId').val(l.id || '');
+            $('#lancamentoDescricao').val(l.descricao || '');
+            $('#lancamentoMes').val(l.mes || '');
+            $('#lancamentoValor').val(l.valor ?? '');
+            $(l.despesa === false ? '#lancamentoEntrada' : '#lancamentoSaida').prop('checked', true);
+            modalLancamento.show();
+        }
+
+        $(document).on('click', '.btn-editar-lancamento', function () {
+            const b = $(this);
+            abrirModalLancamento({
+                id: b.data('id'), mes: b.data('mes'), descricao: b.data('descricao'),
+                valor: b.data('valor'), despesa: !(b.data('despesa') === false || b.data('despesa') === 'false')
+            });
+        });
+
+        $(document).on('click', '.btn-excluir-lancamento', function () {
+            if (!confirm('Excluir este lançamento planejado?')) return;
+            postar('ExcluirLancamento', { id: $(this).data('id') }, null,
+                function () { alert('Erro ao excluir o lançamento.'); });
+        });
+
+        function salvarLancamento() {
+            limparErrosPlanejamento();
+            const id = $('#lancamentoId').val();
+            postar('SalvarLancamento', {
+                id: id ? parseInt(id) : null,
+                mes: $('#lancamentoMes').val() || null,
+                descricao: $('#lancamentoDescricao').val(),
+                valor: numero('#lancamentoValor'),
+                despesa: $('#lancamentoSaida').is(':checked')
+            }, '#btnSalvarLancamento', function (xhr) {
+                mostrarErrosEm('#modalLancamento', xhr, { valor: 'erroValorLancamento' });
+            });
+        }
+    </script>
+}

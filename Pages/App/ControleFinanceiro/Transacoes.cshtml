@@ -210,39 +210,39 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
     <div>
-        <h1 class="font-display fs-2 fw-bold text-dark mb-0">Transações</h1>
-        <p class="text-secondary mt-1 mb-0">Suas receitas e despesas do mês</p>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Transações</h1>
+        <p class="text-slate-500 mt-1 mb-0">Suas receitas e despesas do mês</p>
     </div>
-    <div class="d-flex align-items-center gap-2">
+    <div class="flex items-center gap-2">
         <input type="month" class="form-control" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
-        <button type="button" class="btn btn-primary text-nowrap" onclick="abrirModalNova()">+ Nova transação</button>
+        <button type="button" class="btn btn-primary whitespace-nowrap" onclick="abrirModalNova()">+ Nova transação</button>
     </div>
 </div>
 
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-6">
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Receitas no mês</p>
-                <p class="fs-4 fw-bold text-success mb-0">@TotalReceitas.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-1">Receitas no mês</p>
+                <p class="text-2xl font-bold text-emerald-600 mb-0">@TotalReceitas.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Despesas no mês</p>
-                <p class="fs-4 fw-bold text-danger mb-0">@TotalDespesas.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-1">Despesas no mês</p>
+                <p class="text-2xl font-bold text-red-600 mb-0">@TotalDespesas.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-md-4">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Saldo do mês</p>
-                <p class="fs-4 fw-bold @((TotalReceitas - TotalDespesas) >= 0 ? "text-success" : "text-danger") mb-0">
+                <p class="text-slate-500 text-sm mb-1">Saldo do mês</p>
+                <p class="text-2xl font-bold @((TotalReceitas - TotalDespesas) >= 0 ? "text-emerald-600" : "text-red-600") mb-0">
                     @((TotalReceitas - TotalDespesas).ToString("C", culturaBr))
                 </p>
             </div>
@@ -250,7 +250,7 @@
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-3 small d-none" id="erroGeral"></div>
+<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
 
 <div class="card shadow-sm">
     <div class="table-responsive">
@@ -260,8 +260,8 @@
                     <th>Data</th>
                     <th>Descrição</th>
                     <th>Categoria</th>
-                    <th class="text-end">Valor</th>
-                    <th class="text-end">Ações</th>
+                    <th class="text-right">Valor</th>
+                    <th class="text-right">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -272,15 +272,15 @@
                         <td>@transacao.Data.ToString("dd/MM/yyyy")</td>
                         <td>@transacao.Desc</td>
                         <td>@transacao.IdCategoriaNavigation.Nome</td>
-                        <td class="text-end @(despesa ? "text-danger" : "text-success") fw-semibold">
+                        <td class="text-right @(despesa ? "text-red-600" : "text-emerald-600") font-semibold">
                             @((despesa ? "- " : "+ "))@transacao.Valor.ToString("C", culturaBr)
                             @if (transacao.MoedaOriginalCodigo is not null)
                             {
-                                <div class="small text-secondary fw-normal">@transacao.MoedaOriginalCodigo @transacao.ValorMoedaOriginal?.ToString("N2", culturaBr)</div>
+                                <div class="text-sm text-slate-500 font-normal">@transacao.MoedaOriginalCodigo @transacao.ValorMoedaOriginal?.ToString("N2", culturaBr)</div>
                             }
                         </td>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-sm btn-link text-secondary p-0 me-2 btn-editar-transacao"
+                        <td class="text-right">
+                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-transacao"
                                     data-id="@transacao.Id"
                                     data-descricao="@transacao.Desc"
                                     data-valor="@transacao.Valor.ToString(CultureInfo.InvariantCulture)"
@@ -288,14 +288,14 @@
                                     data-categoria="@transacao.IdCategoria"
                                     data-chave="@ChavesComercio[transacao.Id]"
                                     data-qtd-outras="@(ContagemPorChaveComercio[ChavesComercio[transacao.Id]] - 1)">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-excluir-transacao" data-id="@transacao.Id">Excluir</button>
+                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-transacao" data-id="@transacao.Id">Excluir</button>
                         </td>
                     </tr>
                 }
                 @if (Transacoes.Count == 0)
                 {
                     <tr>
-                        <td colspan="5" class="text-center text-secondary py-4">Nenhuma transação neste mês</td>
+                        <td colspan="5" class="text-center text-slate-500 py-6">Nenhuma transação neste mês</td>
                     </tr>
                 }
             </tbody>
@@ -315,22 +315,22 @@
             <div class="modal-body">
                 <input type="hidden" id="transacaoId" />
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="transacaoDescricao" class="form-label">Descrição</label>
                     <input type="text" id="transacaoDescricao" class="form-control" placeholder="Ex.: Supermercado" />
-                    <span class="erro-input text-danger small d-none" id="erroDescricao"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroDescricao"></span>
                 </div>
 
-                <div class="row g-3 mb-3">
+                <div class="row g-3 mb-4">
                     <div class="col-6">
                         <label for="transacaoValor" class="form-label">Valor</label>
                         <input type="number" step="0.01" min="0" id="transacaoValor" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-danger small d-none" id="erroValor"></span>
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroValor"></span>
                     </div>
                     <div class="col-6">
                         <label for="transacaoData" class="form-label">Data</label>
                         <input type="date" id="transacaoData" class="form-control" />
-                        <span class="erro-input text-danger small d-none" id="erroData"></span>
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroData"></span>
                     </div>
                 </div>
 
@@ -352,26 +352,26 @@
                             }
                         </optgroup>
                     </select>
-                    <span class="erro-input text-danger small d-none" id="erroCategoria"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroCategoria"></span>
                 </div>
 
-                <div class="mb-3 d-none" id="blocoNovaCategoria">
+                <div class="mb-4 d-none" id="blocoNovaCategoria">
                     <label for="novaCategoriaNome" class="form-label">Nome da nova categoria</label>
                     <input type="text" id="novaCategoriaNome" class="form-control" placeholder="Ex.: Delivery" />
                     <div class="form-check form-check-inline mt-2">
                         <input class="form-check-input" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoDespesa" value="despesa" checked>
-                        <label class="form-check-label small" for="novaCategoriaTipoDespesa">Despesa</label>
+                        <label class="form-check-label text-sm" for="novaCategoriaTipoDespesa">Despesa</label>
                     </div>
                     <div class="form-check form-check-inline">
                         <input class="form-check-input" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoReceita" value="receita">
-                        <label class="form-check-label small" for="novaCategoriaTipoReceita">Receita</label>
+                        <label class="form-check-label text-sm" for="novaCategoriaTipoReceita">Receita</label>
                     </div>
                 </div>
 
                 <div class="mb-2 d-none" id="blocoAplicarTodas">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="aplicarTodasComercio">
-                        <label class="form-check-label small" for="aplicarTodasComercio">
+                        <label class="form-check-label text-sm" for="aplicarTodasComercio">
                             Aplicar esta categoria às outras <strong id="qtdOutrasComercio"></strong> transações de "<strong id="chaveComercioTexto"></strong>" (todos os meses)
                         </label>
                     </div>

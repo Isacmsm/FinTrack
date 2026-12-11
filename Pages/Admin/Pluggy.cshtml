@@ -76,11 +76,11 @@
     ViewData["Aba"] = "pluggy";
 }
 
-<div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
+<div class="flex items-start justify-between flex-wrap gap-2 mb-4">
     <div>
-        <h1 class="fs-4 fw-bold text-white mb-0">Dados da Pluggy</h1>
-        <p class="text-white small mb-0" style="max-width: 60rem;">
-            <strong class="text-warning">Dado bancário real.</strong>
+        <h1 class="text-2xl font-bold text-white mb-0">Dados da Pluggy</h1>
+        <p class="text-white text-sm mb-0" style="max-width: 60rem;">
+            <strong class="text-amber-600">Dado bancário real.</strong>
             Guarda só a <strong>última</strong> sincronização de cada usuário — a busca nova apaga a anterior,
             e nada disso passa pelo log da aplicação nem fica em memória.
             Cada busca grava pares <span class="badge text-bg-warning">BRUTO</span> (o que a Pluggy devolveu,
@@ -92,8 +92,8 @@
 
 @if (Usuarios.Count == 0)
 {
-    <div class="card card-admin p-4 text-center">
-        <p class="text-muted small mb-0">
+    <div class="card card-admin p-6 text-center">
+        <p class="text-slate-500 text-sm mb-0">
             Nenhum log ainda — peça pra alguém rodar um "Buscar" em Meu Pluggy pra gerar.
         </p>
     </div>
@@ -102,22 +102,22 @@ else
 {
     <div class="row g-3">
         <div class="col-lg-3">
-            <div class="card card-admin p-3">
-                <h2 class="fs-6 fw-semibold mb-3"><i class="bi bi-people me-1"></i> Usuários</h2>
+            <div class="card card-admin p-4">
+                <h2 class="text-base font-semibold mb-4"><i class="bi bi-people mr-1"></i> Usuários</h2>
                 <div class="list-group list-group-flush">
                     @foreach (var usuario in Usuarios)
                     {
                         var ativo = usuario.IdUser == IdSelecionado;
                         <a href="/Admin/Pluggy?u=@usuario.IdUser"
-                           class="list-group-item list-group-item-action bg-transparent border-secondary border-opacity-25 @(ativo ? "text-white fw-semibold" : "text-muted")">
-                            <div class="d-flex justify-content-between align-items-center">
+                           class="list-group-item list-group-item-action bg-transparent border-slate-500/25 @(ativo ? "text-white font-semibold" : "text-slate-500")">
+                            <div class="flex justify-between items-center">
                                 <span>@usuario.Nome</span>
                                 @if (ativo)
                                 {
-                                    <i class="bi bi-caret-right-fill text-info"></i>
+                                    <i class="bi bi-caret-right-fill text-sky-600"></i>
                                 }
                             </div>
-                            <div class="small text-muted">
+                            <div class="text-sm text-slate-500">
                                 @Fuso.Curto(usuario.ModificadoEm) · @Tamanho((int)usuario.Bytes)
                             </div>
                         </a>
@@ -127,14 +127,14 @@ else
         </div>
 
         <div class="col-lg-9">
-            <div class="card card-admin p-3">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
-                    <h2 class="fs-6 fw-semibold mb-0">
-                        <i class="bi bi-bank me-1"></i>
+            <div class="card card-admin p-4">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                    <h2 class="text-base font-semibold mb-0">
+                        <i class="bi bi-bank mr-1"></i>
                         Última busca de @(Usuarios.First(x => x.IdUser == IdSelecionado).Nome)
-                        <span class="badge text-bg-secondary ms-1">@Eventos.Count eventos</span>
+                        <span class="badge text-bg-secondary ml-1">@Eventos.Count eventos</span>
                     </h2>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="flex items-center gap-2">
                         <div class="btn-group btn-group-sm" role="group">
                             <input type="radio" class="btn-check" name="filtroTipo" id="tipoTodos" value="" checked>
                             <label class="btn btn-outline-light" for="tipoTodos">Todos</label>
@@ -146,37 +146,37 @@ else
                             <label class="btn btn-outline-success" for="tipoSalvo">SALVO</label>
                         </div>
                         <a class="btn btn-sm btn-outline-info" href="/Admin/Pluggy?handler=Baixar&u=@IdSelecionado">
-                            <i class="bi bi-download me-1"></i> Baixar tudo
+                            <i class="bi bi-download mr-1"></i> Baixar tudo
                         </a>
                     </div>
                 </div>
 
                 @if (Eventos.Count == 0)
                 {
-                    <p class="text-muted small mb-0">Arquivo vazio ou sendo escrito neste momento.</p>
+                    <p class="text-slate-500 text-sm mb-0">Arquivo vazio ou sendo escrito neste momento.</p>
                 }
 
-                <div class="d-grid gap-2" id="listaEventos">
+                <div class="grid gap-2" id="listaEventos">
                     @foreach (var evento in Eventos)
                     {
-                        <details class="evento border border-secondary border-opacity-25 rounded"
+                        <details class="evento border border-slate-500/25 rounded-md"
                                  data-tipo="@evento.Tipo" data-indice="@evento.Indice">
-                            <summary class="px-3 py-2 d-flex align-items-center gap-2 flex-wrap" style="cursor: pointer;">
+                            <summary class="px-4 py-2 flex items-center gap-2 flex-wrap" style="cursor: pointer;">
                                 <span class="badge @ClasseDoTipo(evento.Tipo)">@evento.Tipo</span>
-                                <span class="fw-semibold">@evento.Operacao</span>
-                                <code class="text-info small">@evento.Chave</code>
-                                <span class="ms-auto small text-muted">
+                                <span class="font-semibold">@evento.Operacao</span>
+                                <code class="text-sky-600 text-sm">@evento.Chave</code>
+                                <span class="ml-auto text-sm text-slate-500">
                                     @Fuso.ParaLocal(evento.Momento).ToString("HH:mm:ss") · @Tamanho(evento.Bytes)
                                 </span>
                             </summary>
-                            <div class="px-3 pb-3">
+                            <div class="px-4 pb-4">
                                 @if (evento.Nota is { Length: > 0 })
                                 {
-                                    <p class="small text-muted border-start border-secondary ps-2 mb-2">@evento.Nota</p>
+                                    <p class="text-sm text-slate-500 border-l border-slate-600 pl-2 mb-2">@evento.Nota</p>
                                 }
-                                <div class="d-flex justify-content-end mb-1">
+                                <div class="flex justify-end mb-1">
                                     <button class="btn btn-sm btn-outline-light btn-copiar" type="button">
-                                        <i class="bi bi-clipboard me-1"></i> Copiar JSON
+                                        <i class="bi bi-clipboard mr-1"></i> Copiar JSON
                                     </button>
                                 </div>
                                 <pre class="log-viewer mb-0 conteudo">Abrindo…</pre>
@@ -231,7 +231,7 @@ else
                 var txt = $(this).closest('details').find('.conteudo').text();
                 navigator.clipboard.writeText(txt).then(function () {
                     var antes = botao.innerHTML;
-                    botao.innerHTML = '<i class="bi bi-check2 me-1"></i> Copiado';
+                    botao.innerHTML = '<i class="bi bi-check2 mr-1"></i> Copiado';
                     setTimeout(function () { botao.innerHTML = antes; }, 1500);
                 });
             });

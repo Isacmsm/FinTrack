@@ -157,60 +157,60 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
     <div>
-        <h1 class="font-display fs-2 fw-bold text-dark mb-0">Metas</h1>
-        <p class="text-secondary mt-1 mb-0">Progresso puxado direto do saldo sincronizado em Aplicações</p>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Metas</h1>
+        <p class="text-slate-500 mt-1 mb-0">Progresso puxado direto do saldo sincronizado em Aplicações</p>
     </div>
-    <button type="button" class="btn btn-primary text-nowrap" onclick="abrirModalNovo()">+ Nova meta</button>
+    <button type="button" class="btn btn-primary whitespace-nowrap" onclick="abrirModalNovo()">+ Nova meta</button>
 </div>
 
 @if (!TemSincronizacao)
 {
-    <div class="alert alert-warning py-2 px-3 small">
+    <div class="alert alert-warning py-2 px-4 text-sm">
         Nenhum investimento sincronizado ainda. Conecte uma conta em
         <a href="/App/Configuracoes/Pluggy">Configurações &gt; Pluggy</a> pra que o progresso das metas seja calculado.
     </div>
 }
 
-<div class="alert alert-danger py-2 px-3 small d-none" id="erroGeral"></div>
+<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
 
 <div class="row g-3">
     @foreach (var meta in Metas)
     {
         <div class="col-md-6 col-xl-4">
-            <div class="card shadow-sm h-100">
+            <div class="card shadow-sm h-full">
                 <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="flex justify-between items-start mb-2">
                         <div>
-                            <h6 class="fw-semibold mb-0">@meta.Nome</h6>
+                            <h6 class="font-semibold mb-0">@meta.Nome</h6>
                             @if (meta.TipoScope is not null)
                             {
-                                <span class="text-secondary small">@(TituloTipo.GetValueOrDefault(meta.TipoScope, meta.TipoScope))</span>
+                                <span class="text-slate-500 text-sm">@(TituloTipo.GetValueOrDefault(meta.TipoScope, meta.TipoScope))</span>
                             }
                             else
                             {
-                                <span class="text-secondary small">Todos os investimentos</span>
+                                <span class="text-slate-500 text-sm">Todos os investimentos</span>
                             }
                         </div>
                         <div>
-                            <button type="button" class="btn btn-sm btn-link text-secondary p-0 me-2 btn-editar-meta"
+                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-meta"
                                     data-id="@meta.Id"
                                     data-nome="@meta.Nome"
                                     data-valor-alvo="@meta.ValorAlvo.ToString(CultureInfo.InvariantCulture)"
                                     data-data-alvo="@(meta.DataAlvo?.ToString("yyyy-MM-dd"))"
                                     data-tipo-scope="@meta.TipoScope">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-excluir-meta" data-id="@meta.Id">Excluir</button>
+                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-meta" data-id="@meta.Id">Excluir</button>
                         </div>
                     </div>
 
                     <div class="progress mb-2" style="height: 8px;">
-                        <div class="progress-bar @(meta.Atingida ? "bg-success" : "bg-primary")" style="width: @meta.Percentual%;"></div>
+                        <div class="progress-bar @(meta.Atingida ? "bg-emerald-500" : "bg-emerald-600")" style="width: @meta.Percentual%;"></div>
                     </div>
 
-                    <div class="d-flex justify-content-between small mb-1">
-                        <span class="fw-semibold">@meta.SaldoAtual.ToString("C", culturaBr)</span>
-                        <span class="text-secondary">de @meta.ValorAlvo.ToString("C", culturaBr)</span>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-semibold">@meta.SaldoAtual.ToString("C", culturaBr)</span>
+                        <span class="text-slate-500">de @meta.ValorAlvo.ToString("C", culturaBr)</span>
                     </div>
 
                     @if (meta.Atingida)
@@ -219,17 +219,17 @@
                     }
                     else if (meta.DataAlvo is null)
                     {
-                        <span class="text-secondary small">Sem prazo definido</span>
+                        <span class="text-slate-500 text-sm">Sem prazo definido</span>
                     }
                     else if (meta.PrazoVencido)
                     {
-                        <span class="text-danger small">Prazo vencido em @meta.DataAlvo.Value.ToString("dd/MM/yyyy")</span>
+                        <span class="text-red-600 text-sm">Prazo vencido em @meta.DataAlvo.Value.ToString("dd/MM/yyyy")</span>
                     }
                     else
                     {
-                        <span class="text-secondary small">
+                        <span class="text-slate-500 text-sm">
                             Faltam @meta.MesesRestantes mês(es) — aporte de
-                            <strong class="text-dark">@meta.AporteMensalNecessario!.Value.ToString("C", culturaBr)/mês</strong>
+                            <strong class="text-slate-900">@meta.AporteMensalNecessario!.Value.ToString("C", culturaBr)/mês</strong>
                             até @meta.DataAlvo.Value.ToString("dd/MM/yyyy")
                         </span>
                     }
@@ -241,7 +241,7 @@
     {
         <div class="col-12">
             <div class="card shadow-sm">
-                <div class="card-body text-center text-secondary py-4">Nenhuma meta cadastrada</div>
+                <div class="card-body text-center text-slate-500 py-6">Nenhuma meta cadastrada</div>
             </div>
         </div>
     }
@@ -259,26 +259,26 @@
             <div class="modal-body">
                 <input type="hidden" id="metaId" />
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="metaNome" class="form-label">Nome</label>
                     <input type="text" id="metaNome" class="form-control" placeholder="Ex.: Reserva de emergência" />
-                    <span class="erro-input text-danger small d-none" id="erroNome"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
                 </div>
 
-                <div class="row g-3 mb-3">
+                <div class="row g-3 mb-4">
                     <div class="col-6">
                         <label for="metaValorAlvo" class="form-label">Valor alvo</label>
                         <input type="number" step="0.01" min="0" id="metaValorAlvo" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-danger small d-none" id="erroValorAlvo"></span>
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorAlvo"></span>
                     </div>
                     <div class="col-6">
                         <label for="metaDataAlvo" class="form-label">Prazo (opcional)</label>
                         <input type="date" id="metaDataAlvo" class="form-control" />
-                        <span class="erro-input text-danger small d-none" id="erroDataAlvo"></span>
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroDataAlvo"></span>
                     </div>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="metaTipoScope" class="form-label">Considerar apenas (opcional)</label>
                     <select id="metaTipoScope" class="form-select">
                         <option value="">Todos os investimentos</option>

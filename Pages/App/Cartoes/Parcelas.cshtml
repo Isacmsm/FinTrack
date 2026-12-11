@@ -91,19 +91,19 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<h1 class="font-display fs-2 fw-bold text-dark mb-0">Parcelas</h1>
-<p class="text-secondary mt-1">Compras parceladas no cartão de crédito</p>
+<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Parcelas</h1>
+<p class="text-slate-500 mt-1">Compras parceladas no cartão de crédito</p>
 
-<div class="card shadow-sm mt-3">
-    <div class="card-header bg-white fw-semibold">Em andamento</div>
+<div class="card shadow-sm mt-4">
+    <div class="card-header bg-white font-semibold">Em andamento</div>
     <ul class="list-group list-group-flush">
         @foreach (var compra in EmAndamento)
         {
             <li class="list-group-item">
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="flex justify-between items-center">
                     <div>
-                        <div class="fw-medium">@compra.Descricao</div>
-                        <div class="text-secondary small">
+                        <div class="font-medium">@compra.Descricao</div>
+                        <div class="text-slate-500 text-sm">
                             @compra.ContaNome · Parcela @compra.ParcelaAtual de @compra.ParcelaTotal
                             @if (compra.DataCompra is DateTime dataCompra)
                             {
@@ -111,11 +111,11 @@
                             }
                         </div>
                     </div>
-                    <div class="text-end">
-                        <div class="fw-semibold">@compra.ValorParcela.ToString("C", culturaBr)/mês</div>
+                    <div class="text-right">
+                        <div class="font-semibold">@compra.ValorParcela.ToString("C", culturaBr)/mês</div>
                         @if (compra.ValorTotalCompra is decimal total)
                         {
-                            <div class="text-secondary small">Total: @total.ToString("C", culturaBr)</div>
+                            <div class="text-slate-500 text-sm">Total: @total.ToString("C", culturaBr)</div>
                         }
                     </div>
                 </div>
@@ -126,30 +126,30 @@
         }
         @if (EmAndamento.Count == 0 && ConectorSemDadosDeParcelamento)
         {
-            <li class="list-group-item text-secondary small">
+            <li class="list-group-item text-slate-500 text-sm">
                 Seu conector de cartão não devolve dado de parcelamento por transação — não é que não haja compra parcelada, é que a Pluggy não expõe isso pra essa conexão.
             </li>
         }
         else if (EmAndamento.Count == 0)
         {
-            <li class="list-group-item text-secondary small">Nenhuma compra parcelada em andamento</li>
+            <li class="list-group-item text-slate-500 text-sm">Nenhuma compra parcelada em andamento</li>
         }
     </ul>
 </div>
 
 @if (Quitadas.Count > 0)
 {
-    <div class="card shadow-sm mt-4">
-        <div class="card-header bg-white fw-semibold">Quitadas recentemente</div>
+    <div class="card shadow-sm mt-6">
+        <div class="card-header bg-white font-semibold">Quitadas recentemente</div>
         <ul class="list-group list-group-flush">
             @foreach (var compra in Quitadas)
             {
-                <li class="list-group-item d-flex justify-content-between align-items-center text-secondary">
+                <li class="list-group-item flex justify-between items-center text-slate-500">
                     <div>
-                        <span class="fw-medium">@compra.Descricao</span>
-                        <span class="small"> · @compra.ContaNome · @compra.ParcelaTotal parcela(s)</span>
+                        <span class="font-medium">@compra.Descricao</span>
+                        <span class="text-sm"> · @compra.ContaNome · @compra.ParcelaTotal parcela(s)</span>
                     </div>
-                    <span class="small">@((compra.ValorTotalCompra ?? compra.ValorParcela * compra.ParcelaTotal).ToString("C", culturaBr))</span>
+                    <span class="text-sm">@((compra.ValorTotalCompra ?? compra.ValorParcela * compra.ParcelaTotal).ToString("C", culturaBr))</span>
                 </li>
             }
         </ul>

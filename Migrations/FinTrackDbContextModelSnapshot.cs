@@ -41,6 +41,48 @@ namespace FinTrack.Migrations
                     b.ToTable("Banco", (string)null);
                 });
 
+            modelBuilder.Entity("FinTrack.Models.Caixinha", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("AporteMensal")
+                        .HasColumnType("money");
+
+                    b.Property<bool>("Ativa")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime?>("DataAlvo")
+                        .HasColumnType("date");
+
+                    b.Property<int>("IdUser")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("SaldoAtual")
+                        .HasColumnType("money");
+
+                    b.Property<decimal?>("ValorMeta")
+                        .HasColumnType("money");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser");
+
+                    b.ToTable("Caixinha", (string)null);
+                });
+
             modelBuilder.Entity("FinTrack.Models.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -246,6 +288,58 @@ namespace FinTrack.Migrations
                         .IsUnique();
 
                     b.ToTable("Orcamento", (string)null);
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PlanejamentoConfig", b =>
+                {
+                    b.Property<int>("IdUser")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime");
+
+                    b.Property<decimal>("TetoGastosMensal")
+                        .HasColumnType("money");
+
+                    b.HasKey("IdUser");
+
+                    b.ToTable("PlanejamentoConfig", (string)null);
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PlanoLancamento", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<bool>("Despesa")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("IdUser")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Mes")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("Valor")
+                        .HasColumnType("money");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser", "Mes");
+
+                    b.ToTable("PlanoLancamento", (string)null);
                 });
 
             modelBuilder.Entity("FinTrack.Models.PluggyConexao", b =>
@@ -823,6 +917,16 @@ namespace FinTrack.Migrations
                     b.ToTable("Usuario", (string)null);
                 });
 
+            modelBuilder.Entity("FinTrack.Models.Caixinha", b =>
+                {
+                    b.HasOne("FinTrack.Models.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_Caixinha_Usuario");
+                });
+
             modelBuilder.Entity("FinTrack.Models.Categoria", b =>
                 {
                     b.HasOne("FinTrack.Models.Usuario", "IdUserNavigation")
@@ -888,6 +992,26 @@ namespace FinTrack.Migrations
                     b.Navigation("IdCategoriaNavigation");
 
                     b.Navigation("IdUserNavigation");
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PlanejamentoConfig", b =>
+                {
+                    b.HasOne("FinTrack.Models.Usuario", null)
+                        .WithOne()
+                        .HasForeignKey("FinTrack.Models.PlanejamentoConfig", "IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_PlanejamentoConfig_Usuario");
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PlanoLancamento", b =>
+                {
+                    b.HasOne("FinTrack.Models.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_PlanoLancamento_Usuario");
                 });
 
             modelBuilder.Entity("FinTrack.Models.PluggyConexao", b =>
