@@ -1,0 +1,3403 @@
+{
+ "_leiaMe": "Amostra real de um cartão Nubank via Pluggy (dez/2026), anonimizada: sem nome, CPF, número de conta ou de cartão; ids, descrições e comércios trocados. Datas, valores, status, parcelas e faturas são os originais.",
+ "conta": {
+  "id": "cartao-1",
+  "type": "CREDIT",
+  "name": "Cartão",
+  "balance": 2722.44
+ },
+ "faturas": [
+  {
+   "id": "fatura-01",
+   "dueDate": "2025-12-01T00:00:00.000Z",
+   "billClosingDate": "2025-11-24T00:00:00.000Z",
+   "totalAmount": 7825.5753,
+   "minimumPaymentAmount": 7825.5753,
+   "payments": [
+    {
+     "paymentDate": "2026-03-02T00:00:00.000Z",
+     "amount": 828.96
+    },
+    {
+     "paymentDate": "2026-03-04T00:00:00.000Z",
+     "amount": 8
+    }
+   ]
+  },
+  {
+   "id": "fatura-02",
+   "dueDate": "2026-04-01T00:00:00.000Z",
+   "billClosingDate": "2026-03-25T00:00:00.000Z",
+   "totalAmount": 707.9064,
+   "minimumPaymentAmount": 124.5937,
+   "payments": [
+    {
+     "paymentDate": "2026-04-01T00:00:00.000Z",
+     "amount": 707.91
+    },
+    {
+     "paymentDate": "2026-04-04T00:00:00.000Z",
+     "amount": 138.43
+    },
+    {
+     "paymentDate": "2026-04-16T00:00:00.000Z",
+     "amount": 50
+    },
+    {
+     "paymentDate": "2026-04-19T00:00:00.000Z",
+     "amount": 20
+    },
+    {
+     "paymentDate": "2026-04-26T00:00:00.000Z",
+     "amount": 15
+    }
+   ]
+  },
+  {
+   "id": "fatura-03",
+   "dueDate": "2026-05-04T00:00:00.000Z",
+   "billClosingDate": "2026-04-27T00:00:00.000Z",
+   "totalAmount": 883.3151,
+   "minimumPaymentAmount": 47.4064,
+   "payments": [
+    {
+     "paymentDate": "2026-05-04T00:00:00.000Z",
+     "amount": 21.65
+    },
+    {
+     "paymentDate": "2026-05-04T00:00:00.000Z",
+     "amount": 883.32
+    }
+   ]
+  },
+  {
+   "id": "fatura-04",
+   "dueDate": "2026-06-05T00:00:00.000Z",
+   "billClosingDate": "2026-05-28T00:00:00.000Z",
+   "totalAmount": 1217.7558,
+   "minimumPaymentAmount": 427.8429,
+   "payments": [
+    {
+     "paymentDate": "2026-06-01T00:00:00.000Z",
+     "amount": 443.38
+    },
+    {
+     "paymentDate": "2026-06-01T00:00:00.000Z",
+     "amount": 1217.76
+    }
+   ]
+  },
+  {
+   "id": "fatura-05",
+   "dueDate": "2026-07-06T00:00:00.000Z",
+   "billClosingDate": "2026-06-27T00:00:00.000Z",
+   "totalAmount": 1966.1401,
+   "minimumPaymentAmount": 181.4364,
+   "payments": [
+    {
+     "paymentDate": "2026-08-02T00:00:00.000Z",
+     "amount": 70
+    },
+    {
+     "paymentDate": "2026-07-01T00:00:00.000Z",
+     "amount": 1966.14
+    },
+    {
+     "paymentDate": "2026-07-13T00:00:00.000Z",
+     "amount": 400
+    },
+    {
+     "paymentDate": "2026-07-13T00:00:00.000Z",
+     "amount": 300
+    }
+   ]
+  },
+  {
+   "id": "fatura-06",
+   "dueDate": "2026-08-04T00:00:00.000Z",
+   "billClosingDate": "2026-07-28T00:00:00.000Z",
+   "totalAmount": 2183.2706,
+   "minimumPaymentAmount": 0,
+   "payments": [
+    {
+     "paymentDate": "2026-08-02T00:00:00.000Z",
+     "amount": 70
+    },
+    {
+     "paymentDate": "2026-08-03T00:00:00.000Z",
+     "amount": 2113.27
+    },
+    {
+     "paymentDate": "2026-09-01T00:00:00.000Z",
+     "amount": 2461.4
+    }
+   ]
+  },
+  {
+   "id": "fatura-07",
+   "dueDate": "2026-09-04T00:00:00.000Z",
+   "billClosingDate": "2026-08-28T00:00:00.000Z",
+   "totalAmount": 2461.3978,
+   "minimumPaymentAmount": 489.9924,
+   "payments": [
+    {
+     "paymentDate": "2026-09-01T00:00:00.000Z",
+     "amount": 2461.4
+    },
+    {
+     "paymentDate": "2026-09-19T00:00:00.000Z",
+     "amount": 301.71
+    }
+   ]
+  },
+  {
+   "id": "fatura-08",
+   "dueDate": "2026-10-05T00:00:00.000Z",
+   "billClosingDate": "2026-09-27T00:00:00.000Z",
+   "totalAmount": 2511.345,
+   "minimumPaymentAmount": 177.2422,
+   "payments": [
+    {
+     "paymentDate": "2026-10-01T00:00:00.000Z",
+     "amount": 2511.34
+    },
+    {
+     "paymentDate": "2026-10-02T00:00:00.000Z",
+     "amount": 350.76
+    },
+    {
+     "paymentDate": "2026-10-03T00:00:00.000Z",
+     "amount": 170
+    }
+   ]
+  },
+  {
+   "id": "fatura-09",
+   "dueDate": "2026-11-04T00:00:00.000Z",
+   "billClosingDate": "2026-10-28T00:00:00.000Z",
+   "totalAmount": 2201.465,
+   "minimumPaymentAmount": 0,
+   "payments": [
+    {
+     "paymentDate": "2026-11-03T00:00:00.000Z",
+     "amount": 2201.46
+    },
+    {
+     "paymentDate": "2026-11-16T00:00:00.000Z",
+     "amount": 50
+    }
+   ]
+  },
+  {
+   "id": "fatura-10",
+   "dueDate": "2026-12-04T00:00:00.000Z",
+   "billClosingDate": "2026-11-27T00:00:00.000Z",
+   "totalAmount": 2327.2487,
+   "minimumPaymentAmount": 314.9604,
+   "payments": [
+    {
+     "paymentDate": "2026-12-01T00:00:00.000Z",
+     "amount": 2327.25
+    }
+   ]
+  }
+ ],
+ "transacoes": [
+  {
+   "id": "tx-001",
+   "description": "Compra 001",
+   "amount": 9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-11T23:43:34.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-12",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-002",
+   "description": "Compra 002",
+   "amount": 100,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-12T14:11:24.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-13",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-003",
+   "description": "Compra 003",
+   "amount": 26.38,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-12T15:03:06.356Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "20000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-12",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-004",
+   "description": "Compra 004 1/3",
+   "amount": 75.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-12T20:47:36.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-13",
+    "installmentNumber": 1,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-12T20:47:36.001Z",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-005",
+   "description": "Compra 005 1/4",
+   "amount": 102.44,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-12T21:36:29.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-13",
+    "installmentNumber": 1,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-09-12T21:36:29.001Z",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-006",
+   "description": "Compra 006",
+   "amount": 13.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-13T01:08:53.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-13",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-007",
+   "description": "Compra 007",
+   "amount": 18.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-13T20:23:56.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-14",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-008",
+   "description": "Compra 008 1/2",
+   "amount": 9.85,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-14T01:03:11.077Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "20000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-04",
+    "installmentNumber": 1,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-14T01:03:11.077Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-009",
+   "description": "Compra 009",
+   "amount": 8.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-14T19:40:41.871Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-14",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-010",
+   "description": "Compra 010",
+   "amount": 4,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-14T23:45:41.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-15",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-011",
+   "description": "Compra 011",
+   "amount": 9.95,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-16T21:40:39.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "20000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-17",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-012",
+   "description": "Compra 012",
+   "amount": 8,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-16T22:16:20.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-17",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-013",
+   "description": "Compra 013",
+   "amount": 46,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-17T23:47:30.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-18",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-014",
+   "description": "Compra 014",
+   "amount": 48.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-18T19:12:50.397Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-18",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-015",
+   "description": "Compra 015",
+   "amount": 8,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-19T18:13:44.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-20",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-016",
+   "description": "Compra 016",
+   "amount": 8,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-19T18:40:33.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-20",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-017",
+   "description": "Compra 017 1/3",
+   "amount": 42.61,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-19T20:29:55.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-20",
+    "installmentNumber": 1,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-19T20:29:55.001Z",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-018",
+   "description": "Pagamento recebido",
+   "amount": -301.71,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-19T21:11:39.196Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-19",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-019",
+   "description": "Compra 019",
+   "amount": 23.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T16:38:59.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07010001",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-23",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-020",
+   "description": "Compra 020",
+   "amount": 28.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T20:20:14.573Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-20",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-021",
+   "description": "Compra 021",
+   "amount": 78.4,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T21:24:13.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040003",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-022",
+   "description": "Compra 022",
+   "amount": 93,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T21:32:29.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-023",
+   "description": "Compra 023",
+   "amount": 10,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T22:20:19.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-024",
+   "description": "Compra 024",
+   "amount": 10,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-20T22:27:03.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-025",
+   "description": "Compra 025",
+   "amount": 40.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-21T00:34:16.374Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-20",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-026",
+   "description": "Compra 026",
+   "amount": 15.33,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-21T16:11:19.652Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-027",
+   "description": "Compra 027",
+   "amount": 25.35,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-21T20:36:33.957Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-21",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-028",
+   "description": "Compra 028",
+   "amount": 15.95,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-22T19:52:49.238Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-22",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-029",
+   "description": "Compra 029",
+   "amount": 31.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-23T01:14:57.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-23",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-030",
+   "description": "Compra 030",
+   "amount": 7.96,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-23T23:01:37.087Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-23",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-031",
+   "description": "Compra 031",
+   "amount": 50.16,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-25T22:39:54.713Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-25",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-032",
+   "description": "Compra 032",
+   "amount": 13.94,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-25T23:16:16.147Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-10",
+    "billPostDate": "2026-09-25",
+    "billId": "fatura-08"
+   }
+  },
+  {
+   "id": "tx-033",
+   "description": "Compra 033",
+   "amount": 38.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-26T04:01:38.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-034",
+   "description": "Estorno de compra",
+   "amount": -24.92,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T00:00:00.001Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-035",
+   "description": "Estorno de compra",
+   "amount": -19.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T00:00:00.001Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-036",
+   "description": "Compra 036 2/3",
+   "amount": 42.61,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "installmentNumber": 2,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-19T20:29:55.001Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-037",
+   "description": "Compra 037 3/6",
+   "amount": 44.83,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "installmentNumber": 3,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-08-08T18:45:26.663Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-038",
+   "description": "Compra 038 3/7",
+   "amount": 54.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "installmentNumber": 3,
+    "totalInstallments": 7,
+    "purchaseDate": "2026-08-05T06:11:01.179Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-039",
+   "description": "Compra 039 2/3",
+   "amount": 75.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "installmentNumber": 2,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-12T20:47:36.001Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-040",
+   "description": "Compra 040 2/4",
+   "amount": 102.42,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "installmentNumber": 2,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-09-12T21:36:29.001Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-041",
+   "description": "Compra 041",
+   "amount": 21.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T16:23:02.989Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-04",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-042",
+   "description": "Compra 042",
+   "amount": 25.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T18:02:04.087Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-043",
+   "description": "Compra 043",
+   "amount": 81.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T18:54:45.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-044",
+   "description": "Compra 044",
+   "amount": 19.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T19:04:45.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "18020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-045",
+   "description": "Compra 045 1/2",
+   "amount": 114.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T23:26:46.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08070000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "installmentNumber": 1,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-27T23:26:46.001Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-046",
+   "description": "Compra 046",
+   "amount": 40.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-27T23:40:54.631Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-047",
+   "description": "Compra 047",
+   "amount": 75,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T00:01:56.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "12020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-048",
+   "description": "Compra 048",
+   "amount": 24.92,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T01:23:30.199Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-049",
+   "description": "Compra 049",
+   "amount": 19.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T01:43:04.533Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-050",
+   "description": "Compra 050",
+   "amount": 19.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T01:43:52.338Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-051",
+   "description": "Compra 051",
+   "amount": 18.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T02:09:49.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-052",
+   "description": "Compra 052",
+   "amount": 20.12,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-28T02:19:29.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-28",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-053",
+   "description": "Compra 053 1/6",
+   "amount": 245.1,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-29T14:28:01.088Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-29",
+    "installmentNumber": 1,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-054",
+   "description": "Compra 054",
+   "amount": 34.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-29T15:35:07.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-30",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-055",
+   "description": "Compra 055",
+   "amount": 7.95,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-30T11:45:30.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-01",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-056",
+   "description": "Compra 056",
+   "amount": 18.94,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-30T13:17:10.988Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-04",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-057",
+   "description": "Compra 057 1/2",
+   "amount": 29.95,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-30T20:06:32.717Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-09-30",
+    "installmentNumber": 1,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-30T20:06:32.717Z",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-058",
+   "description": "Compra 058",
+   "amount": 18,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-09-30T21:52:28.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-01",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-059",
+   "description": "Pagamento recebido",
+   "amount": -2511.34,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-01T10:04:30.004Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-01",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-060",
+   "description": "Compra 060",
+   "amount": 54.96,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-01T23:47:54.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-02",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-061",
+   "description": "Compra 061",
+   "amount": 33.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-02T16:31:31.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-03",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-062",
+   "description": "Pagamento recebido",
+   "amount": -350.76,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-02T23:00:46.680Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-02",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-063",
+   "description": "Compra 063",
+   "amount": 5.01,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-03T07:46:51.132Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-04",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-064",
+   "description": "Compra 064",
+   "amount": 351.19,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-03T15:51:14.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-04",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-065",
+   "description": "Pagamento recebido",
+   "amount": -170,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-03T17:24:26.540Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-03",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-066",
+   "description": "Compra 066",
+   "amount": 63.44,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-03T21:36:31.143Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-03",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-067",
+   "description": "Compra 067",
+   "amount": 15.29,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-04T19:39:19.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-05",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-068",
+   "description": "Compra 068",
+   "amount": 119.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-05T07:32:55.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-06",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-069",
+   "description": "Compra 069",
+   "amount": 18,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-05T22:47:00.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-06",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-070",
+   "description": "Compra 070",
+   "amount": 5.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-06T04:19:56.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-071",
+   "description": "Compra 071",
+   "amount": 139.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-06T08:10:01.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-072",
+   "description": "Compra 072",
+   "amount": 139.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-06T08:10:53.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-073",
+   "description": "Compra 073",
+   "amount": 22.11,
+   "amountInAccountCurrency": 114.82,
+   "currencyCode": "USD",
+   "date": "2026-10-07T05:14:07.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-074",
+   "description": "Compra 074",
+   "amount": 45,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-07T18:01:02.068Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07010002",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-075",
+   "description": "Compra 075",
+   "amount": 18,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-07T22:24:29.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-08",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-076",
+   "description": "Compra 076",
+   "amount": 4.02,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-08T03:23:27.246Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-07",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-077",
+   "description": "Compra 077",
+   "amount": 1.5,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-09T00:01:34.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-09",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-078",
+   "description": "Compra 078",
+   "amount": 9.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-10T10:49:58.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-11",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-079",
+   "description": "Compra 079",
+   "amount": 31.61,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-11T01:16:07.956Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-10",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-080",
+   "description": "Compra 080",
+   "amount": 17.74,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-12T22:21:22.555Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-12",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-081",
+   "description": "Compra 081",
+   "amount": 19.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-13T20:31:59.762Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-13",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-082",
+   "description": "Compra 082",
+   "amount": 8,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-14T22:20:18.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-15",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-083",
+   "description": "Compra 083",
+   "amount": 14.08,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-14T22:23:10.933Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-14",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-084",
+   "description": "Compra 084",
+   "amount": 100,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-15T20:43:56.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-16",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-085",
+   "description": "Compra 085",
+   "amount": 19.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-16T11:27:28.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "20000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-17",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-086",
+   "description": "Compra 086",
+   "amount": 25.89,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-16T20:45:17.094Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-16",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-087",
+   "description": "Compra 087",
+   "amount": 25,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-17T00:51:50.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-17",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-088",
+   "description": "Compra 088",
+   "amount": 23,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-17T02:02:02.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-17",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-089",
+   "description": "Compra 089",
+   "amount": 32,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-17T04:10:48.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-17",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-090",
+   "description": "Compra 090",
+   "amount": 42.38,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-17T04:20:00.630Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-17",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-091",
+   "description": "Compra 091",
+   "amount": 23.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-20T16:39:00.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07010001",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-23",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-092",
+   "description": "Compra 092",
+   "amount": 13.92,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-27T20:15:14.437Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-093",
+   "description": "Compra 093",
+   "amount": 11.56,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-27T21:39:56.354Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-27",
+    "billId": "fatura-09"
+   }
+  },
+  {
+   "id": "tx-094",
+   "description": "Compra 094 2/2",
+   "amount": 9.85,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "20000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 2,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-14T01:03:11.077Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-095",
+   "description": "Compra 095 2/2",
+   "amount": 29.95,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 2,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-30T20:06:32.717Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-096",
+   "description": "Compra 096 3/3",
+   "amount": 42.61,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 3,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-19T20:29:55.001Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-097",
+   "description": "Compra 097 4/6",
+   "amount": 44.83,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 4,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-08-08T18:45:26.663Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-098",
+   "description": "Compra 098 4/7",
+   "amount": 54.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 4,
+    "totalInstallments": 7,
+    "purchaseDate": "2026-08-05T06:11:01.179Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-099",
+   "description": "Compra 099 3/3",
+   "amount": 75.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 3,
+    "totalInstallments": 3,
+    "purchaseDate": "2026-09-12T20:47:36.001Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-100",
+   "description": "Compra 100 3/4",
+   "amount": 102.42,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 3,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-09-12T21:36:29.001Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-101",
+   "description": "Compra 101 2/2",
+   "amount": 114.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08070000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-11",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 2,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-09-27T23:26:46.001Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-102",
+   "description": "Compra 102 2/6",
+   "amount": 245.1,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "installmentNumber": 2,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-103",
+   "description": "Compra 103",
+   "amount": 11.56,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-28T23:47:09.436Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-28",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-104",
+   "description": "Compra 104",
+   "amount": 34.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-29T15:36:52.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-30",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-105",
+   "description": "Compra 105",
+   "amount": 10.5,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-29T23:31:33.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-30",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-106",
+   "description": "Compra 106",
+   "amount": 12.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-10-30T17:23:56.192Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-10-30",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-107",
+   "description": "Compra 107",
+   "amount": 13.55,
+   "amountInAccountCurrency": 76.4,
+   "currencyCode": "USD",
+   "date": "2026-11-01T20:03:39.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-02",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-108",
+   "description": "Compra 108",
+   "amount": 2.67,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-02T04:11:21.044Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-02",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-109",
+   "description": "Pagamento recebido",
+   "amount": -2201.46,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-03T14:02:53.555Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-03",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-110",
+   "description": "Compra 110",
+   "amount": 42.44,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-03T23:14:35.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-04",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-111",
+   "description": "Compra 111",
+   "amount": 37.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-05T01:17:07.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-05",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-112",
+   "description": "Compra 112",
+   "amount": 119.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-05T08:43:37.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-06",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-113",
+   "description": "Compra 113",
+   "amount": 42.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-05T16:53:30.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-06",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-114",
+   "description": "Compra 114",
+   "amount": 7.03,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-05T23:21:51.985Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-05",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-115",
+   "description": "Compra 115",
+   "amount": 31.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-05T23:40:31.571Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-05",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-116",
+   "description": "Compra 116",
+   "amount": 5.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-06T05:20:27.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-117",
+   "description": "Compra 117",
+   "amount": 139.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-06T06:57:29.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-118",
+   "description": "Compra 118",
+   "amount": 139.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-06T07:04:43.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-119",
+   "description": "Compra 119",
+   "amount": 20,
+   "amountInAccountCurrency": 114.4,
+   "currencyCode": "USD",
+   "date": "2026-11-07T05:14:15.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-120",
+   "description": "Compra 120",
+   "amount": 4,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-07T12:09:33.086Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-121",
+   "description": "Compra 121",
+   "amount": 45,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-07T21:00:03.479Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07010002",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-122",
+   "description": "Compra 122",
+   "amount": 52.53,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-07T22:34:00.062Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-07",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-123",
+   "description": "Estorno de compra",
+   "amount": -12.91,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-08T00:00:00.001Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-08",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-124",
+   "description": "Compra 124",
+   "amount": 7.47,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-08T21:45:16.283Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-08",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-125",
+   "description": "Compra 125",
+   "amount": 12.91,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-08T22:06:21.751Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-08",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-126",
+   "description": "Compra 126",
+   "amount": 63.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-08T22:19:35.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "18020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-09",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-127",
+   "description": "Compra 127",
+   "amount": 14.18,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-08T22:20:55.261Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-08",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-128",
+   "description": "Compra 128",
+   "amount": 7.44,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-10T19:59:57.044Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-10",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-129",
+   "description": "Compra 129",
+   "amount": 14.25,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-10T21:34:17.450Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-10",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-130",
+   "description": "Compra 130",
+   "amount": 10,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-10T21:37:35.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-11",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-131",
+   "description": "Compra 131 1/4",
+   "amount": 62.65,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-11T11:51:57.368Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-11",
+    "installmentNumber": 1,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-11-11T11:51:57.368Z",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-132",
+   "description": "Compra 132",
+   "amount": 38.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-14T16:32:05.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-15",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-133",
+   "description": "Compra 133",
+   "amount": 25.48,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-14T22:48:16.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-15",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-134",
+   "description": "Compra 134",
+   "amount": 27.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-15T03:37:19.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-135",
+   "description": "Compra 135",
+   "amount": 9.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-15T23:32:33.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-136",
+   "description": "Compra 136",
+   "amount": 54.27,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-16T11:12:02.203Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-137",
+   "description": "Pagamento recebido",
+   "amount": -50,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-16T12:00:21.720Z",
+   "type": "CREDIT",
+   "status": "POSTED",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-138",
+   "description": "Compra 138",
+   "amount": 12.94,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-16T20:02:46.034Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-139",
+   "description": "Compra 139",
+   "amount": 15.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-16T21:12:01.757Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-140",
+   "description": "Compra 140",
+   "amount": 12.93,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-17T01:24:03.566Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-141",
+   "description": "Compra 141",
+   "amount": 10.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-17T02:10:36.050Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-16",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-142",
+   "description": "Compra 142",
+   "amount": 28.16,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-17T18:08:00.735Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-17",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-143",
+   "description": "Compra 143",
+   "amount": 22.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-18T21:48:38.550Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-18",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-144",
+   "description": "Compra 144",
+   "amount": 3,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-18T22:40:24.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "08000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-19",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-145",
+   "description": "Compra 145",
+   "amount": 54,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-18T22:54:59.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07040003",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-19",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-146",
+   "description": "Compra 146",
+   "amount": 16.97,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-19T02:06:32.505Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-18",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-147",
+   "description": "Compra 147",
+   "amount": 115,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-19T21:05:02.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "07000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-20",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-148",
+   "description": "Compra 148",
+   "amount": 23.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-20T16:39:00.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-23",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-149",
+   "description": "Compra 149",
+   "amount": 32.48,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-21T02:49:49.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-21",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-150",
+   "description": "Compra 150",
+   "amount": 12.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-21T03:13:18.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-22",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-151",
+   "description": "Compra 151",
+   "amount": 15.49,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-24T20:34:30.001Z",
+   "type": "DEBIT",
+   "status": "POSTED",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2026-12",
+    "billPostDate": "2026-11-25",
+    "billId": "fatura-10"
+   }
+  },
+  {
+   "id": "tx-152",
+   "description": "Compra 152 1/2",
+   "amount": 97.5,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-27T21:20:56.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28",
+    "installmentNumber": 1,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-11-27T21:20:56.001Z"
+   }
+  },
+  {
+   "id": "tx-153",
+   "description": "Estorno de compra",
+   "amount": -15.07,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-28T00:00:00.001Z",
+   "type": "CREDIT",
+   "status": "PENDING",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-154",
+   "description": "Estorno de compra",
+   "amount": -10.76,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-28T00:00:00.001Z",
+   "type": "CREDIT",
+   "status": "PENDING",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-155",
+   "description": "Compra 155",
+   "amount": 10.76,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-28T17:16:14.279Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-156",
+   "description": "Compra 156",
+   "amount": 15.07,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-28T17:22:08.676Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-157",
+   "description": "Compra 157",
+   "amount": 8.74,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-28T17:27:58.157Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-158",
+   "description": "Compra 158",
+   "amount": 13.12,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-29T00:02:23.356Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-28"
+   }
+  },
+  {
+   "id": "tx-159",
+   "description": "Compra 159 3/6",
+   "amount": 245.1,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-29T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-29",
+    "installmentNumber": 3,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z"
+   }
+  },
+  {
+   "id": "tx-160",
+   "description": "Compra 160",
+   "amount": 10.98,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-29T21:04:33.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-30"
+   }
+  },
+  {
+   "id": "tx-161",
+   "description": "Compra 161",
+   "amount": 10.19,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-30T20:29:56.827Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-30"
+   }
+  },
+  {
+   "id": "tx-162",
+   "description": "Compra 162",
+   "amount": 14.84,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-11-30T21:33:43.639Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-11-30"
+   }
+  },
+  {
+   "id": "tx-163",
+   "description": "Pagamento recebido",
+   "amount": -2327.25,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-01T14:29:10.476Z",
+   "type": "CREDIT",
+   "status": "PENDING",
+   "categoryId": "05100000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-01"
+   }
+  },
+  {
+   "id": "tx-164",
+   "description": "Compra 164",
+   "amount": 13.56,
+   "amountInAccountCurrency": 78.51,
+   "currencyCode": "USD",
+   "date": "2026-12-01T21:05:46.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-02"
+   }
+  },
+  {
+   "id": "tx-165",
+   "description": "Compra 165",
+   "amount": 24,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-01T22:18:01.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-02"
+   }
+  },
+  {
+   "id": "tx-166",
+   "description": "Compra 166",
+   "amount": 2.75,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-02T10:15:30.723Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-02"
+   }
+  },
+  {
+   "id": "tx-167",
+   "description": "Compra 167",
+   "amount": 12,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-02T22:33:37.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "11010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-03"
+   }
+  },
+  {
+   "id": "tx-168",
+   "description": "Compra 168",
+   "amount": 13.5,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-02T22:37:07.310Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-02"
+   }
+  },
+  {
+   "id": "tx-169",
+   "description": "Compra 169",
+   "amount": 11.65,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-03T23:15:09.685Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-03"
+   }
+  },
+  {
+   "id": "tx-170",
+   "description": "Compra 170",
+   "amount": 59,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-04T00:00:05.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "07020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-04"
+   }
+  },
+  {
+   "id": "tx-171",
+   "description": "Compra 171",
+   "amount": 7.92,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-04T22:11:10.869Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "19010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-04"
+   }
+  },
+  {
+   "id": "tx-172",
+   "description": "Compra 172 5/7",
+   "amount": 54.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-05T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "installmentNumber": 5,
+    "totalInstallments": 7,
+    "purchaseDate": "2026-08-05T06:11:01.179Z"
+   }
+  },
+  {
+   "id": "tx-173",
+   "description": "Compra 173",
+   "amount": 38.25,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-05T03:38:12.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "21000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-06"
+   }
+  },
+  {
+   "id": "tx-174",
+   "description": "Compra 174",
+   "amount": 119.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-05T07:43:39.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-06"
+   }
+  },
+  {
+   "id": "tx-175",
+   "description": "Compra 175",
+   "amount": 56.12,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-05T23:59:08.887Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "11020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-05"
+   }
+  },
+  {
+   "id": "tx-176",
+   "description": "Compra 176",
+   "amount": 5.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-06T05:21:45.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-07"
+   }
+  },
+  {
+   "id": "tx-177",
+   "description": "Compra 177",
+   "amount": 139.9,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-06T06:35:51.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "07030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-07"
+   }
+  },
+  {
+   "id": "tx-178",
+   "description": "Compra 178",
+   "amount": 19.42,
+   "amountInAccountCurrency": 114.4,
+   "currencyCode": "USD",
+   "date": "2026-12-07T05:13:29.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "09000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-07"
+   }
+  },
+  {
+   "id": "tx-179",
+   "description": "Compra 179",
+   "amount": 45,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-07T20:32:03.420Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "07010002",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-07"
+   }
+  },
+  {
+   "id": "tx-180",
+   "description": "Compra 180",
+   "amount": 19.99,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-08T00:26:04.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "10000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-08"
+   }
+  },
+  {
+   "id": "tx-181",
+   "description": "Compra 181",
+   "amount": 1.41,
+   "amountInAccountCurrency": 8.31,
+   "currencyCode": "USD",
+   "date": "2026-12-08T01:07:08.001Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "09010000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-09"
+   }
+  },
+  {
+   "id": "tx-182",
+   "description": "Compra 182",
+   "amount": 4,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-08T01:10:13.773Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-07"
+   }
+  },
+  {
+   "id": "tx-183",
+   "description": "Compra 183 5/6",
+   "amount": 44.83,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-08T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "installmentNumber": 5,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-08-08T18:45:26.663Z"
+   }
+  },
+  {
+   "id": "tx-184",
+   "description": "Compra 184",
+   "amount": 0.29,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-09T09:59:53.551Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "15030000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-09"
+   }
+  },
+  {
+   "id": "tx-185",
+   "description": "Compra 185",
+   "amount": 65.38,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-09T16:47:19.446Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "05000000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-09"
+   }
+  },
+  {
+   "id": "tx-186",
+   "description": "Compra 186 2/4",
+   "amount": 62.65,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-11T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-11",
+    "installmentNumber": 2,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-11-11T11:51:57.368Z"
+   }
+  },
+  {
+   "id": "tx-187",
+   "description": "Compra 187 4/4",
+   "amount": 102.42,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-13T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08040000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "installmentNumber": 4,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-12-13T00:00:00.001Z"
+   }
+  },
+  {
+   "id": "tx-188",
+   "description": "Compra 188 2/2",
+   "amount": 97.49,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-27T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08020000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-01",
+    "billPostDate": "2026-12-27",
+    "installmentNumber": 2,
+    "totalInstallments": 2,
+    "purchaseDate": "2026-11-27T21:20:56.001Z"
+   }
+  },
+  {
+   "id": "tx-189",
+   "description": "Compra 189 4/6",
+   "amount": 245.1,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2026-12-29T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-02",
+    "billPostDate": "2026-12-29",
+    "installmentNumber": 4,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z"
+   }
+  },
+  {
+   "id": "tx-190",
+   "description": "Compra 190 6/7",
+   "amount": 54.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-01-05T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-02",
+    "installmentNumber": 6,
+    "totalInstallments": 7,
+    "purchaseDate": "2026-08-05T06:11:01.179Z"
+   }
+  },
+  {
+   "id": "tx-191",
+   "description": "Compra 191 6/6",
+   "amount": 44.83,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-01-08T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-02",
+    "installmentNumber": 6,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-08-08T18:45:26.663Z"
+   }
+  },
+  {
+   "id": "tx-192",
+   "description": "Compra 192 3/4",
+   "amount": 62.65,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-01-11T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-02",
+    "billPostDate": "2027-01-11",
+    "installmentNumber": 3,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-11-11T11:51:57.368Z"
+   }
+  },
+  {
+   "id": "tx-193",
+   "description": "Compra 193 5/6",
+   "amount": 245.09,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-01-29T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-03",
+    "billPostDate": "2027-01-29",
+    "installmentNumber": 5,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z"
+   }
+  },
+  {
+   "id": "tx-194",
+   "description": "Compra 194 7/7",
+   "amount": 54.14,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-02-05T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-03",
+    "installmentNumber": 7,
+    "totalInstallments": 7,
+    "purchaseDate": "2026-08-05T06:11:01.179Z"
+   }
+  },
+  {
+   "id": "tx-195",
+   "description": "Compra 195 4/4",
+   "amount": 62.64,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-02-11T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-03",
+    "billPostDate": "2027-02-11",
+    "installmentNumber": 4,
+    "totalInstallments": 4,
+    "purchaseDate": "2026-11-11T11:51:57.368Z"
+   }
+  },
+  {
+   "id": "tx-196",
+   "description": "Compra 196 6/6",
+   "amount": 245.09,
+   "amountInAccountCurrency": null,
+   "currencyCode": "BRL",
+   "date": "2027-02-28T03:00:00.000Z",
+   "type": "DEBIT",
+   "status": "PENDING",
+   "categoryId": "08060000",
+   "creditCardMetadata": {
+    "billForecastDate": "2027-04",
+    "billPostDate": "2027-02-28",
+    "installmentNumber": 6,
+    "totalInstallments": 6,
+    "purchaseDate": "2026-09-29T14:28:01.088Z"
+   }
+  }
+ ]
+}

@@ -54,6 +54,11 @@
         MesSelecionado = string.IsNullOrWhiteSpace(mes) ? DateTime.Today.ToString("yyyy-MM") : mes;
         var (inicio, fim) = LimitesDoMes(MesSelecionado);
 
+        // Realizado vai só até hoje: parcela futura já importada da Pluggy
+        // ainda não é gasto do mês.
+        var amanha = DateTime.Today.AddDays(1);
+        var fimRealizado = fim < amanha ? fim : amanha;
+
         // Movimentação interna (aplicação/resgate de investimento, pagamento
         // de fatura) fica de fora — é dinheiro mudando de lugar, não um gasto
         // ou receita de verdade, mesma regra do resto do app.
@@ -66,7 +71,7 @@
             .ToDictionaryAsync(o => o.IdCategoria, o => o.Valor);
 
         var realizadoPorCategoria = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicio && t.Data < fim && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
+            .Where(t => t.IdUser == idUser && t.Data >= inicio && t.Data < fimRealizado && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
             .GroupBy(t => t.IdCategoria)
             .Select(g => new { IdCategoria = g.Key, Total = g.Sum(t => t.Valor) })
             .ToDictionaryAsync(g => g.IdCategoria, g => g.Total);

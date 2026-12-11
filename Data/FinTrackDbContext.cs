@@ -34,6 +34,8 @@ public partial class FinTrackDbContext : DbContext
 
     public virtual DbSet<PluggyInvestimento> PluggyInvestimentos { get; set; }
 
+    public virtual DbSet<PluggyConta> PluggyContas { get; set; }
+
     public virtual DbSet<Orcamento> Orcamentos { get; set; }
 
     public virtual DbSet<MetaInvestimento> Metas { get; set; }
@@ -62,6 +64,9 @@ public partial class FinTrackDbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false);
             entity.Property(e => e.EhMovimentacaoInterna).HasDefaultValue(false);
+            entity.Property(e => e.Chave)
+                .HasMaxLength(50)
+                .IsUnicode(false);
 
             entity.HasOne(d => d.IdUserNavigation).WithMany(p => p.Categorias)
                 .HasForeignKey(d => d.IdUser)
@@ -163,6 +168,14 @@ public partial class FinTrackDbContext : DbContext
                 .HasMaxLength(3)
                 .IsUnicode(false);
             entity.Property(e => e.ValorMoedaOriginal).HasColumnType("money");
+            entity.Property(e => e.PluggyTipo)
+                .HasMaxLength(10)
+                .IsUnicode(false);
+            entity.Property(e => e.PluggyStatus)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.PluggyDataLancamento).HasColumnType("date");
+            entity.Property(e => e.EditadaManualmente).HasDefaultValue(false);
 
             entity.HasIndex(e => e.PluggyTransactionId)
                 .IsUnique()
@@ -242,6 +255,30 @@ public partial class FinTrackDbContext : DbContext
                 .HasForeignKey(d => d.IdUser)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_PluggyFatura_Usuario");
+        });
+
+        modelBuilder.Entity<PluggyConta>(entity =>
+        {
+            entity.ToTable("PluggyConta");
+
+            entity.Property(e => e.ContaPluggyId)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Nome)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Tipo)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.Saldo).HasColumnType("money");
+            entity.Property(e => e.AtualizadoEm).HasColumnType("datetime");
+
+            entity.HasIndex(e => new { e.IdUser, e.ContaPluggyId }).IsUnique();
+
+            entity.HasOne<Usuario>().WithMany()
+                .HasForeignKey(d => d.IdUser)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_PluggyConta_Usuario");
         });
 
         modelBuilder.Entity<PluggyFaturaPagamento>(entity =>

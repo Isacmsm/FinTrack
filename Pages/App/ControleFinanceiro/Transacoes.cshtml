@@ -130,24 +130,47 @@
 
                 var chaveComercio = ComercioHelper.ChaveComercio(transacao.MerchantNome, transacao.Desc);
 
+                // Só marca como editada à mão se algo mudou de fato — abrir o
+                // modal e salvar sem mexer não deve tirar a linha do
+                // reprocessamento automático da sincronização.
+                var mudou = transacao.Desc != descricao
+                            || transacao.Valor != request.Valor!.Value
+                            || transacao.Data.Date != data.Date
+                            || transacao.IdCategoria != idCategoria;
+
                 transacao.Desc = descricao;
                 transacao.Valor = request.Valor!.Value;
                 transacao.Data = data;
                 transacao.IdCategoria = idCategoria;
+                if (mudou) transacao.EditadaManualmente = true;
 
                 if (request.AplicarATodasDoComercio && !string.IsNullOrWhiteSpace(chaveComercio))
                 {
+                    var categoriaEhDespesa = await Db.Categorias
+                        .Where(c => c.Id == idCategoria)
+                        .Select(c => c.Tipo)
+                        .FirstAsync();
+
                     var outras = await Db.Transacoes
                         .Where(t => t.IdUser == idUser && t.Id != id)
                         .ToListAsync();
 
                     foreach (var outra in outras)
                     {
-                        if (ComercioHelper.ChaveComercio(outra.MerchantNome, outra.Desc) == chaveComercio)
-                        {
-                            outra.IdCategoria = idCategoria;
-                            qtdAtualizada++;
-                        }
+                        if (ComercioHelper.ChaveComercio(outra.MerchantNome, outra.Desc) != chaveComercio) continue;
+
+                        // Estorno do mesmo comércio (crédito) não vira despesa
+                        // junto com as compras, e vice-versa — ver
+                        // RegrasPluggy.CategoriaCombinaComSinal.
+                        if (outra.PluggyTipo is not null
+                            && !RegrasPluggy.CategoriaCombinaComSinal(categoriaEhDespesa, outra.PluggyTipo == "CREDIT"))
+                            continue;
+
+                        if (outra.IdCategoria == idCategoria) continue;
+
+                        outra.IdCategoria = idCategoria;
+                        outra.EditadaManualmente = true;
+                        qtdAtualizada++;
                     }
                 }
             }

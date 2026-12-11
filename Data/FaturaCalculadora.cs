@@ -75,7 +75,16 @@ public class FaturaResumo
 
     public decimal ValorPago => Pagamentos.Sum(p => p.Valor);
 
-    public decimal SaldoRestante => ValorTotal - ValorPago;
+    public decimal SaldoRestante => QuitadaForaDaFatura ? 0 : ValorTotal - ValorPago;
+
+    /// <summary>
+    /// A fatura ficou com saldo pelas contas daqui, mas o limite usado do
+    /// cartão (o saldo da conta na Pluggy) é menor que esse saldo — ou seja,
+    /// o banco não está cobrando isso. Acontece quando a dívida foi
+    /// renegociada, parcelada ou paga por um caminho que a Pluggy não mostra
+    /// como pagamento de fatura. Ver <see cref="FaturaCalculadora"/>.
+    /// </summary>
+    public bool QuitadaForaDaFatura { get; set; }
 
     public DateTime? DataUltimoPagamento => Pagamentos.Count == 0 ? null : Pagamentos.Max(p => p.Data);
 
@@ -98,6 +107,7 @@ public class FaturaResumo
         get
         {
             if (Estado != EstadoFatura.Fechada) return "";
+            if (QuitadaForaDaFatura) return "Quitada fora da fatura";
             if (ValorTotal <= 0.02m) return "Paga";
             if (ValorPago >= ValorTotal - 0.02m) return "Paga";
             if (ValorPago > 0) return "Parcialmente paga";
@@ -126,9 +136,11 @@ public class FaturaResumo
 /// O ritmo entre elas é mensal, então dá pra projetar o ciclo aberto, os
 /// futuros (onde caem as parcelas) e tapar buracos que a Pluggy não devolveu.</item>
 /// <item><b>Transações</b> — cada uma cai em exatamente um ciclo: pelo BillId
-/// quando a Pluggy manda (dado oficial), senão pelo mês de vencimento previsto
-/// (BillForecastDate), senão pela data dentro da janela do ciclo. Conector que
-/// não mande metadata nenhuma ainda funciona pelo terceiro critério.</item>
+/// quando a Pluggy manda (dado oficial); senão pela parcela irmã que tem
+/// BillId (parcela k cai k−j ciclos depois da parcela j); senão pela data de
+/// lançamento (billPostDate, ou a data no fuso do usuário) dentro da janela
+/// do ciclo. O mês previsto (BillForecastDate) só entra quando a data cai
+/// fora de todos os ciclos — em dado real ele errou o mês de parcelas.</item>
 /// <item><b>Pagamentos</b> — aplicados como um cartão aplica de verdade: cada
 /// pagamento abate a fatura fechada mais recente que ainda tem saldo, e o que
 /// sobrar vira adiantamento do ciclo em curso. Nada de casar por valor.</item>
@@ -165,11 +177,16 @@ public static class FaturaCalculadora
         public FaturaResumo Resumo = new();
     }
 
+    /// <param name="limiteUsadoPorConta">
+    /// Saldo de cada cartão na Pluggy (o limite usado), por ContaPluggyId.
+    /// Opcional: sem ele, nenhuma fatura é marcada como quitada por fora.
+    /// </param>
     public static List<FaturaResumo> Calcular(
         List<PluggyFatura> faturasPluggy,
         List<Transacao> transacoesCartao,
         List<PluggyFaturaPagamento> pagamentos,
-        DateTime hoje)
+        DateTime hoje,
+        IReadOnlyDictionary<string, decimal>? limiteUsadoPorConta = null)
     {
         var resultado = new List<FaturaResumo>();
 
@@ -219,6 +236,9 @@ public static class FaturaCalculadora
 
             DistribuirTransacoes(ciclos, compras);
             AplicarPagamentos(ciclos, pagamentosDaConta);
+
+            if (limiteUsadoPorConta is not null && limiteUsadoPorConta.TryGetValue(idConta, out var limiteUsado))
+                LimitarAtrasoAoLimiteUsado(ciclos, limiteUsado);
 
             foreach (var ciclo in ciclos)
             {
@@ -432,10 +452,49 @@ public static class FaturaCalculadora
     }
 
     /// <summary>
-    /// Cada transação num ciclo só. BillId primeiro porque é a Pluggy dizendo
-    /// em qual fatura ela entrou; o mês previsto depois (compra perto do
-    /// fechamento e parcela futura só têm isso); a data por último, que é o
-    /// único critério que funciona pra conector sem metadata de cartão.
+    /// Data que decide a janela: o dia em que o banco lançou na fatura
+    /// (billPostDate) quando a Pluggy manda, senão a data da transação — que
+    /// a importação já gravou no fuso do usuário.
+    /// </summary>
+    public static DateTime DataDeReferencia(Transacao t) => (t.PluggyDataLancamento ?? t.Data).Date;
+
+    /// <summary>
+    /// Compra feita no dia do fechamento entra nessa fatura ou na próxima?
+    /// Muda de banco pra banco, então é aprendido do próprio cartão: entre as
+    /// transações que a Pluggy já diz em qual fatura entraram, qual das duas
+    /// convenções acerta mais. Sem nenhuma evidência, fica na que já era
+    /// usada (o dia do fechamento entra na fatura que fecha).
+    /// </summary>
+    private static bool FechamentoVaiProProximoCiclo(List<Ciclo> ciclos, List<Transacao> compras, Dictionary<string, Ciclo> porBillId)
+    {
+        int acertosIncluindo = 0, acertosExcluindo = 0;
+        foreach (var t in compras)
+        {
+            if (t.PluggyBillId is not { Length: > 0 } billId || !porBillId.TryGetValue(billId, out var oficial)) continue;
+            var data = DataDeReferencia(t);
+            if (CicloPorData(ciclos, data, fechamentoVaiProProximo: false) == oficial) acertosIncluindo++;
+            if (CicloPorData(ciclos, data, fechamentoVaiProProximo: true) == oficial) acertosExcluindo++;
+        }
+        return acertosExcluindo > acertosIncluindo;
+    }
+
+    private static Ciclo? CicloPorData(List<Ciclo> ciclos, DateTime data, bool fechamentoVaiProProximo) =>
+        fechamentoVaiProProximo
+            ? ciclos.FirstOrDefault(c => data >= c.InicioExclusivo && data < c.Fechamento)
+            : ciclos.FirstOrDefault(c => data > c.InicioExclusivo && data <= c.Fechamento);
+
+    /// <summary>
+    /// Cada transação num ciclo só, nesta ordem:
+    /// <list type="number">
+    /// <item>BillId — é a Pluggy dizendo em qual fatura ela entrou.</item>
+    /// <item>Parcela irmã com BillId (mesma compra: mesmo total de parcelas,
+    /// mesmo valor, mesma data de compra) — parcela k fica k−j ciclos depois
+    /// da parcela j.</item>
+    /// <item>Data de lançamento dentro da janela do ciclo. A Pluggy já manda
+    /// a parcela futura com a data do mês em que ela vai cair.</item>
+    /// <item>Mês previsto (BillForecastDate), só se a data não cai em ciclo
+    /// nenhum.</item>
+    /// </list>
     /// </summary>
     private static void DistribuirTransacoes(List<Ciclo> ciclos, List<Transacao> compras)
     {
@@ -447,6 +506,14 @@ public static class FaturaCalculadora
             .GroupBy(c => c.Vencimento.ToString("yyyy-MM"))
             .ToDictionary(g => g.Key, g => g.First());
 
+        var fechamentoVaiProProximo = FechamentoVaiProProximoCiclo(ciclos, compras, porBillId);
+
+        // Parcelas com fatura oficial, pra servir de âncora às irmãs sem BillId.
+        var ancoras = compras
+            .Where(t => t.PluggyParcelaAtual is > 0 && t.PluggyParcelaTotal is > 1
+                        && t.PluggyBillId is { Length: > 0 } b && porBillId.ContainsKey(b))
+            .ToList();
+
         foreach (var transacao in compras)
         {
             Ciclo? destino = null;
@@ -454,17 +521,70 @@ public static class FaturaCalculadora
             if (transacao.PluggyBillId is { Length: > 0 } billId)
                 porBillId.TryGetValue(billId, out destino);
 
+            if (destino is null)
+                destino = CicloPelaParcelaIrma(ciclos, porBillId, ancoras, transacao);
+
+            destino ??= CicloPorData(ciclos, DataDeReferencia(transacao), fechamentoVaiProProximo);
+
             if (destino is null && transacao.PluggyFaturaPrevista is { Length: 7 } mes)
                 porMesVencimento.TryGetValue(mes, out destino);
 
-            destino ??= ciclos.FirstOrDefault(c => transacao.Data.Date > c.InicioExclusivo && transacao.Data.Date <= c.Fechamento)
-                        ?? ciclos.Last();
+            destino ??= DataDeReferencia(transacao) <= ciclos[0].Fechamento ? ciclos[0] : ciclos[^1];
 
             destino.Resumo.Transacoes.Add(transacao);
         }
 
         foreach (var ciclo in ciclos)
             ciclo.Resumo.Transacoes = ciclo.Resumo.Transacoes.OrderByDescending(t => t.Data).ToList();
+    }
+
+    private static Ciclo? CicloPelaParcelaIrma(
+        List<Ciclo> ciclos, Dictionary<string, Ciclo> porBillId, List<Transacao> ancoras, Transacao t)
+    {
+        if (t.PluggyParcelaAtual is not int k || k <= 0 || t.PluggyParcelaTotal is not int n || n <= 1) return null;
+        if (t.PluggyDataCompra is not DateTime compra) return null;
+
+        var irma = ancoras.FirstOrDefault(a =>
+            a != t
+            && a.PluggyParcelaTotal == n
+            && a.PluggyDataCompra?.Date == compra.Date
+            && Math.Abs(a.Valor - t.Valor) <= 0.02m);
+        if (irma is null) return null;
+
+        var indice = ciclos.IndexOf(porBillId[irma.PluggyBillId!]) + (k - irma.PluggyParcelaAtual!.Value);
+        return indice >= 0 && indice < ciclos.Count ? ciclos[indice] : null;
+    }
+
+    /// <summary>
+    /// O saldo devedor de verdade do cartão não passa do limite usado que o
+    /// banco informa. Desse limite sai primeiro o que está no ciclo aberto e
+    /// nos futuros (compras e parcelas já feitas); o que sobra é o máximo que
+    /// as faturas fechadas ainda podem estar devendo. Indo da fechada mais
+    /// recente pra mais antiga, a que cabe nesse resto continua em aberto; a
+    /// que não cabe não está sendo cobrada pelo banco e vira "quitada fora da
+    /// fatura" — senão uma dívida renegociada, ou paga por um caminho que a
+    /// Pluggy não mostra, ficaria pra sempre como atrasada.
+    /// </summary>
+    private static void LimitarAtrasoAoLimiteUsado(List<Ciclo> ciclos, decimal limiteUsado)
+    {
+        var naoFechadas = ciclos
+            .Where(c => c.Resumo.Estado != EstadoFatura.Fechada)
+            .Sum(c => Math.Max(0, c.Resumo.ValorTotal));
+        var disponivel = Math.Abs(limiteUsado) - naoFechadas;
+
+        foreach (var ciclo in ciclos.Where(c => c.Resumo.Estado == EstadoFatura.Fechada).OrderByDescending(c => c.Fechamento))
+        {
+            var saldo = ciclo.Resumo.SaldoRestante;
+            if (saldo <= 0.02m) continue;
+
+            if (saldo <= disponivel + 0.02m)
+            {
+                disponivel -= saldo;
+                continue;
+            }
+
+            ciclo.Resumo.QuitadaForaDaFatura = true;
+        }
     }
 
     /// <summary>
@@ -524,6 +644,7 @@ public static class FaturaCalculadora
         "Paga" => ("Paga", "text-bg-success"),
         "Parcialmente paga" => ("Parcialmente paga", "text-bg-warning"),
         "Em aberto" => ("Em aberto", "text-bg-light border text-secondary"),
+        "Quitada fora da fatura" => ("Quitada fora da fatura", "text-bg-info"),
         _ => ("Sem confirmação de pagamento", "text-bg-light border text-secondary")
     };
 }

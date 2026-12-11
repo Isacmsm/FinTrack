@@ -20,78 +20,39 @@
     private const int IdCategoriaRecebimentoFatura = 19;
 
     /// <summary>
-    /// "Credit card payment" na taxonomia da Pluggy. Vale mais que o
-    /// MapaMovimentacaoInterna abaixo, que casa a descrição em português que a
-    /// Nubank usa ("Pagamento recebido") — outro banco escreve outra coisa, o
-    /// categoryId é o mesmo pra todos.
+    /// Até onde a sincronização volta. 90 dias é o mínimo (pega o que a Pluggy
+    /// ainda está consolidando); se já existe transação importada mais antiga
+    /// nessa conta, volta até ela — assim toda linha gravada é reprocessada
+    /// com as regras atuais — limitado a um ano, que é o que a Pluggy costuma
+    /// guardar.
     /// </summary>
-    private const string PluggyCategoriaIdPagamentoCartao = "05100000";
+    private const int DiasMinimosSincronizacao = 90;
+    private const int DiasMaximosSincronizacao = 365;
 
     /// <summary>
-    /// Palavras-chave conhecidas na descrição -> categoria real do FinTrack.
-    /// Só se aplica a débitos (gasto de verdade); um crédito (estorno,
-    /// reembolso) nunca entra aqui, porque toda categoria mapeada é despesa —
-    /// jogar um crédito nela inflaria a despesa em vez de reduzir. Primeira
-    /// que bater na descrição vence. Baseado em texto pela mesma razão do
-    /// mapa de movimentação interna: ainda sem evidência real da taxonomia
-    /// própria da Pluggy (PluggyCategoria).
+    /// Categorias de sistema novas são achadas pela Chave (o Id depende da
+    /// ordem em que a migration rodou em cada banco). Se a migration não
+    /// rodou, cai nas genéricas — a importação continua funcionando, só sem
+    /// distinguir estorno e transferência própria.
     /// </summary>
-    private static readonly (string Chave, int IdCategoria)[] PalavrasChaveCategoria =
-    [
-        ("ifood", 5), ("sra cantina", 5), ("grupo madero", 5), ("farofa", 5), ("sorveteria", 5), ("emporio do pao", 5),
-        ("uber", 7),
-        ("amazon", 11), ("oboticario", 11),
-        ("totalpass", 8), ("drogaria", 8),
-        ("barbearia", 10), ("ingresso.com", 10),
-        ("claude", 12), ("anthropic", 12), ("apple.com", 12), ("discord", 12), ("nucel", 12), ("livepix", 12), ("steam", 12)
-    ];
-
-    private static int? CategoriaPorPalavraChave(string descricao)
+    private async Task<CategoriasSistema> CarregarCategoriasSistemaAsync()
     {
-        foreach (var (chave, idCategoria) in PalavrasChaveCategoria)
-        {
-            if (descricao.Contains(chave, StringComparison.OrdinalIgnoreCase)) return idCategoria;
-        }
+        var porChave = await Db.Categorias
+            .Where(c => c.IdUser == null && c.Chave != null)
+            .ToDictionaryAsync(c => c.Chave!, c => c.Id);
 
-        return null;
-    }
+        int Id(string chave, int seNaoExistir) => porChave.TryGetValue(chave, out var id) ? id : seNaoExistir;
 
-    /// <summary>
-    /// Descrições conhecidas de movimentação interna — dinheiro mudando de
-    /// lugar dentro das contas do próprio usuário (aplicação/resgate
-    /// automático de investimento, ou pagamento da própria fatura do
-    /// cartão), não receita/despesa de verdade. Cada descrição mapeia pro par
-    /// (categoria quando é débito, categoria quando é crédito). Regra
-    /// baseada em texto porque ainda não observamos se a taxonomia própria da
-    /// Pluggy (campo category/categoryId, já capturado em PluggyCategoria)
-    /// tem um valor melhor pra detectar isso.
-    /// </summary>
-    private static readonly Dictionary<string, (int Despesa, int Receita)> MapaMovimentacaoInterna = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["Aplicação RDB"] = (IdCategoriaInvestimentoAplicacao, IdCategoriaInvestimentoResgate),
-        ["Resgate RDB"] = (IdCategoriaInvestimentoAplicacao, IdCategoriaInvestimentoResgate),
-        ["Aplicação em Tesouro Direto"] = (IdCategoriaInvestimentoAplicacao, IdCategoriaInvestimentoResgate),
-        ["Valor recebido de Investimentos"] = (IdCategoriaInvestimentoAplicacao, IdCategoriaInvestimentoResgate),
-        ["Valor transferido para Investimentos"] = (IdCategoriaInvestimentoAplicacao, IdCategoriaInvestimentoResgate),
-        ["Pagamento de fatura"] = (IdCategoriaPagamentoFatura, IdCategoriaRecebimentoFatura),
-        ["Pagamento recebido"] = (IdCategoriaPagamentoFatura, IdCategoriaRecebimentoFatura)
-    };
-
-    /// <summary>
-    /// Dinheiro entrando num cartão de crédito é pagamento de fatura ou
-    /// estorno de compra, e as duas coisas não podem ser confundidas: o
-    /// pagamento quita fatura, o estorno abate compra. O categoryId da Pluggy
-    /// separa os dois sem depender da descrição; a descrição fica só como
-    /// segunda opção, pra conector que não categorize.
-    /// </summary>
-    private static bool EhPagamentoDeFatura(PluggyAccountDto conta, PluggyTransactionDto t)
-    {
-        if (conta.Type != "CREDIT" || t.Type != "CREDIT") return false;
-
-        return t.CategoryId == PluggyCategoriaIdPagamentoCartao
-               || (t.Description is { Length: > 0 } d
-                   && MapaMovimentacaoInterna.TryGetValue(d, out var par)
-                   && par.Receita == IdCategoriaRecebimentoFatura);
+        return new CategoriasSistema(
+            OutrasReceitas: IdCategoriaOutrasReceitas,
+            OutrasDespesas: IdCategoriaOutrasDespesas,
+            InvestimentoAplicacao: IdCategoriaInvestimentoAplicacao,
+            InvestimentoResgate: IdCategoriaInvestimentoResgate,
+            PagamentoFatura: IdCategoriaPagamentoFatura,
+            RecebimentoFatura: IdCategoriaRecebimentoFatura,
+            Estorno: Id(CategoriasSistema.ChaveEstorno, IdCategoriaOutrasReceitas),
+            TransferenciaPropriaSaida: Id(CategoriasSistema.ChaveTransferenciaPropriaSaida, IdCategoriaOutrasDespesas),
+            TransferenciaPropriaEntrada: Id(CategoriasSistema.ChaveTransferenciaPropriaEntrada, IdCategoriaOutrasReceitas));
     }
 
     public bool TemConexao { get; set; }
@@ -328,16 +289,82 @@
     }
 
     /// <summary>
-    /// Núcleo comum dos dois botões. "Buscar" só lê o que a Pluggy já tem;
-    /// "Atualizar" primeiro pede um PATCH /items — mas pro conector Meu
-    /// Pluggy isso é best-effort e pode não ter efeito real (a atualização de
-    /// verdade desse conector é diária/automática pela Pluggy, ou manual pelo
-    /// portal meu.pluggy.ai). Um 409 aí não é erro, só significa que já foi
-    /// atualizado recentemente, então seguimos pra ler mesmo assim.
-    /// A janela de busca é sempre fixa (90 dias), não um ponteiro que avança a
-    /// cada sincronização — evita perder silenciosamente uma transação que a
-    /// Pluggy ainda não tinha capturado da última vez.
+    /// Guarda o saldo de cada conta. No cartão o saldo é o limite usado, que
+    /// a FaturaCalculadora usa pra não mostrar como atrasada uma fatura que
+    /// já foi quitada por fora (ver FaturaCalculadora.LimitarAtrasoAoLimiteUsado).
     /// </summary>
+    private async Task SalvarContaAsync(int idUser, PluggyAccountDto conta)
+    {
+        var salva = await Db.PluggyContas.FirstOrDefaultAsync(c => c.IdUser == idUser && c.ContaPluggyId == conta.Id);
+        if (salva is null)
+        {
+            salva = new PluggyConta { IdUser = idUser, ContaPluggyId = conta.Id };
+            Db.PluggyContas.Add(salva);
+        }
+        salva.Nome = conta.Name;
+        salva.Tipo = conta.Type ?? "";
+        salva.Saldo = conta.Balance;
+        salva.AtualizadoEm = DateTime.UtcNow;
+    }
+
+    private async Task SalvarFaturasAsync(
+        string apiKey,
+        int idUser,
+        PluggyAccountDto conta,
+        List<(DateTime Data, decimal Valor, string Origem)> pagamentosDaConta)
+    {
+        var faturasPluggy = await PluggyApi.ListarFaturasAsync(apiKey, conta.Id);
+        var idsFaturasPluggy = faturasPluggy.Select(f => f.Id).ToList();
+        var faturasExistentesPorId = await Db.PluggyFaturas
+            .Where(f => f.IdUser == idUser && idsFaturasPluggy.Contains(f.BillId))
+            .ToDictionaryAsync(f => f.BillId);
+
+        foreach (var faturaPluggy in faturasPluggy)
+        {
+            // Sem vínculo com esta fatura de propósito: payments[] de uma
+            // fatura lista todo pagamento que caiu na janela dela, inclusive o
+            // que quitou a anterior e o que adiantou a seguinte. Quem casa
+            // pagamento com fatura é a FaturaCalculadora, pelas datas.
+            foreach (var p in faturaPluggy.Payments ?? [])
+                pagamentosDaConta.Add((p.PaymentDate.Date, Math.Abs(p.Amount), "bill"));
+
+            var valorPago = faturaPluggy.Payments?.Sum(p => p.Amount) ?? 0;
+            var dataUltimoPagamento = faturaPluggy.Payments?.Count > 0
+                ? faturaPluggy.Payments.Max(p => p.PaymentDate)
+                : (DateTime?)null;
+
+            if (!faturasExistentesPorId.TryGetValue(faturaPluggy.Id, out var faturaSalva))
+            {
+                faturaSalva = new PluggyFatura { IdUser = idUser, BillId = faturaPluggy.Id, ContaPluggyId = conta.Id };
+                Db.PluggyFaturas.Add(faturaSalva);
+            }
+            faturaSalva.ContaNome = conta.Name;
+            faturaSalva.DataVencimento = faturaPluggy.DueDate;
+            faturaSalva.DataFechamento = faturaPluggy.BillClosingDate;
+            faturaSalva.ValorTotal = faturaPluggy.TotalAmount;
+            faturaSalva.ValorMinimo = faturaPluggy.MinimumPaymentAmount;
+            faturaSalva.ValorPago = valorPago;
+            faturaSalva.DataUltimoPagamento = dataUltimoPagamento;
+
+            // Projeção, não a entidade (ver comentário nas transações).
+            LogPluggy.Registrar("SALVO", "fatura", faturaPluggy.Id,
+                JsonSerializer.Serialize(new
+                {
+                    faturaSalva.BillId,
+                    faturaSalva.ContaPluggyId,
+                    faturaSalva.ContaNome,
+                    faturaSalva.DataVencimento,
+                    faturaSalva.DataFechamento,
+                    faturaSalva.ValorTotal,
+                    faturaSalva.ValorMinimo,
+                    faturaSalva.ValorPago,
+                    faturaSalva.DataUltimoPagamento
+                }),
+                "ValorPago é a soma crua de payments[] e NÃO é status de pagamento — quem casa pagamento com " +
+                "fatura é a FaturaCalculadora, a partir de PluggyFaturaPagamento.");
+        }
+    }
+
     /// <summary>
     /// Grava os pagamentos de fatura da conta, deduplicados por (data, valor)
     /// — a chave natural, já que a Pluggy não dá id estável pra pagamento.
@@ -386,6 +413,18 @@
             "faturas e os outros dois não mudam nenhuma conta.");
     }
 
+    /// <summary>
+    /// Núcleo comum dos dois botões. "Buscar" só lê o que a Pluggy já tem;
+    /// "Atualizar" primeiro pede um PATCH /items — mas pro conector Meu
+    /// Pluggy isso é best-effort e pode não ter efeito real (a atualização de
+    /// verdade desse conector é diária/automática pela Pluggy, ou manual pelo
+    /// portal meu.pluggy.ai). Um 409 aí não é erro, só significa que já foi
+    /// atualizado recentemente, então seguimos pra ler mesmo assim.
+    /// A janela de busca nunca é um ponteiro que avança a cada sincronização:
+    /// são no mínimo 90 dias, e volta até a transação importada mais antiga
+    /// (até um ano), pra que toda linha gravada seja reprocessada com as
+    /// regras atuais — ver DiasMinimosSincronizacao.
+    /// </summary>
     private async Task<IActionResult> ImportarTransacoesAsync(int pluggyItemId, bool solicitarAtualizacao)
     {
         var idUser = IdUserAtual;
@@ -418,17 +457,26 @@
             "número — ver BRUTO GET /accounts pra essa lista) não é persistido em lugar nenhum; só Id/Name/Type " +
             "de cada conta viram ContaPluggyId/ContaNome/ContaTipo dentro de cada Transacao/PluggyFatura.");
 
-        var dataDe = DateTime.Today.AddDays(-90);
+        var fuso = TimeZoneInfo.Local;
+        var hoje = DateTime.Today;
         var novasTransacoes = 0;
+        var pendentesRemovidas = 0;
+
+        var categoriasSistema = await CarregarCategoriasSistemaAsync();
+        var categoriaEhDespesa = await Db.Categorias
+            .Where(c => c.IdUser == null || c.IdUser == idUser)
+            .ToDictionaryAsync(c => c.Id, c => c.Tipo);
 
         // Herda a categoria do comércio a partir da transação mais recente já
         // categorizada pro mesmo comércio (ex.: usuário mudou "iFood" pra
-        // "Delivery" em Transações — as próximas importações seguem isso, sem
-        // depender só da lista fixa de palavras-chave).
+        // "Delivery" em Transações). O que o usuário escolheu à mão vem
+        // primeiro; o ClassificadorPluggy ainda confere se a categoria
+        // combina com o sinal antes de herdar.
         var categoriaPorChaveComercio = new Dictionary<string, int>();
         var transacoesExistentesUsuario = await Db.Transacoes
             .Where(x => x.IdUser == idUser)
-            .OrderByDescending(x => x.Data)
+            .OrderByDescending(x => x.EditadaManualmente)
+            .ThenByDescending(x => x.Data)
             .Select(x => new { x.MerchantNome, x.Desc, x.IdCategoria })
             .ToListAsync();
         foreach (var tx in transacoesExistentesUsuario)
@@ -438,252 +486,122 @@
                 categoriaPorChaveComercio.TryAdd(chave, tx.IdCategoria);
         }
 
+        var classificador = new ClassificadorPluggy(categoriasSistema, categoriaPorChaveComercio, categoriaEhDespesa);
+
+        // Toda transação tocada nesta sincronização (nova ou já existente). A
+        // categoria só é decidida no fim, porque duas regras olham mais de uma
+        // transação de uma vez (Pix pago com o cartão; transferência entre
+        // contas do próprio dono, que pode envolver outra conta).
+        var transacoesDaSincronizacao = new List<Transacao>();
+        var inicioMaisAntigo = hoje;
+
         foreach (var conta in contas)
         {
+            await SalvarContaAsync(idUser, conta);
+
             // Pagamentos de fatura, juntando as duas fontes que a Pluggy tem
             // (bills[].payments[] e as transações do extrato do cartão) e
-            // deduplicando pela chave natural — nenhuma das duas é confiável
-            // sozinha: a Pluggy repete o mesmo pagamento com ids diferentes
-            // entre faturas, e repete de novo no extrato. Ver
-            // Models/PluggyFaturaPagamento.cs.
+            // deduplicando pela chave natural — ver Models/PluggyFaturaPagamento.cs.
             var pagamentosDaConta = new List<(DateTime Data, decimal Valor, string Origem)>();
 
             if (conta.Type == "CREDIT")
-            {
-                var faturasPluggy = await PluggyApi.ListarFaturasAsync(apiKey, conta.Id);
-                var idsFaturasPluggy = faturasPluggy.Select(f => f.Id).ToList();
-                var faturasExistentesPorId = await Db.PluggyFaturas
-                    .Where(f => idsFaturasPluggy.Contains(f.BillId))
-                    .ToDictionaryAsync(f => f.BillId);
+                await SalvarFaturasAsync(apiKey, idUser, conta, pagamentosDaConta);
 
-                foreach (var faturaPluggy in faturasPluggy)
-                {
-                    // Sem vínculo com esta fatura de propósito: payments[] de
-                    // uma fatura lista todo pagamento que caiu na janela dela,
-                    // inclusive o que quitou a anterior e o que adiantou a
-                    // seguinte (por isso a soma abaixo passa do total da
-                    // fatura em 4 das 6 faturas reais que testei). Quem casa
-                    // pagamento com fatura é a FaturaCalculadora, pelas datas.
-                    foreach (var p in faturaPluggy.Payments ?? [])
-                        pagamentosDaConta.Add((p.PaymentDate.Date, Math.Abs(p.Amount), "bill"));
-
-                    var valorPago = faturaPluggy.Payments?.Sum(p => p.Amount) ?? 0;
-                    var dataUltimoPagamento = faturaPluggy.Payments?.Count > 0
-                        ? faturaPluggy.Payments.Max(p => p.PaymentDate)
-                        : (DateTime?)null;
-
-                    PluggyFatura faturaSalva;
-                    if (faturasExistentesPorId.TryGetValue(faturaPluggy.Id, out var faturaExistente))
-                    {
-                        faturaExistente.ContaNome = conta.Name;
-                        faturaExistente.DataVencimento = faturaPluggy.DueDate;
-                        faturaExistente.DataFechamento = faturaPluggy.BillClosingDate;
-                        faturaExistente.ValorTotal = faturaPluggy.TotalAmount;
-                        faturaExistente.ValorMinimo = faturaPluggy.MinimumPaymentAmount;
-                        faturaExistente.ValorPago = valorPago;
-                        faturaExistente.DataUltimoPagamento = dataUltimoPagamento;
-                        faturaSalva = faturaExistente;
-                    }
-                    else
-                    {
-                        faturaSalva = new PluggyFatura
-                        {
-                            IdUser = idUser,
-                            BillId = faturaPluggy.Id,
-                            ContaPluggyId = conta.Id,
-                            ContaNome = conta.Name,
-                            DataVencimento = faturaPluggy.DueDate,
-                            DataFechamento = faturaPluggy.BillClosingDate,
-                            ValorTotal = faturaPluggy.TotalAmount,
-                            ValorMinimo = faturaPluggy.MinimumPaymentAmount,
-                            ValorPago = valorPago,
-                            DataUltimoPagamento = dataUltimoPagamento
-                        };
-                        Db.PluggyFaturas.Add(faturaSalva);
-                    }
-
-                    // Projeção, não a entidade: faturaExistente vem de uma query rastreada pelo EF, e o
-                    // change tracker faz fixup de navegação (IdUserNavigation etc.) sozinho sempre que
-                    // outro Usuario/Categoria já foi materializado neste mesmo DbContext — serializar a
-                    // entidade direto arrisca ciclo (JsonException) e derrubaria o Buscar inteiro.
-                    LogPluggy.Registrar("SALVO", "fatura", faturaPluggy.Id,
-                        JsonSerializer.Serialize(new
-                        {
-                            faturaSalva.BillId,
-                            faturaSalva.ContaPluggyId,
-                            faturaSalva.ContaNome,
-                            faturaSalva.DataVencimento,
-                            faturaSalva.DataFechamento,
-                            faturaSalva.ValorTotal,
-                            faturaSalva.ValorMinimo,
-                            faturaSalva.ValorPago,
-                            faturaSalva.DataUltimoPagamento
-                        }),
-                        "allowsInstallments (do BRUTO GET /bills) não tem coluna e não é salvo. ValorPago é a soma crua " +
-                        "de payments[] e NÃO é status de pagamento — quem casa pagamento com fatura é a FaturaCalculadora, " +
-                        "a partir de PluggyFaturaPagamento.");
-                }
-            }
+            var maisAntigaImportada = await Db.Transacoes
+                .Where(x => x.IdUser == idUser && x.ContaPluggyId == conta.Id && x.PluggyTransactionId != null)
+                .MinAsync(x => (DateTime?)x.Data);
+            var dataDe = new[] { hoje.AddDays(-DiasMinimosSincronizacao), maisAntigaImportada?.Date ?? hoje }.Min();
+            if (dataDe < hoje.AddDays(-DiasMaximosSincronizacao)) dataDe = hoje.AddDays(-DiasMaximosSincronizacao);
+            if (dataDe < inicioMaisAntigo) inicioMaisAntigo = dataDe;
 
             var transacoesPluggy = await PluggyApi.ListarTransacoesAsync(apiKey, conta.Id, dataDe);
 
-            // Uma consulta por conta, não uma por transação: pega de uma vez
-            // as que já existem localmente pra decidir update vs insert.
             var idsPluggy = transacoesPluggy.Select(t => t.Id).ToList();
             var existentesPorId = await Db.Transacoes
-                .Where(x => x.PluggyTransactionId != null && idsPluggy.Contains(x.PluggyTransactionId))
+                .Where(x => x.IdUser == idUser && x.PluggyTransactionId != null && idsPluggy.Contains(x.PluggyTransactionId))
                 .ToDictionaryAsync(x => x.PluggyTransactionId!);
 
             foreach (var t in transacoesPluggy)
             {
-                // Antes do desvio entre update e insert: o pagamento tem que
-                // ser coletado mesmo quando a transação já existe localmente,
-                // senão só a primeira importação enxergaria os pagamentos.
-                if (EhPagamentoDeFatura(conta, t))
-                    pagamentosDaConta.Add((t.Date.Date, Math.Abs(t.AmountInAccountCurrency ?? t.Amount), "extrato"));
-
-                if (existentesPorId.TryGetValue(t.Id, out var existente))
+                if (classificador.EhPagamentoDeFatura(conta.Type, t.Type == "CREDIT", t.Description, t.CategoryId))
                 {
-                    // Já importada — só atualiza os campos vindos da Pluggy
-                    // (merchant/conta podem ter sido adicionados depois que
-                    // essa linha foi criada), sem mexer em categoria ou valor,
-                    // que já podem ter sido ajustados manualmente pelo usuário.
-                    existente.MerchantNome = t.Merchant?.Name;
-                    existente.MerchantCnpj = t.Merchant?.Cnpj;
-                    existente.ContaPluggyId = conta.Id;
-                    existente.ContaNome = conta.Name;
-                    existente.ContaTipo = conta.Type;
-                    existente.PluggyBillId = t.CreditCardMetadata?.BillId;
-                    existente.PluggyFaturaPrevista = t.CreditCardMetadata?.BillForecastDate;
-                    existente.PluggyParcelaAtual = t.CreditCardMetadata?.InstallmentNumber;
-                    existente.PluggyParcelaTotal = t.CreditCardMetadata?.TotalInstallments;
-                    existente.PluggyValorCompraTotal = t.CreditCardMetadata?.TotalAmount;
-                    existente.PluggyDataCompra = t.CreditCardMetadata?.PurchaseDate;
-                    existente.MoedaOriginalCodigo = t.AmountInAccountCurrency.HasValue ? t.CurrencyCode : null;
-                    existente.ValorMoedaOriginal = t.AmountInAccountCurrency.HasValue ? Math.Abs(t.Amount) : null;
-
-                    // Único caso em que o Valor de uma transação já importada é
-                    // reescrito. Compra internacional tem dois valores: Amount
-                    // na moeda original (ex.: 21.57 USD) e AmountInAccountCurrency
-                    // no que saiu do cartão (114.95 BRL). Importações antigas
-                    // gravaram o primeiro, e como reimportação não mexe em Valor
-                    // (o usuário pode ter ajustado à mão), a linha ficaria errada
-                    // pra sempre — e some das faturas quase 100% do valor dela.
-                    // Só reescreve quando o Valor gravado é exatamente o número
-                    // na moeda estrangeira, que é assinatura do bug e não algo
-                    // que alguém digitaria por acaso.
-                    if (t.AmountInAccountCurrency is decimal valorNaConta
-                        && existente.Valor == Math.Abs(t.Amount)
-                        && existente.Valor != Math.Abs(valorNaConta))
-                    {
-                        existente.Valor = Math.Abs(valorNaConta);
-                    }
-
-                    // Projeção dos campos tocados, não a entidade "existente" — ela vem de uma query
-                    // rastreada (Db.Transacoes acima), e o EF pode ter feito fixup de navegação com
-                    // Categoria/Usuario já materializados neste DbContext; serializar a entidade arrisca
-                    // ciclo (Transacao → Categoria → Transacoes[] → Transacao) e derrubaria o Buscar.
-                    LogPluggy.Registrar("SALVO", "transação (já existia)", t.Id,
-                        JsonSerializer.Serialize(new
-                        {
-                            existente.MerchantNome,
-                            existente.MerchantCnpj,
-                            existente.ContaPluggyId,
-                            existente.ContaNome,
-                            existente.ContaTipo,
-                            existente.PluggyBillId,
-                            existente.PluggyFaturaPrevista,
-                            existente.PluggyParcelaAtual,
-                            existente.PluggyParcelaTotal,
-                            existente.PluggyValorCompraTotal,
-                            existente.PluggyDataCompra,
-                            existente.MoedaOriginalCodigo,
-                            existente.ValorMoedaOriginal
-                        }),
-                        "Valor/Data/IdCategoria/Desc ficaram como o usuário deixou; só os campos vindos da Pluggy foram " +
-                        "atualizados. Única exceção: compra internacional gravada com o valor em moeda estrangeira é " +
-                        "corrigida pro valor em BRL.");
-                    continue;
+                    var dataPagamento = RegrasPluggy.ParaHorarioLocal(t.Date, fuso).Date;
+                    pagamentosDaConta.Add((dataPagamento, Math.Abs(t.AmountInAccountCurrency ?? t.Amount), "extrato"));
                 }
 
-                var receita = t.Type == "CREDIT";
-                var descricao = t.Description ?? "";
-
-                int idCategoria;
-                if (EhPagamentoDeFatura(conta, t))
-                    idCategoria = IdCategoriaRecebimentoFatura;
-                else if (!string.IsNullOrWhiteSpace(descricao) && MapaMovimentacaoInterna.TryGetValue(descricao, out var par))
-                    idCategoria = receita ? par.Receita : par.Despesa;
-                else if (categoriaPorChaveComercio.TryGetValue(ComercioHelper.ChaveComercio(t.Merchant?.Name, descricao), out var idPorComercio))
-                    idCategoria = idPorComercio;
-                else if (!receita && CategoriaPorPalavraChave(descricao) is int idPorPalavraChave)
-                    idCategoria = idPorPalavraChave;
-                else
-                    idCategoria = receita ? IdCategoriaOutrasReceitas : IdCategoriaOutrasDespesas;
-
-                var novaTransacao = new Transacao
+                if (!existentesPorId.TryGetValue(t.Id, out var transacao))
                 {
-                    IdUser = idUser,
-                    Desc = string.IsNullOrWhiteSpace(t.Description) ? conta.Name : t.Description,
-                    // Compra internacional: Amount vem na moeda original (ex.:
-                    // USD), AmountInAccountCurrency é o que realmente saiu da
-                    // conta em BRL.
-                    Valor = Math.Abs(t.AmountInAccountCurrency ?? t.Amount),
-                    Data = t.Date,
-                    IdCategoria = idCategoria,
-                    PluggyTransactionId = t.Id,
-                    PluggyCategoria = t.Category,
-                    PluggyCategoriaId = t.CategoryId,
-                    MerchantNome = t.Merchant?.Name,
-                    MerchantCnpj = t.Merchant?.Cnpj,
-                    ContaPluggyId = conta.Id,
-                    ContaNome = conta.Name,
-                    ContaTipo = conta.Type,
-                    PluggyBillId = t.CreditCardMetadata?.BillId,
-                    PluggyFaturaPrevista = t.CreditCardMetadata?.BillForecastDate,
-                    PluggyParcelaAtual = t.CreditCardMetadata?.InstallmentNumber,
-                    PluggyParcelaTotal = t.CreditCardMetadata?.TotalInstallments,
-                    PluggyValorCompraTotal = t.CreditCardMetadata?.TotalAmount,
-                    PluggyDataCompra = t.CreditCardMetadata?.PurchaseDate,
-                    MoedaOriginalCodigo = t.AmountInAccountCurrency.HasValue ? t.CurrencyCode : null,
-                    ValorMoedaOriginal = t.AmountInAccountCurrency.HasValue ? Math.Abs(t.Amount) : null
-                };
-                Db.Transacoes.Add(novaTransacao);
-                novasTransacoes++;
+                    transacao = new Transacao { IdUser = idUser, IdCategoria = IdCategoriaOutrasDespesas };
+                    Db.Transacoes.Add(transacao);
+                    novasTransacoes++;
+                }
 
-                // Projeção, não a entidade — mesmo motivo do bloco de update acima: depois do Add,
-                // o change tracker do EF pode ligar IdCategoriaNavigation/IdUserNavigation a qualquer
-                // Categoria/Usuario já materializado neste DbContext, arriscando ciclo na serialização.
-                LogPluggy.Registrar("SALVO", "transação (nova)", t.Id,
+                ImportadorPluggy.Preencher(transacao, t, conta, fuso);
+                transacoesDaSincronizacao.Add(transacao);
+
+                // Projeção, não a entidade: o change tracker pode ligar
+                // IdCategoriaNavigation/IdUserNavigation e a serialização entraria em ciclo.
+                LogPluggy.Registrar("SALVO", transacao.Id == 0 ? "transação (nova)" : "transação (reprocessada)", t.Id,
                     JsonSerializer.Serialize(new
                     {
-                        novaTransacao.Desc,
-                        novaTransacao.Valor,
-                        novaTransacao.Data,
-                        novaTransacao.IdCategoria,
-                        novaTransacao.PluggyTransactionId,
-                        novaTransacao.PluggyCategoria,
-                        novaTransacao.PluggyCategoriaId,
-                        novaTransacao.MerchantNome,
-                        novaTransacao.MerchantCnpj,
-                        novaTransacao.ContaPluggyId,
-                        novaTransacao.ContaNome,
-                        novaTransacao.ContaTipo,
-                        novaTransacao.PluggyBillId,
-                        novaTransacao.PluggyFaturaPrevista,
-                        novaTransacao.PluggyParcelaAtual,
-                        novaTransacao.PluggyParcelaTotal,
-                        novaTransacao.PluggyValorCompraTotal,
-                        novaTransacao.PluggyDataCompra,
-                        novaTransacao.MoedaOriginalCodigo,
-                        novaTransacao.ValorMoedaOriginal
+                        transacao.Desc,
+                        transacao.Valor,
+                        transacao.Data,
+                        transacao.PluggyTipo,
+                        transacao.PluggyStatus,
+                        transacao.PluggyDataLancamento,
+                        transacao.PluggyBillId,
+                        transacao.PluggyFaturaPrevista,
+                        transacao.PluggyParcelaAtual,
+                        transacao.PluggyParcelaTotal,
+                        transacao.PluggyMesmaTitularidade,
+                        transacao.EditadaManualmente
                     }),
-                    "Tudo que a Pluggy trouxe pra esta transação e não aparece aqui foi descartado — ver o BRUTO " +
-                    "GET /v2/transactions com o mesmo id.");
+                    "Data convertida pro fuso local. Linha editada à mão mantém descrição, valor, data e categoria; " +
+                    "o resto vem sempre da Pluggy. A categoria é decidida no fim da sincronização.");
+            }
+
+            // Pendente que a Pluggy parou de mandar foi cancelado ou virou
+            // outra transação (posted, com outro id). Só dentro da janela
+            // buscada — fora dela, "não veio" não quer dizer nada.
+            var pendentesSumidos = await Db.Transacoes
+                .Where(x => x.IdUser == idUser
+                            && x.ContaPluggyId == conta.Id
+                            && x.PluggyStatus == "PENDING"
+                            && !x.EditadaManualmente
+                            && x.Data >= dataDe
+                            && x.PluggyTransactionId != null
+                            && !idsPluggy.Contains(x.PluggyTransactionId))
+                .ToListAsync();
+            if (pendentesSumidos.Count > 0)
+            {
+                Db.Transacoes.RemoveRange(pendentesSumidos);
+                pendentesRemovidas += pendentesSumidos.Count;
+                LogPluggy.Registrar("REMOVIDO", $"{pendentesSumidos.Count} pendente(s) que a Pluggy deixou de mandar", conta.Id,
+                    JsonSerializer.Serialize(pendentesSumidos.Select(x => new { x.PluggyTransactionId, x.Desc, x.Valor, x.Data })),
+                    "Transação pendente cancelada ou substituída pela versão definitiva.");
             }
 
             await SalvarPagamentosDeFaturaAsync(idUser, conta.Id, pagamentosDaConta, LogPluggy);
         }
+
+        // Transferência entre contas próprias pode ter a outra ponta numa
+        // conta de outro banco (outro Item), já gravada antes: entra no
+        // cálculo também, e é reclassificada junto se casar.
+        var idsDaSincronizacao = transacoesDaSincronizacao.Select(t => t.PluggyTransactionId).ToHashSet();
+        var desdeOutrasContas = inicioMaisAntigo.AddDays(-RegrasPluggy.DiasTransferenciaEntreContas);
+        var outrasContas = (await Db.Transacoes
+                .Where(x => x.IdUser == idUser && x.PluggyTipo != null && x.ContaTipo != "CREDIT" && x.Data >= desdeOutrasContas)
+                .ToListAsync())
+            .Where(x => !idsDaSincronizacao.Contains(x.PluggyTransactionId))
+            .ToList();
+
+        var recategorizadas = ImportadorPluggy.Classificar(transacoesDaSincronizacao.Concat(outrasContas).ToList(), classificador);
+
+        LogPluggy.Registrar("SALVO", "categorias", item.ItemId,
+            JsonSerializer.Serialize(new { novasTransacoes, recategorizadas, pendentesRemovidas }),
+            "Linhas já gravadas só mudam de categoria quando a atual contradiz o sinal, quando é uma categoria " +
+            "decidida por regra (fatura, estorno, transferência própria, investimento) ou quando é a genérica.");
 
         var investimentosPluggy = await PluggyApi.ListarInvestimentosAsync(apiKey, item.ItemId);
         var idsInvestimentosPluggy = investimentosPluggy.Select(i => i.Id).ToList();

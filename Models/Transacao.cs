@@ -80,6 +80,39 @@ public partial class Transacao
 
     public decimal? ValorMoedaOriginal { get; set; }
 
+    /// <summary>
+    /// "DEBIT" ou "CREDIT", como a Pluggy mandou. <see cref="Valor"/> é sempre
+    /// positivo e o sinal fica implícito na categoria (receita/despesa) — este
+    /// campo guarda o sinal real da origem, pra regra que impede um crédito de
+    /// cair numa categoria de despesa (e o contrário) poder ser reaplicada a
+    /// cada sincronização.
+    /// </summary>
+    public string? PluggyTipo { get; set; }
+
+    /// <summary>"POSTED" ou "PENDING". Pendente pode mudar de valor/data ou sumir na Pluggy.</summary>
+    public string? PluggyStatus { get; set; }
+
+    /// <summary>
+    /// creditCardMetadata.billPostDate: dia em que o lançamento entrou no
+    /// cartão (já no calendário do banco, sem hora). É ele que decide a
+    /// fatura — a data da compra pode ser dias antes.
+    /// </summary>
+    public DateTime? PluggyDataLancamento { get; set; }
+
+    /// <summary>
+    /// true quando a contraparte (quem pagou, num crédito; quem recebeu, num
+    /// débito) tem o mesmo CPF/CNPJ do dono da conta. O documento em si não é
+    /// gravado — só o resultado da comparação.
+    /// </summary>
+    public bool? PluggyMesmaTitularidade { get; set; }
+
+    /// <summary>
+    /// O usuário mexeu nesta linha (categoria, valor, data ou descrição).
+    /// A sincronização reprocessa toda transação importada a cada vez —
+    /// menos estas, que ficam exatamente como o usuário deixou.
+    /// </summary>
+    public bool EditadaManualmente { get; set; }
+
     public virtual Categoria IdCategoriaNavigation { get; set; } = null!;
 
     public virtual Usuario IdUserNavigation { get; set; } = null!;

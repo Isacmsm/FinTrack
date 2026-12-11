@@ -40,7 +40,9 @@
         var hoje = DateTime.Today;
 
         var inicioAtual = new DateTime(hoje.Year, hoje.Month, 1);
-        var fimAtual = inicioAtual.AddMonths(1);
+        // O mês atual vai só até hoje: parcela futura já importada da Pluggy
+        // ainda não é gasto.
+        var fimAtual = hoje.AddDays(1);
         var inicioAnterior = inicioAtual.AddMonths(-1);
         var fimAnterior = inicioAtual;
 
