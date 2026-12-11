@@ -22,6 +22,37 @@ namespace FinTrack.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("FinTrack.Models.AlertaConfig", b =>
+                {
+                    b.Property<int>("IdUser")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime");
+
+                    b.Property<int>("DiasAvisoFatura")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MesesParaMedia")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinimoComprasMesmoComercio")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PercentualAcimaDaMedia")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PercentualOrcamento")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("SaldoMinimo")
+                        .HasColumnType("money");
+
+                    b.HasKey("IdUser");
+
+                    b.ToTable("AlertaConfig", (string)null);
+                });
+
             modelBuilder.Entity("FinTrack.Models.Banco", b =>
                 {
                     b.Property<int>("Id")
@@ -915,6 +946,16 @@ namespace FinTrack.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Usuario", (string)null);
+                });
+
+            modelBuilder.Entity("FinTrack.Models.AlertaConfig", b =>
+                {
+                    b.HasOne("FinTrack.Models.Usuario", null)
+                        .WithOne()
+                        .HasForeignKey("FinTrack.Models.AlertaConfig", "IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_AlertaConfig_Usuario");
                 });
 
             modelBuilder.Entity("FinTrack.Models.Caixinha", b =>
