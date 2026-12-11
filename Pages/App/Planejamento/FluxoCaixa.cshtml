@@ -1,0 +1,197 @@
+@page
+@using System.Globalization
+@using System.Text.Json
+@using Microsoft.AspNetCore.Http
+@using FinTrack.Data
+@inject FinTrackDbContext Db
+@functions {
+
+    public ResultadoFluxo Resultado { get; set; } = new();
+    public decimal SaldoInicial { get; set; }
+    public decimal Teto { get; set; }
+    public bool TemContaCorrente { get; set; }
+    public int Dias { get; set; } = 60;
+    public string SerieJson { get; set; } = "[]";
+
+    private int IdUserAtual => HttpContext.Session.GetInt32("IdUser")!.Value;
+
+    public async Task OnGetAsync(int? dias)
+    {
+        Dias = dias is 30 or 60 or 90 ? dias.Value : 60;
+        var hoje = DateTime.Today;
+
+        // Meses suficientes pra cobrir o período; o cálculo diário só usa as
+        // mesmas entradas do Planejamento.
+        var meses = (hoje.AddDays(Dias).Year - hoje.Year) * 12 + hoje.AddDays(Dias).Month - hoje.Month + 1;
+        var dados = await PlanejamentoDados.CarregarAsync(Db, IdUserAtual, hoje, meses);
+
+        SaldoInicial = dados.Entrada.SaldoInicial;
+        Teto = dados.Entrada.TetoGastosMensal;
+        TemContaCorrente = dados.TemContaCorrente;
+        Resultado = FluxoCaixaCalculadora.Calcular(dados.Entrada, Dias);
+
+        SerieJson = JsonSerializer.Serialize(Resultado.Dias.Select(d => new
+        {
+            x = d.Data.ToString("yyyy-MM-dd"),
+            y = Math.Round(d.Saldo, 2)
+        }));
+    }
+}
+@{
+    ViewData["Title"] = "Fluxo de caixa";
+    var culturaBr = new CultureInfo("pt-BR");
+    string Dinheiro(decimal v) => v.ToString("C", culturaBr);
+    string Dia(DateTime d) => d.ToString("ddd, dd/MM", culturaBr);
+
+    var menor = Resultado.MenorSaldo;
+    var negativo = Resultado.PrimeiroNegativo;
+    var ultimo = Resultado.Dias.LastOrDefault();
+    var diasComMovimento = Resultado.Dias.Where(d => d.Movimentos.Count > 0).ToList();
+}
+
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+    <div>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Fluxo de caixa</h1>
+        <p class="text-slate-500 mt-1 mb-0">O saldo em conta dia a dia, com o que já está marcado pra entrar e sair</p>
+    </div>
+    <div class="flex items-center gap-2">
+        @foreach (var opcao in new[] { 30, 60, 90 })
+        {
+            <a href="?dias=@opcao" class="btn btn-sm @(Dias == opcao ? "btn-primary" : "btn-outline-secondary")">@opcao dias</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-6">
+    <div class="col-sm-6 col-lg-4">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Saldo em conta hoje</p>
+                <p class="text-2xl font-bold text-slate-900 mb-0">@Dinheiro(SaldoInicial)</p>
+                @if (!TemContaCorrente)
+                {
+                    <p class="text-xs text-slate-500 mt-1 mb-0">Sincronize o Meu Pluggy pra trazer o saldo das contas.</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Ponto mais baixo</p>
+                @if (menor is not null)
+                {
+                    <p class="text-2xl font-bold @(menor.Saldo >= 0 ? "text-slate-900" : "text-red-600") mb-0">@Dinheiro(menor.Saldo)</p>
+                    <p class="text-xs text-slate-500 mt-1 mb-0">Em @Dia(menor.Data)</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="card shadow-sm h-full">
+            <div class="card-body">
+                <p class="text-slate-500 text-sm mb-1">Saldo daqui a @Dias dias</p>
+                @if (ultimo is not null)
+                {
+                    <p class="text-2xl font-bold @(ultimo.Saldo >= 0 ? "text-slate-900" : "text-red-600") mb-0">@Dinheiro(ultimo.Saldo)</p>
+                    <p class="text-xs text-slate-500 mt-1 mb-0">Em @Dia(ultimo.Data)</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (negativo is not null)
+{
+    <div class="alert alert-warning">
+        Em <strong>@Dia(negativo.Data)</strong> o saldo fica negativo (@Dinheiro(negativo.Saldo)).
+        Vale olhar o que vence perto desse dia no <a href="/App/Planejamento">Planejamento</a>.
+    </div>
+}
+
+<div class="card shadow-sm mb-6">
+    <div class="card-header bg-white font-semibold">Saldo projetado</div>
+    <div class="card-body">
+        <div id="graficoFluxo"></div>
+        <p class="text-xs text-slate-500 mb-0 mt-2">
+            @if (Teto > 0)
+            {
+                <span>Os gastos do dia a dia (teto de @Dinheiro(Teto) por mês) saem um pouco a cada dia.</span>
+            }
+            else
+            {
+                <span>Sem teto de gastos definido no <a href="/App/Planejamento">Planejamento</a>, só entra o que já está marcado.</span>
+            }
+            Lançamentos planejados e aportes em caixinhas entram no dia 1 de cada mês.
+        </p>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white font-semibold">Dias com movimento</div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Dia</th>
+                    <th>O que acontece</th>
+                    <th class="text-right">Saldo no fim do dia</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in diasComMovimento)
+                {
+                    <tr>
+                        <td class="whitespace-nowrap capitalize">@Dia(d.Data)</td>
+                        <td>
+                            <ul class="list-none pl-0 mb-0 text-sm">
+                                @foreach (var m in d.Movimentos)
+                                {
+                                    <li class="flex justify-between gap-4">
+                                        <span class="truncate">@m.Descricao</span>
+                                        <span class="whitespace-nowrap @(m.Valor > 0 ? "text-emerald-600" : "text-slate-700")">@(m.Valor > 0 ? "+ " : "- ")@Dinheiro(Math.Abs(m.Valor))</span>
+                                    </li>
+                                }
+                            </ul>
+                        </td>
+                        <td class="text-right font-semibold whitespace-nowrap @(d.Saldo >= 0 ? "text-slate-900" : "text-red-600")">@Dinheiro(d.Saldo)</td>
+                    </tr>
+                }
+                @if (diasComMovimento.Count == 0)
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-slate-500 py-6">
+                            Nada marcado pros próximos @Dias dias. Cadastre salário e contas fixas em
+                            <a href="/App/ControleFinanceiro/Recorrentes">Recorrentes</a>.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const serieFluxo = @Html.Raw(SerieJson);
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        if (serieFluxo.length > 0) {
+            new ApexCharts(document.querySelector('#graficoFluxo'), {
+                chart: { type: 'area', height: 300, toolbar: { show: false }, zoom: { enabled: false }, fontFamily: 'Plus Jakarta Sans, sans-serif' },
+                series: [{ name: 'Saldo', data: serieFluxo }],
+                colors: ['#059669'],
+                stroke: { curve: 'stepline', width: 2 },
+                fill: { type: 'solid', opacity: 0.08 },
+                dataLabels: { enabled: false },
+                xaxis: { type: 'datetime', labels: { datetimeUTC: false, format: 'dd/MM' } },
+                yaxis: { labels: { formatter: function (v) { return formatarMoeda(v); } } },
+                annotations: { yaxis: [{ y: 0, borderColor: '#dc2626', strokeDashArray: 4 }] },
+                tooltip: { x: { format: 'dd/MM/yyyy' }, y: { formatter: function (v) { return formatarMoeda(v); } } }
+            }).render();
+        }
+    </script>
+}
