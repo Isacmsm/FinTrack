@@ -17,6 +17,11 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- ImplicitUsings não inclui o xUnit: sem isso [Fact] e Assert não compilam. -->
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\FinTrack.csproj" />
   </ItemGroup>
