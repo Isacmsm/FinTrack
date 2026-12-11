@@ -42,6 +42,8 @@ public partial class FinTrackDbContext : DbContext
 
     public virtual DbSet<PlanejamentoConfig> PlanejamentoConfigs { get; set; }
 
+    public virtual DbSet<AlertaConfig> AlertaConfigs { get; set; }
+
     public virtual DbSet<Orcamento> Orcamentos { get; set; }
 
     public virtual DbSet<MetaInvestimento> Metas { get; set; }
@@ -341,6 +343,21 @@ public partial class FinTrackDbContext : DbContext
                 .HasForeignKey<PlanejamentoConfig>(d => d.IdUser)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_PlanejamentoConfig_Usuario");
+        });
+
+        modelBuilder.Entity<AlertaConfig>(entity =>
+        {
+            entity.ToTable("AlertaConfig");
+
+            entity.HasKey(e => e.IdUser);
+            entity.Property(e => e.IdUser).ValueGeneratedNever();
+            entity.Property(e => e.SaldoMinimo).HasColumnType("money");
+            entity.Property(e => e.AtualizadoEm).HasColumnType("datetime");
+
+            entity.HasOne<Usuario>().WithOne()
+                .HasForeignKey<AlertaConfig>(d => d.IdUser)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_AlertaConfig_Usuario");
         });
 
         modelBuilder.Entity<PluggyFaturaPagamento>(entity =>

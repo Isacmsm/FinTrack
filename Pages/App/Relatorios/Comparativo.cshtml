@@ -31,23 +31,62 @@
     public string NomeMesAtual { get; set; } = "";
     public string NomeMesAnterior { get; set; } = "";
 
+    // Escolha dos meses (?mes=2026-12&com=2026-11). Quando o mês escolhido é
+    // o atual, ele só vai até hoje, então por padrão o outro mês também é
+    // cortado no mesmo dia, pra comparar períodos iguais (?periodo=inteiro
+    // desliga isso).
+    public string MesSelecionado { get; set; } = "";
+    public string MesComparado { get; set; } = "";
+    public bool MesmoPeriodo { get; set; }
+    public bool MesAtualParcial { get; set; }
+    public int DiaCorte { get; set; }
+    public List<(string Valor, string Nome)> OpcoesMes { get; set; } = [];
+
+    // Histórico: despesas por categoria nos 6 meses até o mês escolhido.
+    private const int MesesHistorico = 6;
+    public List<DateTime> MesesDoHistorico { get; set; } = [];
+    public List<(string Nome, decimal[] Valores)> Historico { get; set; } = [];
+
     private int IdUserAtual => HttpContext.Session.GetInt32("IdUser")!.Value;
 
-    public async Task OnGetAsync()
+    public async Task OnGetAsync(string? mes, string? com, string? periodo)
     {
         var idUser = IdUserAtual;
         var culturaBr = new CultureInfo("pt-BR");
         var hoje = DateTime.Today;
+        var mesHoje = new DateTime(hoje.Year, hoje.Month, 1);
 
-        var inicioAtual = new DateTime(hoje.Year, hoje.Month, 1);
+        static DateTime? LerMes(string? valor) =>
+            DateTime.TryParseExact(valor, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+                ? new DateTime(d.Year, d.Month, 1)
+                : null;
+
+        // Mês no futuro não tem gasto ainda: volta pro mês atual.
+        var inicioAtual = LerMes(mes) is { } m && m <= mesHoje ? m : mesHoje;
+        var inicioAnterior = LerMes(com) is { } c && c <= mesHoje && c != inicioAtual ? c : inicioAtual.AddMonths(-1);
+
+        MesAtualParcial = inicioAtual == mesHoje;
+        MesmoPeriodo = MesAtualParcial && periodo != "inteiro";
+        DiaCorte = hoje.Day;
+
         // O mês atual vai só até hoje: parcela futura já importada da Pluggy
         // ainda não é gasto.
-        var fimAtual = hoje.AddDays(1);
-        var inicioAnterior = inicioAtual.AddMonths(-1);
-        var fimAnterior = inicioAtual;
+        var fimAtual = MesAtualParcial ? hoje.AddDays(1) : inicioAtual.AddMonths(1);
+        var fimAnteriorInteiro = inicioAnterior == mesHoje ? hoje.AddDays(1) : inicioAnterior.AddMonths(1);
+        var fimAnterior = MesmoPeriodo
+            ? new[] { inicioAnterior.AddDays(Math.Min(hoje.Day, DateTime.DaysInMonth(inicioAnterior.Year, inicioAnterior.Month))), fimAnteriorInteiro }.Min()
+            : fimAnteriorInteiro;
 
-        NomeMesAtual = culturaBr.DateTimeFormat.GetMonthName(inicioAtual.Month);
-        NomeMesAnterior = culturaBr.DateTimeFormat.GetMonthName(inicioAnterior.Month);
+        string Nome(DateTime d) => culturaBr.DateTimeFormat.GetMonthName(d.Month) + (d.Year != hoje.Year ? $" de {d.Year}" : "");
+        NomeMesAtual = Nome(inicioAtual);
+        NomeMesAnterior = Nome(inicioAnterior);
+        MesSelecionado = inicioAtual.ToString("yyyy-MM");
+        MesComparado = inicioAnterior.ToString("yyyy-MM");
+
+        OpcoesMes = Enumerable.Range(0, 24)
+            .Select(i => mesHoje.AddMonths(-i))
+            .Select(d => (d.ToString("yyyy-MM"), culturaBr.TextInfo.ToTitleCase(culturaBr.DateTimeFormat.GetMonthName(d.Month)) + "/" + d.Year))
+            .ToList();
 
         async Task<decimal> SomarAsync(DateTime inicio, DateTime fim, bool tipoDespesa) =>
             await Db.Transacoes
@@ -95,6 +134,26 @@
         ComparativoJson = JsonSerializer.Serialize(ComparativoCategorias
             .Take(8)
             .Select(l => new { nome = l.Nome, atual = l.Atual, anterior = l.Anterior }));
+
+        // --- Histórico de 6 meses ---
+        var inicioHistorico = inicioAtual.AddMonths(-(MesesHistorico - 1));
+        var fimHistorico = MesAtualParcial ? hoje.AddDays(1) : inicioAtual.AddMonths(1);
+        MesesDoHistorico = Enumerable.Range(0, MesesHistorico).Select(i => inicioHistorico.AddMonths(i)).ToList();
+
+        var linhasHistorico = await Db.Transacoes
+            .Where(t => t.IdUser == idUser && t.Data >= inicioHistorico && t.Data < fimHistorico
+                        && t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
+            .GroupBy(t => new { t.IdCategoriaNavigation.Nome, t.Data.Year, t.Data.Month })
+            .Select(g => new { g.Key.Nome, g.Key.Year, g.Key.Month, Total = g.Sum(t => t.Valor) })
+            .ToListAsync();
+
+        Historico = linhasHistorico
+            .GroupBy(l => l.Nome)
+            .Select(g => (g.Key, MesesDoHistorico
+                .Select(d => g.Where(l => l.Year == d.Year && l.Month == d.Month).Sum(l => l.Total))
+                .ToArray()))
+            .OrderByDescending(h => h.Item2.Sum())
+            .ToList();
     }
 }
 @{
@@ -102,8 +161,46 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Comparativo mensal</h1>
-<p class="text-slate-500 mt-1">@NomeMesAnterior x @NomeMesAtual, categoria por categoria</p>
+<div class="flex items-end justify-between flex-wrap gap-4">
+    <div>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Comparativo mensal</h1>
+        <p class="text-slate-500 mt-1 mb-0">
+            @NomeMesAnterior x @NomeMesAtual, categoria por categoria
+            @if (MesmoPeriodo)
+            {
+                <span>(do dia 1 ao dia @DiaCorte nos dois meses)</span>
+            }
+        </p>
+    </div>
+    <form method="get" class="flex items-end gap-2 flex-wrap">
+        <div>
+            <label for="mesSel" class="form-label text-xs mb-1">Mês</label>
+            <select id="mesSel" name="mes" class="form-select form-select-sm" onchange="this.form.submit()">
+                @foreach (var (valor, nome) in OpcoesMes)
+                {
+                    <option value="@valor" selected="@(valor == MesSelecionado)">@nome</option>
+                }
+            </select>
+        </div>
+        <div>
+            <label for="comSel" class="form-label text-xs mb-1">Comparar com</label>
+            <select id="comSel" name="com" class="form-select form-select-sm" onchange="this.form.submit()">
+                @foreach (var (valor, nome) in OpcoesMes)
+                {
+                    <option value="@valor" selected="@(valor == MesComparado)">@nome</option>
+                }
+            </select>
+        </div>
+        @if (MesAtualParcial)
+        {
+            <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="periodoInteiro" name="periodo" value="inteiro"
+                       checked="@(!MesmoPeriodo)" onchange="this.form.submit()" />
+                <label class="form-check-label text-sm" for="periodoInteiro">Outro mês inteiro</label>
+            </div>
+        }
+    </form>
+</div>
 
 <div class="row g-3 my-1 mb-6">
     <div class="col-sm-6 col-lg-3">
@@ -204,6 +301,48 @@
                 }
             </tbody>
         </table>
+    </div>
+</div>
+
+<div class="card shadow-sm mt-6">
+    <div class="card-header bg-white font-semibold">Despesas por categoria nos últimos @MesesDoHistorico.Count meses</div>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    @foreach (var d in MesesDoHistorico)
+                    {
+                        <th class="text-right capitalize whitespace-nowrap">@d.ToString("MMM/yy", culturaBr)</th>
+                    }
+                    <th class="text-right">Média</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var (nome, valores) in Historico)
+                {
+                    var comValor = valores.Where(v => v > 0).ToList();
+                    var media = comValor.Count > 0 ? comValor.Average() : 0;
+                    <tr>
+                        <td>@nome</td>
+                        @foreach (var v in valores)
+                        {
+                            <td class="text-right whitespace-nowrap @(v == 0 ? "text-slate-400" : media > 0 && v > media * 1.3m ? "text-red-600 font-semibold" : "")">@(v == 0 ? "—" : v.ToString("C0", culturaBr))</td>
+                        }
+                        <td class="text-right whitespace-nowrap text-slate-500">@media.ToString("C0", culturaBr)</td>
+                    </tr>
+                }
+                @if (Historico.Count == 0)
+                {
+                    <tr>
+                        <td colspan="@(MesesDoHistorico.Count + 2)" class="text-center text-slate-500 py-6">Sem despesas nesse período</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer text-xs text-slate-500">
+        Em vermelho, meses com gasto mais de 30% acima da média da categoria. A média ignora os meses sem gasto@(MesAtualParcial ? "; o mês atual vai até hoje" : "").
     </div>
 </div>
 

@@ -2,13 +2,21 @@
 @using System.Globalization
 @using Microsoft.AspNetCore.Http
 @using FinTrack.Data
+@using FinTrack.Models
 @using Microsoft.EntityFrameworkCore
 @inject FinTrackDbContext Db
 @functions {
 
-    private const int QuantidadeMinimaComercioRepetido = 3;
-    private const decimal LimiarAcimaDaMedia = 1.3m; // 30% acima da média já vira alerta
-    private const int MesesDeHistoricoParaMedia = 3;
+    // Limites definidos pelo usuário (Configurar limites). Sem configuração
+    // salva, valem os padrões de AlertaConfig: 3 compras, 30% acima da média
+    // dos últimos 3 meses, 80% da meta do Orçamento, faturas em 5 dias.
+    public AlertaConfig Config { get; set; } = new();
+    private int QuantidadeMinimaComercioRepetido => Config.MinimoComprasMesmoComercio;
+    private decimal LimiarAcimaDaMedia => 1 + Config.PercentualAcimaDaMedia / 100m;
+    private int MesesDeHistoricoParaMedia => Config.MesesParaMedia;
+
+    // Quantos dias à frente o alerta de saldo baixo olha.
+    private const int DiasProjecaoSaldo = 60;
 
     public class AlertaComercio
     {
@@ -25,7 +33,29 @@
         public decimal PercentualDaMedia { get; set; }
     }
 
+    public class AlertaOrcamento
+    {
+        public string Nome { get; set; } = "";
+        public decimal Gasto { get; set; }
+        public decimal Meta { get; set; }
+        public decimal Percentual { get; set; }
+    }
+
+    public class ConfigRequest
+    {
+        public int? MinimoComprasMesmoComercio { get; set; }
+        public int? PercentualAcimaDaMedia { get; set; }
+        public int? MesesParaMedia { get; set; }
+        public int? PercentualOrcamento { get; set; }
+        public int? DiasAvisoFatura { get; set; }
+        public decimal? SaldoMinimo { get; set; }
+    }
+
     public List<AlertaComercio> ComerciosRepetidos { get; set; } = [];
+    public List<AlertaOrcamento> OrcamentosNoLimite { get; set; } = [];
+    public bool TemOrcamento { get; set; }
+    public List<FaturaPlano> FaturasProximas { get; set; } = [];
+    public DiaFluxo? SaldoAbaixoDoMinimo { get; set; }
     public List<AlertaCategoria> CategoriasAcimaDaMedia { get; set; } = [];
     public bool HistoricoSuficiente { get; set; }
     public int MesesComHistorico { get; set; }
@@ -38,6 +68,8 @@
         var idUser = IdUserAtual;
         var culturaBr = new CultureInfo("pt-BR");
         var hoje = DateTime.Today;
+
+        Config = await Db.AlertaConfigs.FirstOrDefaultAsync(c => c.IdUser == idUser) ?? new AlertaConfig();
 
         var inicioAtual = new DateTime(hoje.Year, hoje.Month, 1);
         // O mês atual vai só até hoje: parcela futura já importada da Pluggy
@@ -131,6 +163,93 @@
                 .OrderByDescending(a => a.PercentualDaMedia)
                 .ToList();
         }
+
+        // --- Orçamento perto do limite ---
+        // Mesmo recorte da página Orçamento: o mês até hoje, sem
+        // movimentação interna.
+        var metas = await Db.Orcamentos
+            .Where(o => o.IdUser == idUser && o.IdCategoriaNavigation.Tipo && o.Valor > 0)
+            .Select(o => new { o.IdCategoria, o.IdCategoriaNavigation.Nome, o.Valor })
+            .ToListAsync();
+        TemOrcamento = metas.Count > 0;
+
+        if (TemOrcamento)
+        {
+            var idsComMeta = metas.Select(m => m.IdCategoria).ToList();
+            var gastoPorCategoria = await Db.Transacoes
+                .Where(t => t.IdUser == idUser && t.Data >= inicioAtual && t.Data < fimAtual
+                            && !t.IdCategoriaNavigation.EhMovimentacaoInterna && idsComMeta.Contains(t.IdCategoria))
+                .GroupBy(t => t.IdCategoria)
+                .Select(g => new { IdCategoria = g.Key, Total = g.Sum(t => t.Valor) })
+                .ToDictionaryAsync(g => g.IdCategoria, g => g.Total);
+
+            OrcamentosNoLimite = metas
+                .Select(m =>
+                {
+                    var gasto = gastoPorCategoria.GetValueOrDefault(m.IdCategoria);
+                    return new AlertaOrcamento
+                    {
+                        Nome = m.Nome,
+                        Gasto = gasto,
+                        Meta = m.Valor,
+                        Percentual = Math.Round(gasto / m.Valor * 100, 0)
+                    };
+                })
+                .Where(a => a.Percentual >= Config.PercentualOrcamento)
+                .OrderByDescending(a => a.Percentual)
+                .ToList();
+        }
+
+        // --- Faturas vencendo e saldo projetado ---
+        // Mesmos dados do Planejamento e do Fluxo de caixa.
+        var meses = (hoje.AddDays(DiasProjecaoSaldo).Year - hoje.Year) * 12 + hoje.AddDays(DiasProjecaoSaldo).Month - hoje.Month + 1;
+        var dados = await PlanejamentoDados.CarregarAsync(Db, idUser, hoje, meses);
+
+        FaturasProximas = dados.Entrada.Faturas
+            .Where(f => f.Vencimento.Date <= hoje.AddDays(Config.DiasAvisoFatura))
+            .OrderBy(f => f.Vencimento)
+            .ToList();
+
+        if (dados.TemContaCorrente)
+        {
+            var fluxo = FluxoCaixaCalculadora.Calcular(dados.Entrada, DiasProjecaoSaldo);
+            SaldoAbaixoDoMinimo = fluxo.Dias.FirstOrDefault(d => d.Saldo < Config.SaldoMinimo);
+        }
+    }
+
+    public Task<IActionResult> OnPostSalvarConfigAsync([FromBody] ConfigRequest request)
+    {
+        return Util.ExecutarHandlerAsync(HttpContext, async () =>
+        {
+            var idUser = IdUserAtual;
+
+            new Validador()
+                .Exigir(request.MinimoComprasMesmoComercio is >= 2 and <= 50, "minimoComprasMesmoComercio", "Use um número entre 2 e 50")
+                .Exigir(request.PercentualAcimaDaMedia is >= 1 and <= 500, "percentualAcimaDaMedia", "Use um valor entre 1% e 500%")
+                .Exigir(request.MesesParaMedia is >= 1 and <= 12, "mesesParaMedia", "Use de 1 a 12 meses")
+                .Exigir(request.PercentualOrcamento is >= 1 and <= 200, "percentualOrcamento", "Use um valor entre 1% e 200%")
+                .Exigir(request.DiasAvisoFatura is >= 0 and <= 31, "diasAvisoFatura", "Use de 0 a 31 dias")
+                .Exigir(request.SaldoMinimo is not null, "saldoMinimo", "Informe um valor (pode ser zero)")
+                .LancarSeInvalido();
+
+            var config = await Db.AlertaConfigs.FirstOrDefaultAsync(c => c.IdUser == idUser);
+            if (config is null)
+            {
+                config = new AlertaConfig { IdUser = idUser };
+                Db.AlertaConfigs.Add(config);
+            }
+
+            config.MinimoComprasMesmoComercio = request.MinimoComprasMesmoComercio!.Value;
+            config.PercentualAcimaDaMedia = request.PercentualAcimaDaMedia!.Value;
+            config.MesesParaMedia = request.MesesParaMedia!.Value;
+            config.PercentualOrcamento = request.PercentualOrcamento!.Value;
+            config.DiasAvisoFatura = request.DiasAvisoFatura!.Value;
+            config.SaldoMinimo = request.SaldoMinimo!.Value;
+            config.AtualizadoEm = DateTime.Now;
+
+            await Db.SaveChangesAsync();
+            return new JsonResult(new { sucesso = true }) { StatusCode = 200 };
+        });
     }
 }
 @{
@@ -138,10 +257,100 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Alertas</h1>
-<p class="text-slate-500 mt-1">Coisas fora do padrão em @NomeMesAtual</p>
+<div class="flex items-center justify-between flex-wrap gap-4">
+    <div>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Alertas</h1>
+        <p class="text-slate-500 mt-1 mb-0">Coisas fora do padrão em @NomeMesAtual e o que vem pela frente</p>
+    </div>
+    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="abrirModalConfig()">Configurar limites</button>
+</div>
 
 <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
+                Faturas vencendo
+                <span class="text-slate-500 font-normal text-sm">(em até @Config.DiasAvisoFatura @(Config.DiasAvisoFatura == 1 ? "dia" : "dias"))</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var f in FaturasProximas)
+                {
+                    var vencida = f.Vencimento.Date < DateTime.Today;
+                    <li class="list-group-item flex justify-between items-center">
+                        <div>
+                            <div class="font-medium">@f.Conta</div>
+                            <div class="text-sm @(vencida ? "text-red-600" : "text-slate-500")">
+                                @(vencida ? "Venceu em" : "Vence em") @f.Vencimento.ToString("dd/MM", culturaBr)
+                            </div>
+                        </div>
+                        <span class="font-semibold">@f.Valor.ToString("C", culturaBr)</span>
+                    </li>
+                }
+                @if (FaturasProximas.Count == 0)
+                {
+                    <li class="list-group-item text-slate-500 text-sm">Nenhuma fatura em aberto vencendo nesse prazo</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
+                Saldo projetado
+                <span class="text-slate-500 font-normal text-sm">(abaixo de @Config.SaldoMinimo.ToString("C", culturaBr) nos próximos @DiasProjecaoSaldo dias)</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (SaldoAbaixoDoMinimo is { } dia)
+                {
+                    <li class="list-group-item flex justify-between items-center">
+                        <div>
+                            <div class="font-medium">O saldo fica abaixo do mínimo em @dia.Data.ToString("dd/MM", culturaBr)</div>
+                            <div class="text-slate-500 text-sm">Veja o dia a dia no <a href="/App/Planejamento/FluxoCaixa">Fluxo de caixa</a></div>
+                        </div>
+                        <span class="font-semibold text-red-600">@dia.Saldo.ToString("C", culturaBr)</span>
+                    </li>
+                }
+                else
+                {
+                    <li class="list-group-item text-slate-500 text-sm">O saldo projetado fica acima do mínimo, com o que está marcado em Recorrentes e no Planejamento</li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
+                Orçamento perto do limite
+                <span class="text-slate-500 font-normal text-sm">(@Config.PercentualOrcamento% da meta ou mais)</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var o in OrcamentosNoLimite)
+                {
+                    <li class="list-group-item flex justify-between items-center">
+                        <div>
+                            <div class="font-medium">@o.Nome</div>
+                            <div class="text-slate-500 text-sm">Meta de @o.Meta.ToString("C", culturaBr)</div>
+                        </div>
+                        <span class="text-right">
+                            <div class="font-semibold @(o.Percentual >= 100 ? "text-red-600" : "text-amber-600")">@o.Gasto.ToString("C", culturaBr)</div>
+                            <div class="text-sm @(o.Percentual >= 100 ? "text-red-600" : "text-amber-600")">@o.Percentual.ToString("0", culturaBr)% da meta</div>
+                        </span>
+                    </li>
+                }
+                @if (!TemOrcamento)
+                {
+                    <li class="list-group-item text-slate-500 text-sm">Nenhuma meta de despesa no <a href="/App/ControleFinanceiro/Orcamento">Orçamento</a> ainda</li>
+                }
+                else if (OrcamentosNoLimite.Count == 0)
+                {
+                    <li class="list-group-item text-slate-500 text-sm">Todas as categorias abaixo de @Config.PercentualOrcamento% da meta</li>
+                }
+            </ul>
+        </div>
+    </div>
+
     <div class="col-lg-6">
         <div class="card shadow-sm h-full">
             <div class="card-header bg-white font-semibold">
@@ -171,7 +380,7 @@
         <div class="card shadow-sm h-full">
             <div class="card-header bg-white font-semibold">
                 Categoria acima da média
-                <span class="text-slate-500 font-normal text-sm">(@((LimiarAcimaDaMedia - 1) * 100)%+ acima da média)</span>
+                <span class="text-slate-500 font-normal text-sm">(@Config.PercentualAcimaDaMedia%+ acima da média)</span>
             </div>
             <ul class="list-group list-group-flush">
                 @if (!HistoricoSuficiente)
@@ -206,3 +415,97 @@
         </div>
     </div>
 </div>
+
+<div class="alert alert-danger py-2 px-4 text-sm d-none mt-4" id="erroGeral"></div>
+
+<div class="modal fade" id="modalConfig" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            @Html.AntiForgeryToken()
+            <div class="modal-header">
+                <h5 class="modal-title">Limites dos alertas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label for="cfgCompras" class="form-label">Compras no mesmo comércio</label>
+                        <input type="number" min="2" max="50" id="cfgCompras" class="form-control" value="@Config.MinimoComprasMesmoComercio" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroMinimoComprasMesmoComercio"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="cfgAcima" class="form-label">% acima da média</label>
+                        <input type="number" min="1" max="500" id="cfgAcima" class="form-control" value="@Config.PercentualAcimaDaMedia" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroPercentualAcimaDaMedia"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="cfgMeses" class="form-label">Meses na média</label>
+                        <input type="number" min="1" max="12" id="cfgMeses" class="form-control" value="@Config.MesesParaMedia" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroMesesParaMedia"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="cfgOrcamento" class="form-label">% da meta do Orçamento</label>
+                        <input type="number" min="1" max="200" id="cfgOrcamento" class="form-control" value="@Config.PercentualOrcamento" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroPercentualOrcamento"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="cfgFatura" class="form-label">Avisar fatura com (dias)</label>
+                        <input type="number" min="0" max="31" id="cfgFatura" class="form-control" value="@Config.DiasAvisoFatura" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroDiasAvisoFatura"></span>
+                    </div>
+                    <div class="col-6">
+                        <label for="cfgSaldo" class="form-label">Saldo mínimo em conta</label>
+                        <input type="number" step="0.01" id="cfgSaldo" class="form-control" value="@Config.SaldoMinimo.ToString(CultureInfo.InvariantCulture)" />
+                        <span class="erro-input text-red-600 text-sm d-none" id="erroSaldoMinimo"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnSalvarConfig" onclick="salvarConfig()">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const modalConfig = new bootstrap.Modal(document.getElementById('modalConfig'));
+
+        function abrirModalConfig() {
+            limparErros();
+            modalConfig.show();
+        }
+
+        function inteiro(seletor) {
+            const v = $(seletor).val();
+            return v === '' ? null : parseInt(v);
+        }
+
+        function salvarConfig() {
+            limparErros();
+            const saldo = $('#cfgSaldo').val();
+            $('#btnSalvarConfig').prop('disabled', true);
+            $.ajax({
+                url: '/App/Relatorios/Alertas?handler=SalvarConfig',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() },
+                data: JSON.stringify({
+                    minimoComprasMesmoComercio: inteiro('#cfgCompras'),
+                    percentualAcimaDaMedia: inteiro('#cfgAcima'),
+                    mesesParaMedia: inteiro('#cfgMeses'),
+                    percentualOrcamento: inteiro('#cfgOrcamento'),
+                    diasAvisoFatura: inteiro('#cfgFatura'),
+                    saldoMinimo: saldo === '' ? null : parseFloat(saldo)
+                }),
+                success: function () { window.location.reload(); },
+                error: function (xhr) {
+                    $('#btnSalvarConfig').prop('disabled', false);
+                    mostrarErros(xhr);
+                    if (xhr.responseJSON && xhr.responseJSON.mensagem) alert(xhr.responseJSON.mensagem);
+                }
+            });
+        }
+    </script>
+}

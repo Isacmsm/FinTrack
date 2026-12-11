@@ -52,71 +52,18 @@
         var idUser = IdUserAtual;
         Meses = meses is 3 or 6 or 12 ? meses.Value : 6;
 
-        var hoje = DateTime.Today;
-        var inicioMes = new DateTime(hoje.Year, hoje.Month, 1);
-
-        // Salário, aluguel, assinaturas: o que se repete vem de Recorrentes.
-        var recorrentes = await Db.Recorrentes
-            .Include(r => r.IdCategoriaNavigation)
-            .Where(r => r.IdUser == idUser && r.Ativo)
-            .ToListAsync();
-
-        // Faturas: mesmo cálculo das páginas Cartões e Faturas, então os
-        // valores batem com o que aparece lá (inclusive parcelas futuras).
-        var faturasPluggy = await Db.PluggyFaturas.Where(f => f.IdUser == idUser).ToListAsync();
-        var transacoesCartao = await Db.Transacoes
-            .Include(t => t.IdCategoriaNavigation)
-            .Where(t => t.IdUser == idUser && t.ContaTipo == "CREDIT")
-            .ToListAsync();
-        var pagamentos = await Db.PluggyFaturaPagamentos.Where(p => p.IdUser == idUser).ToListAsync();
-        var contas = await Db.PluggyContas.Where(c => c.IdUser == idUser).ToListAsync();
-        var limiteUsadoPorConta = contas
-            .Where(c => c.Tipo == "CREDIT")
-            .ToDictionary(c => c.ContaPluggyId, c => c.Saldo);
-        var faturas = FaturaCalculadora.Calcular(faturasPluggy, transacoesCartao, pagamentos, hoje, limiteUsadoPorConta);
-
-        // Ponto de partida: dinheiro nas contas correntes na última sincronização.
-        var correntes = contas.Where(c => c.Tipo == "BANK").ToList();
-        TemContaCorrente = correntes.Count > 0;
-        SaldoInicial = correntes.Sum(c => c.Saldo);
-
-        Teto = await Db.PlanejamentoConfigs
-            .Where(c => c.IdUser == idUser)
-            .Select(c => c.TetoGastosMensal)
-            .FirstOrDefaultAsync();
+        var dados = await PlanejamentoDados.CarregarAsync(Db, idUser, DateTime.Today, Meses);
+        Caixinhas = dados.Caixinhas;
+        Lancamentos = dados.Lancamentos;
+        TemContaCorrente = dados.TemContaCorrente;
+        SaldoInicial = dados.Entrada.SaldoInicial;
+        Teto = dados.Entrada.TetoGastosMensal;
 
         TotalOrcamentoDespesas = await Db.Orcamentos
             .Where(o => o.IdUser == idUser && o.IdCategoriaNavigation.Tipo)
             .SumAsync(o => (decimal?)o.Valor) ?? 0;
 
-        Lancamentos = await Db.PlanoLancamentos
-            .Where(l => l.IdUser == idUser && l.Mes >= inicioMes)
-            .OrderBy(l => l.Mes)
-            .ThenBy(l => l.Descricao)
-            .ToListAsync();
-
-        Caixinhas = await Db.Caixinhas
-            .Where(c => c.IdUser == idUser && c.Ativa)
-            .OrderBy(c => c.Nome)
-            .ToListAsync();
-
-        Resultado = PlanejamentoCalculadora.Calcular(new EntradaPlanejamento
-        {
-            Hoje = hoje,
-            Meses = Meses,
-            SaldoInicial = SaldoInicial,
-            TetoGastosMensal = Teto,
-            Recorrentes = recorrentes
-                .Select(r => new RecorrentePlano(r.Descricao, r.Valor, r.IdCategoriaNavigation.Tipo, r.DiaVencimento))
-                .ToList(),
-            Faturas = PlanejamentoCalculadora.FaturasEmAberto(faturas),
-            Lancamentos = Lancamentos
-                .Select(l => new LancamentoPlano(l.Mes, l.Descricao, l.Valor, l.Despesa))
-                .ToList(),
-            Caixinhas = Caixinhas
-                .Select(c => new CaixinhaPlano(c.Id, c.Nome, c.SaldoAtual, c.AporteMensal, c.ValorMeta, c.DataAlvo))
-                .ToList()
-        });
+        Resultado = PlanejamentoCalculadora.Calcular(dados.Entrada);
     }
 
     public Task<IActionResult> OnPostSalvarTetoAsync([FromBody] TetoRequest request)
