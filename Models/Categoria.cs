@@ -21,6 +21,14 @@ public partial class Categoria
     /// </summary>
     public bool EhMovimentacaoInterna { get; set; }
 
+    /// <summary>
+    /// Identificador estável das categorias de sistema que o código precisa
+    /// achar (ex.: "estorno", "transferencia-propria-entrada"). Nulo nas
+    /// categorias do usuário. Existe pra o código não depender de um Id fixo,
+    /// que pode já estar ocupado por uma categoria criada pelo usuário.
+    /// </summary>
+    public string? Chave { get; set; }
+
     public virtual Usuario? IdUserNavigation { get; set; }
 
     public virtual ICollection<Recorrente> Recorrentes { get; set; } = new List<Recorrente>();

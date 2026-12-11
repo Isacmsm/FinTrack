@@ -30,6 +30,9 @@ public class PluggyAccountDto
     public decimal Balance { get; set; }
     public string? CurrencyCode { get; set; }
     public string ItemId { get; set; } = "";
+
+    /// <summary>CPF/CNPJ do titular. Só usado em memória pra comparar com a contraparte — não é gravado.</summary>
+    public string? TaxNumber { get; set; }
 }
 
 public class PluggyTransactionDto
@@ -54,6 +57,28 @@ public class PluggyTransactionDto
     public string? CategoryId { get; set; }
     public PluggyMerchantDto? Merchant { get; set; }
     public PluggyCreditCardMetadataDto? CreditCardMetadata { get; set; }
+
+    /// <summary>"POSTED" ou "PENDING".</summary>
+    public string? Status { get; set; }
+
+    public PluggyPaymentDataDto? PaymentData { get; set; }
+}
+
+public class PluggyPaymentDataDto
+{
+    public PluggyPaymentPartyDto? Payer { get; set; }
+    public PluggyPaymentPartyDto? Receiver { get; set; }
+}
+
+public class PluggyPaymentPartyDto
+{
+    public PluggyDocumentDto? DocumentNumber { get; set; }
+}
+
+public class PluggyDocumentDto
+{
+    public string? Type { get; set; }
+    public string? Value { get; set; }
 }
 
 public class PluggyMerchantDto
@@ -73,6 +98,9 @@ public class PluggyCreditCardMetadataDto
 
     /// <summary>Formato YYYY-MM (período da fatura), não uma data completa.</summary>
     public string? BillForecastDate { get; set; }
+
+    /// <summary>Dia do lançamento na fatura, "YYYY-MM-DD" (sem fuso — já é o calendário do banco).</summary>
+    public string? BillPostDate { get; set; }
 }
 
 public class PluggyInvestmentDto

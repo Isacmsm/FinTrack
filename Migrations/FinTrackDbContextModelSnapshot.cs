@@ -49,6 +49,11 @@ namespace FinTrack.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Chave")
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
                     b.Property<bool>("EhMovimentacaoInterna")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("bit")
@@ -276,6 +281,47 @@ namespace FinTrack.Migrations
                         .IsUnique();
 
                     b.ToTable("PluggyConexao", (string)null);
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PluggyConta", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("datetime");
+
+                    b.Property<string>("ContaPluggyId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<int>("IdUser")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nome")
+                        .HasMaxLength(100)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("Saldo")
+                        .HasColumnType("money");
+
+                    b.Property<string>("Tipo")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdUser", "ContaPluggyId")
+                        .IsUnique();
+
+                    b.ToTable("PluggyConta", (string)null);
                 });
 
             modelBuilder.Entity("FinTrack.Models.PluggyFatura", b =>
@@ -647,6 +693,11 @@ namespace FinTrack.Migrations
                         .IsUnicode(false)
                         .HasColumnType("varchar(max)");
 
+                    b.Property<bool>("EditadaManualmente")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<int>("IdCategoria")
                         .HasColumnType("int");
 
@@ -686,16 +737,32 @@ namespace FinTrack.Migrations
                     b.Property<DateTime?>("PluggyDataCompra")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("PluggyDataLancamento")
+                        .HasColumnType("date");
+
                     b.Property<string>("PluggyFaturaPrevista")
                         .HasMaxLength(7)
                         .IsUnicode(false)
                         .HasColumnType("varchar(7)");
+
+                    b.Property<bool?>("PluggyMesmaTitularidade")
+                        .HasColumnType("bit");
 
                     b.Property<int?>("PluggyParcelaAtual")
                         .HasColumnType("int");
 
                     b.Property<int?>("PluggyParcelaTotal")
                         .HasColumnType("int");
+
+                    b.Property<string>("PluggyStatus")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<string>("PluggyTipo")
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)");
 
                     b.Property<string>("PluggyTransactionId")
                         .HasMaxLength(100)
@@ -833,6 +900,16 @@ namespace FinTrack.Migrations
                         .HasConstraintName("FK_PluggyConexao_Usuario");
 
                     b.Navigation("IdUserNavigation");
+                });
+
+            modelBuilder.Entity("FinTrack.Models.PluggyConta", b =>
+                {
+                    b.HasOne("FinTrack.Models.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("IdUser")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_PluggyConta_Usuario");
                 });
 
             modelBuilder.Entity("FinTrack.Models.PluggyFatura", b =>

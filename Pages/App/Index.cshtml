@@ -38,27 +38,45 @@
         var idUser = IdUserAtual;
         var hoje = DateTime.Today;
         var inicioMes = new DateTime(hoje.Year, hoje.Month, 1);
+        // O mês corrente vai só até hoje: parcela futura e lançamento com
+        // data de amanhã em diante já vêm da Pluggy, mas ainda não são gasto
+        // deste mês. Compra pendente de hoje pra trás conta (no cartão, a
+        // fatura aberta inteira fica pendente até fechar).
         var fimMes = inicioMes.AddMonths(1);
+        var amanha = hoje.AddDays(1);
+        var fimMesAteHoje = fimMes < amanha ? fimMes : amanha;
+
+        // Estorno é dinheiro da compra voltando, não receita: sai das
+        // receitas e abate das despesas.
+        var idEstorno = await Db.Categorias
+            .Where(c => c.IdUser == null && c.Chave == CategoriasSistema.ChaveEstorno)
+            .Select(c => (int?)c.Id)
+            .FirstOrDefaultAsync() ?? -1;
 
         ReceitasMes = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMes
-                        && !t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
+            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMesAteHoje
+                        && !t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna
+                        && t.IdCategoria != idEstorno)
             .SumAsync(t => (decimal?)t.Valor) ?? 0;
 
-        DespesasMes = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMes
-                        && t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
+        var estornosMes = await Db.Transacoes
+            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMesAteHoje && t.IdCategoria == idEstorno)
             .SumAsync(t => (decimal?)t.Valor) ?? 0;
+
+        DespesasMes = (await Db.Transacoes
+            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMesAteHoje
+                        && t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
+            .SumAsync(t => (decimal?)t.Valor) ?? 0) - estornosMes;
 
         SaldoMes = ReceitasMes - DespesasMes;
 
         QuantidadeTransacoesMes = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMes)
+            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMesAteHoje)
             .CountAsync();
 
         // Despesas por categoria no mês (agregado no banco, não em memória)
         var despesasPorCategoria = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMes
+            .Where(t => t.IdUser == idUser && t.Data >= inicioMes && t.Data < fimMesAteHoje
                         && t.IdCategoriaNavigation.Tipo && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
             .GroupBy(t => new { t.IdCategoria, t.IdCategoriaNavigation.Nome })
             .Select(g => new { g.Key.IdCategoria, g.Key.Nome, Total = g.Sum(t => t.Valor) })
@@ -102,10 +120,10 @@
         var inicioEvolucao = inicioMes.AddMonths(-5);
 
         var agregadoEvolucao = await Db.Transacoes
-            .Where(t => t.IdUser == idUser && t.Data >= inicioEvolucao && t.Data < fimMes
+            .Where(t => t.IdUser == idUser && t.Data >= inicioEvolucao && t.Data < fimMesAteHoje
                         && !t.IdCategoriaNavigation.EhMovimentacaoInterna)
-            .GroupBy(t => new { t.Data.Year, t.Data.Month, t.IdCategoriaNavigation.Tipo })
-            .Select(g => new { g.Key.Year, g.Key.Month, g.Key.Tipo, Total = g.Sum(t => t.Valor) })
+            .GroupBy(t => new { t.Data.Year, t.Data.Month, t.IdCategoriaNavigation.Tipo, Estorno = t.IdCategoria == idEstorno })
+            .Select(g => new { g.Key.Year, g.Key.Month, g.Key.Tipo, g.Key.Estorno, Total = g.Sum(t => t.Valor) })
             .ToListAsync();
 
         var culturaBr = new CultureInfo("pt-BR");
@@ -119,19 +137,19 @@
             categorias.Add(culturaBr.DateTimeFormat.GetAbbreviatedMonthName(mesRef.Month).ToUpper(culturaBr) + "/" + mesRef.ToString("yy"));
 
             receitas.Add(agregadoEvolucao
-                .Where(a => a.Year == mesRef.Year && a.Month == mesRef.Month && !a.Tipo)
+                .Where(a => a.Year == mesRef.Year && a.Month == mesRef.Month && !a.Tipo && !a.Estorno)
                 .Sum(a => a.Total));
 
             despesas.Add(agregadoEvolucao
-                .Where(a => a.Year == mesRef.Year && a.Month == mesRef.Month && a.Tipo)
-                .Sum(a => a.Total));
+                .Where(a => a.Year == mesRef.Year && a.Month == mesRef.Month)
+                .Sum(a => a.Tipo ? a.Total : a.Estorno ? -a.Total : 0));
         }
 
         EvolucaoMensalJson = JsonSerializer.Serialize(new { categorias, receitas, despesas });
 
         UltimasTransacoes = await Db.Transacoes
             .Include(t => t.IdCategoriaNavigation)
-            .Where(t => t.IdUser == idUser)
+            .Where(t => t.IdUser == idUser && t.Data < amanha)
             .OrderByDescending(t => t.Data)
             .ThenByDescending(t => t.Id)
             .Take(8)

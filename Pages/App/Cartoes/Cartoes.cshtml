@@ -41,7 +41,13 @@
 
         // Mesmo cálculo da página Faturas — pra não voltar a mostrar números
         // diferentes numa página e noutra.
-        var faturas = FaturaCalculadora.Calcular(faturasPluggy, transacoesCartao, pagamentos, DateTime.Today);
+        // Saldo do cartão na Pluggy = limite usado. Serve de teto pro que as
+        // faturas fechadas ainda podem estar devendo.
+        var limiteUsadoPorConta = await Db.PluggyContas
+            .Where(c => c.IdUser == idUser && c.Tipo == "CREDIT")
+            .ToDictionaryAsync(c => c.ContaPluggyId, c => c.Saldo);
+
+        var faturas = FaturaCalculadora.Calcular(faturasPluggy, transacoesCartao, pagamentos, DateTime.Today, limiteUsadoPorConta);
 
         Cartoes = faturas
             .GroupBy(f => f.ContaPluggyId)

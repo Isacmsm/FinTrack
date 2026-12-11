@@ -18,6 +18,14 @@
     <PackageReference Include="Serilog.Sinks.File" Version="6.*" />
   </ItemGroup>
 
+  <!-- O projeto de testes mora numa subpasta: fica fora da compilação do app. -->
+  <ItemGroup>
+    <Compile Remove="FinTrack.Tests/**" />
+    <Content Remove="FinTrack.Tests/**" />
+    <None Remove="FinTrack.Tests/**" />
+    <EmbeddedResource Remove="FinTrack.Tests/**" />
+  </ItemGroup>
+
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css" />
     <_ContentIncludedByDefault Remove="wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map" />
