@@ -109,20 +109,20 @@
 }
 
 <!-- Card de Login (esquerda) -->
-<div class="painel-login d-flex align-items-center justify-content-center p-4 p-md-5 position-relative">
-    <div class="card-glass rounded-4 shadow-lg p-4 p-md-5 w-100 fade-in" style="max-width: 28rem;">
+<div class="painel-login flex items-center justify-center p-6 md:p-12 relative">
+    <div class="card-glass rounded-2xl shadow-xl p-6 md:p-12 w-full fade-in" style="max-width: 28rem;">
 
         <!-- Logo -->
-        <div class="text-center mb-4 fade-in fade-in-delay-1">
-            <img src="~/images/carteira.png" alt="FinTrack" class="logo-login d-block mx-auto mb-3"/>
-            <h1 class="font-display fs-2 fw-bold text-dark mb-0">FinTrack</h1>
-            <p class="text-secondary small mt-1 mb-0">Suas finanças no controle</p>
+        <div class="text-center mb-6 fade-in fade-in-delay-1">
+            <img src="~/images/carteira.png" alt="FinTrack" class="logo-login block mx-auto mb-4"/>
+            <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">FinTrack</h1>
+            <p class="text-slate-500 text-sm mt-1 mb-0">Suas finanças no controle</p>
         </div>
 
         <!-- Mensagem de boas-vindas -->
-        <div class="mb-4 fade-in fade-in-delay-2">
-            <h2 class="font-display fs-5 fw-semibold text-dark mb-0">Bem-vindo de volta</h2>
-            <p class="text-secondary small mt-1 mb-0">Entre na sua conta para continuar</p>
+        <div class="mb-6 fade-in fade-in-delay-2">
+            <h2 class="font-display text-xl font-semibold text-slate-900 mb-0">Bem-vindo de volta</h2>
+            <p class="text-slate-500 text-sm mt-1 mb-0">Entre na sua conta para continuar</p>
         </div>
 
         <!-- Formulário -->
@@ -131,8 +131,8 @@
             @Html.AntiForgeryToken()
 
             <!-- E-mail -->
-            <div class="mb-3">
-                <label for="email" class="form-label small fw-medium text-dark">E-mail</label>
+            <div class="mb-4">
+                <label for="email" class="form-label text-sm font-medium text-slate-900">E-mail</label>
                 <input
                     type="email"
                     id="email"
@@ -140,19 +140,19 @@
                     placeholder="seu@@email.com"
                     class="form-control form-control-lg"
                 />
-                <span class="erro-input text-danger small d-none" id="erroEmail"></span>
+                <span class="erro-input text-red-600 text-sm d-none" id="erroEmail"></span>
             </div>
 
             <!-- Senha -->
-            <div class="mb-3">
-                <label for="senha" class="form-label small fw-medium text-dark">Senha</label>
-                <div class="position-relative">
+            <div class="mb-4">
+                <label for="senha" class="form-label text-sm font-medium text-slate-900">Senha</label>
+                <div class="relative">
                     <input
                         type="password"
                         id="senha"
                         name="senha"
                         placeholder="••••••••"
-                        class="form-control form-control-lg pe-5"
+                        class="form-control form-control-lg pr-12"
                     />
                     <button type="button" class="btn-olho" onclick="toggleSenha()">
                         <svg id="iconOlho" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -161,25 +161,25 @@
                         </svg>
                     </button>
                 </div>
-                <span class="erro-input text-danger small d-none" id="erroSenha"></span>
+                <span class="erro-input text-red-600 text-sm d-none" id="erroSenha"></span>
             </div>
 
             <!-- Erro geral: agora é o componente alert do Bootstrap -->
-            <div class="alert alert-danger py-2 px-3 small d-none" id="erroGeral"></div>
+            <div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
 
             <!-- Botão Login -->
-            <button type="button" class="btn btn-login w-100 fw-semibold py-3" id="btnLogin" onclick="fazerLogin()">
+            <button type="button" class="btn btn-login w-full font-semibold py-4" id="btnLogin" onclick="fazerLogin()">
                 Entrar
             </button>
 
             <!-- Divisor -->
-            <div class="divider text-secondary small my-3">ou</div>
+            <div class="divider text-slate-500 text-sm my-4">ou</div>
 
             <!-- Link Registro -->
             <div class="text-center">
-                <p class="text-secondary small mb-0">
+                <p class="text-slate-500 text-sm mb-0">
                     Não tem uma conta?
-                    <a asp-page="/ControleAcesso/Registro" class="fw-semibold text-decoration-none" style="color: #059669;">
+                    <a asp-page="/ControleAcesso/Registro" class="font-semibold no-underline" style="color: #059669;">
                         Criar conta
                     </a>
                 </p>

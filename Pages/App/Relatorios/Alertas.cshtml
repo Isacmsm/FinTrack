@@ -138,45 +138,45 @@
     var culturaBr = new CultureInfo("pt-BR");
 }
 
-<h1 class="font-display fs-2 fw-bold text-dark mb-0">Alertas</h1>
-<p class="text-secondary mt-1">Coisas fora do padrão em @NomeMesAtual</p>
+<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Alertas</h1>
+<p class="text-slate-500 mt-1">Coisas fora do padrão em @NomeMesAtual</p>
 
 <div class="row g-4 mt-1">
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
                 Comércio repetido este mês
-                <span class="text-secondary fw-normal small">(@QuantidadeMinimaComercioRepetido+ compras)</span>
+                <span class="text-slate-500 font-normal text-sm">(@QuantidadeMinimaComercioRepetido+ compras)</span>
             </div>
             <ul class="list-group list-group-flush">
                 @foreach (var alerta in ComerciosRepetidos)
                 {
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <li class="list-group-item flex justify-between items-center">
                         <div>
-                            <div class="fw-medium">@alerta.Nome</div>
-                            <div class="text-secondary small">@alerta.Quantidade compras em @NomeMesAtual</div>
+                            <div class="font-medium">@alerta.Nome</div>
+                            <div class="text-slate-500 text-sm">@alerta.Quantidade compras em @NomeMesAtual</div>
                         </div>
-                        <span class="fw-semibold text-danger">@alerta.Total.ToString("C", culturaBr)</span>
+                        <span class="font-semibold text-red-600">@alerta.Total.ToString("C", culturaBr)</span>
                     </li>
                 }
                 @if (ComerciosRepetidos.Count == 0)
                 {
-                    <li class="list-group-item text-secondary small">Nenhum comércio com @QuantidadeMinimaComercioRepetido ou mais compras neste mês</li>
+                    <li class="list-group-item text-slate-500 text-sm">Nenhum comércio com @QuantidadeMinimaComercioRepetido ou mais compras neste mês</li>
                 }
             </ul>
         </div>
     </div>
 
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
                 Categoria acima da média
-                <span class="text-secondary fw-normal small">(@((LimiarAcimaDaMedia - 1) * 100)%+ acima da média)</span>
+                <span class="text-slate-500 font-normal text-sm">(@((LimiarAcimaDaMedia - 1) * 100)%+ acima da média)</span>
             </div>
             <ul class="list-group list-group-flush">
                 @if (!HistoricoSuficiente)
                 {
-                    <li class="list-group-item text-secondary small">
+                    <li class="list-group-item text-slate-500 text-sm">
                         Ainda não há histórico de meses anteriores suficiente pra calcular uma média — volte depois de mais alguns meses de dados sincronizados.
                     </li>
                 }
@@ -184,22 +184,22 @@
                 {
                     @foreach (var alerta in CategoriasAcimaDaMedia)
                     {
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <li class="list-group-item flex justify-between items-center">
                             <div>
-                                <div class="fw-medium">@alerta.Nome</div>
-                                <div class="text-secondary small">
+                                <div class="font-medium">@alerta.Nome</div>
+                                <div class="text-slate-500 text-sm">
                                     Média dos últimos @MesesComHistorico @(MesesComHistorico == 1 ? "mês" : "meses"): @alerta.Media.ToString("C", culturaBr)
                                 </div>
                             </div>
-                            <span class="text-end">
-                                <div class="fw-semibold text-danger">@alerta.Atual.ToString("C", culturaBr)</div>
-                                <div class="text-danger small">@alerta.PercentualDaMedia.ToString("0", culturaBr)% da média</div>
+                            <span class="text-right">
+                                <div class="font-semibold text-red-600">@alerta.Atual.ToString("C", culturaBr)</div>
+                                <div class="text-red-600 text-sm">@alerta.PercentualDaMedia.ToString("0", culturaBr)% da média</div>
                             </span>
                         </li>
                     }
                     @if (CategoriasAcimaDaMedia.Count == 0)
                     {
-                        <li class="list-group-item text-secondary small">Nenhuma categoria acima da média neste mês</li>
+                        <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria acima da média neste mês</li>
                     }
                 }
             </ul>

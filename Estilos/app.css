@@ -1,0 +1,402 @@
+/* =====================================================================
+   FinTrack — Tailwind CSS v4
+   Entrada do build: Estilos/app.css  ->  saída: wwwroot/css/output.css
+   Rodar `npm run css:build` depois de mexer em classes (o output.css
+   fica versionado, então `dotnet run` continua funcionando sem Node).
+
+   O JavaScript do Bootstrap continua sendo usado (modal, collapse,
+   dropdown), mas o CSS do Bootstrap saiu. Os componentes que esse JS
+   controla (.modal, .collapse, .dropdown-menu...) e os de marcação
+   repetida (.card, .btn, .table, .form-control...) estão definidos
+   aqui com @apply, no visual do Tailwind.
+   ===================================================================== */
+@import "tailwindcss" source(none);
+@source "../Pages";
+@source "../Data";
+@source "../wwwroot/js";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  /* Mesmos pontos de quebra que a marcação já usa (col-md-*, col-lg-*) */
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+
+  /* Cor principal. O admin troca por índigo no próprio layout. */
+  --color-primaria-50: var(--color-emerald-50);
+  --color-primaria-100: var(--color-emerald-100);
+  --color-primaria-500: var(--color-emerald-500);
+  --color-primaria-600: var(--color-emerald-600);
+  --color-primaria-700: var(--color-emerald-700);
+}
+
+/* ---------------------------------------------------------------------
+   Base: o mínimo que a marcação espera (títulos, parágrafos, listas)
+   --------------------------------------------------------------------- */
+@layer base {
+  *, ::before, ::after { border-color: var(--color-slate-200); }
+
+  body { @apply font-sans text-slate-800 antialiased; }
+
+  h1, h2, h3, h4, h5, h6 { @apply font-display mb-2 font-semibold leading-tight; }
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.875rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem; }
+
+  p { @apply mb-4; }
+  ul, ol { @apply mb-4 pl-8; }
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  small { font-size: .875em; }
+  hr { @apply my-4 border-t border-slate-200; }
+  label { display: inline-block; }
+  img, svg { vertical-align: middle; }
+  img { display: inline-block; }
+  button, [role="button"], summary { cursor: pointer; }
+
+  a { @apply text-primaria-700 hover:underline underline-offset-2; }
+
+  code { @apply font-mono text-[.875em] text-pink-600; }
+  pre { @apply font-mono text-sm; }
+}
+
+/* ---------------------------------------------------------------------
+   Componentes
+   --------------------------------------------------------------------- */
+@layer components {
+  .d-none { display: none !important; }   /* o JS alterna esta classe */
+
+  /* ---- Container e grade (row/col) ---- */
+  .container { @apply mx-auto w-full px-4; }
+  @media (width >= 576px)  { .container { max-width: 540px; } }
+  @media (width >= 768px)  { .container { max-width: 720px; } }
+  @media (width >= 992px)  { .container { max-width: 960px; } }
+  @media (width >= 1200px) { .container { max-width: 1140px; } }
+  @media (width >= 1400px) { .container { max-width: 1320px; } }
+
+  .row {
+    --gx: 1.5rem; --gy: 0;
+    display: flex; flex-wrap: wrap;
+    margin-top: calc(-1 * var(--gy));
+    margin-inline: calc(-.5 * var(--gx));
+  }
+  .row > * {
+    flex-shrink: 0; width: 100%; max-width: 100%;
+    padding-inline: calc(.5 * var(--gx));
+    margin-top: var(--gy);
+  }
+  .g-0 { --gx: 0; --gy: 0; }
+  .g-1 { --gx: .25rem; --gy: .25rem; }
+  .g-2 { --gx: .5rem; --gy: .5rem; }
+  .g-3 { --gx: 1rem; --gy: 1rem; }
+  .g-4 { --gx: 1.5rem; --gy: 1.5rem; }
+  .g-5 { --gx: 3rem; --gy: 3rem; }
+
+  /* col-*, col-md-*, row-cols-* (gerado) */
+  .col { flex: 1 0 0%; }
+  .col-auto { flex: 0 0 auto; width: auto; }
+  .col-1 { flex: 0 0 auto; width: 8.333333%; }
+  .col-2 { flex: 0 0 auto; width: 16.666667%; }
+  .col-3 { flex: 0 0 auto; width: 25.0%; }
+  .col-4 { flex: 0 0 auto; width: 33.333333%; }
+  .col-5 { flex: 0 0 auto; width: 41.666667%; }
+  .col-6 { flex: 0 0 auto; width: 50.0%; }
+  .col-7 { flex: 0 0 auto; width: 58.333333%; }
+  .col-8 { flex: 0 0 auto; width: 66.666667%; }
+  .col-9 { flex: 0 0 auto; width: 75.0%; }
+  .col-10 { flex: 0 0 auto; width: 83.333333%; }
+  .col-11 { flex: 0 0 auto; width: 91.666667%; }
+  .col-12 { flex: 0 0 auto; width: 100.0%; }
+  .row-cols-1 > * { flex: 0 0 auto; width: 100.0%; }
+  .row-cols-2 > * { flex: 0 0 auto; width: 50.0%; }
+  .row-cols-3 > * { flex: 0 0 auto; width: 33.333333%; }
+  .row-cols-4 > * { flex: 0 0 auto; width: 25.0%; }
+  .row-cols-5 > * { flex: 0 0 auto; width: 20.0%; }
+  .row-cols-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  @media (width >= 576px) {
+    .col-sm { flex: 1 0 0%; }
+    .col-sm-auto { flex: 0 0 auto; width: auto; }
+    .col-sm-1 { flex: 0 0 auto; width: 8.333333%; }
+    .col-sm-2 { flex: 0 0 auto; width: 16.666667%; }
+    .col-sm-3 { flex: 0 0 auto; width: 25.0%; }
+    .col-sm-4 { flex: 0 0 auto; width: 33.333333%; }
+    .col-sm-5 { flex: 0 0 auto; width: 41.666667%; }
+    .col-sm-6 { flex: 0 0 auto; width: 50.0%; }
+    .col-sm-7 { flex: 0 0 auto; width: 58.333333%; }
+    .col-sm-8 { flex: 0 0 auto; width: 66.666667%; }
+    .col-sm-9 { flex: 0 0 auto; width: 75.0%; }
+    .col-sm-10 { flex: 0 0 auto; width: 83.333333%; }
+    .col-sm-11 { flex: 0 0 auto; width: 91.666667%; }
+    .col-sm-12 { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-sm-1 > * { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-sm-2 > * { flex: 0 0 auto; width: 50.0%; }
+    .row-cols-sm-3 > * { flex: 0 0 auto; width: 33.333333%; }
+    .row-cols-sm-4 > * { flex: 0 0 auto; width: 25.0%; }
+    .row-cols-sm-5 > * { flex: 0 0 auto; width: 20.0%; }
+    .row-cols-sm-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  }
+  @media (width >= 768px) {
+    .col-md { flex: 1 0 0%; }
+    .col-md-auto { flex: 0 0 auto; width: auto; }
+    .col-md-1 { flex: 0 0 auto; width: 8.333333%; }
+    .col-md-2 { flex: 0 0 auto; width: 16.666667%; }
+    .col-md-3 { flex: 0 0 auto; width: 25.0%; }
+    .col-md-4 { flex: 0 0 auto; width: 33.333333%; }
+    .col-md-5 { flex: 0 0 auto; width: 41.666667%; }
+    .col-md-6 { flex: 0 0 auto; width: 50.0%; }
+    .col-md-7 { flex: 0 0 auto; width: 58.333333%; }
+    .col-md-8 { flex: 0 0 auto; width: 66.666667%; }
+    .col-md-9 { flex: 0 0 auto; width: 75.0%; }
+    .col-md-10 { flex: 0 0 auto; width: 83.333333%; }
+    .col-md-11 { flex: 0 0 auto; width: 91.666667%; }
+    .col-md-12 { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-md-1 > * { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-md-2 > * { flex: 0 0 auto; width: 50.0%; }
+    .row-cols-md-3 > * { flex: 0 0 auto; width: 33.333333%; }
+    .row-cols-md-4 > * { flex: 0 0 auto; width: 25.0%; }
+    .row-cols-md-5 > * { flex: 0 0 auto; width: 20.0%; }
+    .row-cols-md-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  }
+  @media (width >= 992px) {
+    .col-lg { flex: 1 0 0%; }
+    .col-lg-auto { flex: 0 0 auto; width: auto; }
+    .col-lg-1 { flex: 0 0 auto; width: 8.333333%; }
+    .col-lg-2 { flex: 0 0 auto; width: 16.666667%; }
+    .col-lg-3 { flex: 0 0 auto; width: 25.0%; }
+    .col-lg-4 { flex: 0 0 auto; width: 33.333333%; }
+    .col-lg-5 { flex: 0 0 auto; width: 41.666667%; }
+    .col-lg-6 { flex: 0 0 auto; width: 50.0%; }
+    .col-lg-7 { flex: 0 0 auto; width: 58.333333%; }
+    .col-lg-8 { flex: 0 0 auto; width: 66.666667%; }
+    .col-lg-9 { flex: 0 0 auto; width: 75.0%; }
+    .col-lg-10 { flex: 0 0 auto; width: 83.333333%; }
+    .col-lg-11 { flex: 0 0 auto; width: 91.666667%; }
+    .col-lg-12 { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-lg-1 > * { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-lg-2 > * { flex: 0 0 auto; width: 50.0%; }
+    .row-cols-lg-3 > * { flex: 0 0 auto; width: 33.333333%; }
+    .row-cols-lg-4 > * { flex: 0 0 auto; width: 25.0%; }
+    .row-cols-lg-5 > * { flex: 0 0 auto; width: 20.0%; }
+    .row-cols-lg-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  }
+  @media (width >= 1200px) {
+    .col-xl { flex: 1 0 0%; }
+    .col-xl-auto { flex: 0 0 auto; width: auto; }
+    .col-xl-1 { flex: 0 0 auto; width: 8.333333%; }
+    .col-xl-2 { flex: 0 0 auto; width: 16.666667%; }
+    .col-xl-3 { flex: 0 0 auto; width: 25.0%; }
+    .col-xl-4 { flex: 0 0 auto; width: 33.333333%; }
+    .col-xl-5 { flex: 0 0 auto; width: 41.666667%; }
+    .col-xl-6 { flex: 0 0 auto; width: 50.0%; }
+    .col-xl-7 { flex: 0 0 auto; width: 58.333333%; }
+    .col-xl-8 { flex: 0 0 auto; width: 66.666667%; }
+    .col-xl-9 { flex: 0 0 auto; width: 75.0%; }
+    .col-xl-10 { flex: 0 0 auto; width: 83.333333%; }
+    .col-xl-11 { flex: 0 0 auto; width: 91.666667%; }
+    .col-xl-12 { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-xl-1 > * { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-xl-2 > * { flex: 0 0 auto; width: 50.0%; }
+    .row-cols-xl-3 > * { flex: 0 0 auto; width: 33.333333%; }
+    .row-cols-xl-4 > * { flex: 0 0 auto; width: 25.0%; }
+    .row-cols-xl-5 > * { flex: 0 0 auto; width: 20.0%; }
+    .row-cols-xl-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  }
+  @media (width >= 1400px) {
+    .col-xxl { flex: 1 0 0%; }
+    .col-xxl-auto { flex: 0 0 auto; width: auto; }
+    .col-xxl-1 { flex: 0 0 auto; width: 8.333333%; }
+    .col-xxl-2 { flex: 0 0 auto; width: 16.666667%; }
+    .col-xxl-3 { flex: 0 0 auto; width: 25.0%; }
+    .col-xxl-4 { flex: 0 0 auto; width: 33.333333%; }
+    .col-xxl-5 { flex: 0 0 auto; width: 41.666667%; }
+    .col-xxl-6 { flex: 0 0 auto; width: 50.0%; }
+    .col-xxl-7 { flex: 0 0 auto; width: 58.333333%; }
+    .col-xxl-8 { flex: 0 0 auto; width: 66.666667%; }
+    .col-xxl-9 { flex: 0 0 auto; width: 75.0%; }
+    .col-xxl-10 { flex: 0 0 auto; width: 83.333333%; }
+    .col-xxl-11 { flex: 0 0 auto; width: 91.666667%; }
+    .col-xxl-12 { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-xxl-1 > * { flex: 0 0 auto; width: 100.0%; }
+    .row-cols-xxl-2 > * { flex: 0 0 auto; width: 50.0%; }
+    .row-cols-xxl-3 > * { flex: 0 0 auto; width: 33.333333%; }
+    .row-cols-xxl-4 > * { flex: 0 0 auto; width: 25.0%; }
+    .row-cols-xxl-5 > * { flex: 0 0 auto; width: 20.0%; }
+    .row-cols-xxl-6 > * { flex: 0 0 auto; width: 16.666667%; }
+  }
+  /* ---- Card ---- */
+  .card { @apply relative flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white; }
+  .card-header { @apply rounded-t-2xl border-b border-slate-100 px-5 py-4; }
+  .card-body { @apply flex-auto p-5; }
+  .card-footer { @apply rounded-b-2xl border-t border-slate-100 px-5 py-3; }
+
+  /* ---- Botões ---- */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg border border-transparent px-4 py-2
+           text-sm font-medium leading-5 whitespace-nowrap no-underline select-none
+           transition-colors duration-150 hover:no-underline
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primaria-500
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm { @apply rounded-md px-3 py-1.5 text-xs; }
+  .btn-lg { @apply rounded-xl px-6 py-3 text-base; }
+
+  .btn-primary   { @apply bg-primaria-600 text-white hover:bg-primaria-700 hover:text-white; }
+  .btn-success   { @apply bg-emerald-600 text-white hover:bg-emerald-700 hover:text-white; }
+  .btn-danger    { @apply bg-red-600 text-white hover:bg-red-700 hover:text-white; }
+  .btn-secondary { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
+  .btn-light     { @apply bg-white text-slate-800 shadow-sm hover:bg-slate-50; }
+  .btn-link      { @apply bg-transparent text-primaria-700 hover:underline; }
+
+  .btn-outline-primary   { @apply border-primaria-600 text-primaria-700 hover:bg-primaria-50; }
+  .btn-outline-success   { @apply border-emerald-500 text-emerald-700 hover:bg-emerald-50; }
+  .btn-outline-danger    { @apply border-red-300 text-red-600 hover:bg-red-50; }
+  .btn-outline-secondary { @apply border-slate-300 text-slate-700 hover:bg-slate-50; }
+  .btn-outline-warning   { @apply border-amber-400 text-amber-500 hover:bg-amber-400/10; }
+  .btn-outline-info      { @apply border-sky-400 text-sky-400 hover:bg-sky-400/10; }
+  .btn-outline-light     { @apply border-white/40 text-slate-100 hover:bg-white/10; }
+
+  /* Rádio com cara de botão (input.btn-check + label.btn) */
+  .btn-check { position: absolute; clip: rect(0, 0, 0, 0); pointer-events: none; }
+  .btn-check:checked + .btn-outline-success   { @apply border-emerald-600 bg-emerald-600 text-white; }
+  .btn-check:checked + .btn-outline-danger    { @apply border-red-600 bg-red-600 text-white; }
+  .btn-check:checked + .btn-outline-warning   { @apply border-amber-400 bg-amber-400 text-slate-900; }
+  .btn-check:checked + .btn-outline-light     { @apply border-slate-100 bg-slate-100 text-slate-900; }
+  .btn-check:checked + .btn-outline-secondary { @apply border-slate-600 bg-slate-600 text-white; }
+  .btn-check:focus-visible + .btn { @apply outline-2 outline-offset-2 outline-primaria-500; }
+
+  .btn-group { @apply relative inline-flex align-middle; }
+  .btn-group > .btn { @apply relative flex-auto rounded-none; }
+  .btn-group > .btn:not(:first-child) { margin-left: -1px; }
+  .btn-group > :first-child, .btn-group > .btn-check:first-child + .btn { @apply rounded-l-lg; }
+  .btn-group > .btn:last-child { @apply rounded-r-lg; }
+  .btn-group-sm > .btn { @apply px-3 py-1.5 text-xs; }
+
+  .btn-close {
+    @apply box-content inline-block size-4 cursor-pointer rounded-md border-0 bg-transparent p-1.5 opacity-50 hover:opacity-90;
+    background: transparent url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230f172a'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") center / .875rem auto no-repeat;
+  }
+
+  /* ---- Etiquetas ---- */
+  .badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold leading-4 whitespace-nowrap; }
+  .text-bg-success   { @apply bg-emerald-100 text-emerald-800; }
+  .text-bg-warning   { @apply bg-amber-100 text-amber-800; }
+  .text-bg-danger    { @apply bg-red-100 text-red-700; }
+  .text-bg-info      { @apply bg-sky-100 text-sky-800; }
+  .text-bg-primary   { @apply bg-primaria-600 text-white; }
+  .text-bg-secondary { @apply bg-slate-200 text-slate-700; }
+  .text-bg-light     { @apply bg-slate-100 text-slate-700; }
+  .text-bg-dark      { @apply bg-slate-800 text-white; }
+
+  /* ---- Tabela ---- */
+  .table { @apply mb-4 w-full align-top text-sm text-slate-700; }
+  .table :where(thead, tbody, tfoot, tr, th, td) { vertical-align: inherit; }
+  .table > :not(caption) > * > * { @apply border-b border-slate-100 px-3 py-2.5; }
+  .table > thead > tr > * { @apply bg-slate-50 text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+  .table > tbody > tr:last-child > * { @apply border-b-0; }
+  .table-sm > :not(caption) > * > * { @apply px-2 py-1.5; }
+  .table-hover > tbody > tr:hover > * { @apply bg-slate-50; }
+  .table-dark { @apply text-slate-200; }
+  .table-dark > :not(caption) > * > * { @apply border-white/10 bg-transparent; }
+  .table-dark > thead > tr > * { @apply bg-white/5 text-slate-400; }
+  .table-dark.table-hover > tbody > tr:hover > * { @apply bg-white/5; }
+  .table-responsive { @apply overflow-x-auto; }
+
+  /* ---- Formulários ---- */
+  .form-label { @apply mb-1.5 inline-block text-sm font-medium text-slate-700; }
+  .form-control, .form-select {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+           shadow-xs transition outline-none placeholder:text-slate-400
+           focus:border-primaria-500 focus:ring-3 focus:ring-primaria-500/20
+           disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .form-select {
+    @apply appearance-none pr-9;
+    background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") right .75rem center / 14px 10px no-repeat;
+  }
+  textarea.form-control { @apply min-h-20; }
+  .form-control-lg { @apply rounded-xl px-4 py-3 text-base; }
+  .form-control-sm, .form-select-sm { @apply rounded-md px-2.5 py-1.5 text-xs; }
+
+  .form-check { @apply mb-1 flex min-h-6 items-center gap-2; }
+  .form-check-inline { @apply mr-4 inline-flex; }
+  .form-check-input {
+    @apply size-4 shrink-0 cursor-pointer rounded border-slate-300 accent-primaria-600;
+  }
+  .form-check-label { @apply cursor-pointer text-sm text-slate-700; }
+  .form-switch .form-check-input {
+    @apply h-5 w-9 cursor-pointer appearance-none rounded-full border-0 bg-slate-300 transition-colors checked:bg-primaria-600;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    background-position: left center; background-repeat: no-repeat; background-size: contain;
+    transition: background-position .15s ease-in-out, background-color .15s;
+  }
+  .form-switch .form-check-input:checked { background-position: right center; }
+
+  .input-group { @apply relative flex w-full flex-wrap items-stretch; }
+  .input-group > .form-control, .input-group > .form-select { @apply relative w-[1%] min-w-0 flex-1; }
+  .input-group > :not(:first-child) { @apply -ml-px rounded-l-none; }
+  .input-group > :not(:last-child) { @apply rounded-r-none; }
+  .input-group-text { @apply flex items-center rounded-lg border border-slate-300 bg-slate-50 px-3 text-sm whitespace-nowrap text-slate-500; }
+  .input-group-sm > .form-control, .input-group-sm > .input-group-text { @apply px-2.5 py-1.5 text-xs; }
+
+  /* ---- Avisos ---- */
+  .alert { @apply relative mb-4 rounded-xl border px-4 py-3 text-sm; }
+  .alert-danger    { @apply border-red-200 bg-red-50 text-red-700; }
+  .alert-warning   { @apply border-amber-200 bg-amber-50 text-amber-800; }
+  .alert-success   { @apply border-emerald-200 bg-emerald-50 text-emerald-800; }
+  .alert-info      { @apply border-sky-200 bg-sky-50 text-sky-800; }
+  .alert-secondary { @apply border-slate-200 bg-slate-50 text-slate-600; }
+
+  /* ---- Listas ---- */
+  .list-group { @apply mb-0 flex list-none flex-col overflow-hidden rounded-xl border border-slate-200 pl-0; }
+  .list-group-flush { @apply rounded-none border-0; }
+  .list-group-item { @apply relative block border-b border-slate-100 px-4 py-3 text-slate-800 last:border-b-0; }
+  .list-group-item-action { @apply w-full text-left text-inherit no-underline hover:bg-slate-50 hover:no-underline; }
+
+  /* ---- Barra de progresso ---- */
+  .progress { @apply flex h-2 overflow-hidden rounded-full bg-slate-100 text-xs; }
+  .progress-bar { @apply flex flex-col justify-center overflow-hidden bg-primaria-500 text-center whitespace-nowrap text-white transition-[width] duration-500; }
+
+  /* ---- Navegação ---- */
+  .navbar { @apply relative flex flex-wrap items-center justify-between py-2; }
+  .navbar > .container { @apply flex flex-wrap items-center justify-between; }
+  .navbar-brand { @apply mr-4 py-1 whitespace-nowrap no-underline hover:no-underline; }
+  .navbar-nav { @apply mb-0 flex list-none gap-1 pl-0; }
+  .nav-link { @apply block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 no-underline transition-colors hover:text-slate-900 hover:no-underline; }
+
+  .dropdown { @apply relative; }
+  .dropdown-menu { @apply absolute z-50 m-0 hidden min-w-44 list-none rounded-xl border border-slate-200 bg-white p-1 text-sm shadow-lg; }
+  .dropdown-menu.show { @apply block; }
+  .dropdown-item { @apply block w-full rounded-lg px-3 py-2 text-left whitespace-nowrap text-slate-700 no-underline hover:bg-slate-50 hover:no-underline; }
+  .dropdown-divider { @apply my-1 h-0 overflow-hidden border-t border-slate-100; }
+
+  /* ---- Modal (aberto/fechado pelo JS do Bootstrap) ---- */
+  .modal { @apply fixed inset-0 z-[1055] hidden h-full w-full overflow-x-hidden overflow-y-auto outline-0; }
+  .modal-dialog { @apply pointer-events-none relative m-2 w-auto; }
+  @media (width >= 576px) { .modal-dialog { @apply mx-auto my-8 max-w-lg; } }
+  .modal.fade .modal-dialog { transform: translateY(-1.5rem); transition: transform .2s ease-out; }
+  .modal.show .modal-dialog { transform: none; }
+  .modal-content { @apply pointer-events-auto relative flex w-full flex-col rounded-2xl bg-white shadow-2xl outline-0; }
+  .modal-header { @apply flex shrink-0 items-center justify-between border-b border-slate-100 px-6 py-4; }
+  .modal-title { @apply mb-0 text-lg font-semibold leading-normal; }
+  .modal-body { @apply relative flex-auto px-6 py-5; }
+  .modal-footer { @apply flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-slate-100 px-6 py-4; }
+  .modal-backdrop { @apply fixed inset-0 z-[1050] h-screen w-screen bg-slate-900; }
+  .modal-backdrop.fade { @apply opacity-0; }
+  .modal-backdrop.show { @apply opacity-50; }
+  .modal-open { overflow: hidden; }
+
+  /* ---- Transições usadas pelo JS do Bootstrap ---- */
+  .fade { transition: opacity .15s linear; }
+  .fade:not(.show) { opacity: 0; }
+  .collapse:not(.show) { display: none; }
+  .collapsing { height: 0; overflow: hidden; transition: height .3s ease; }
+
+  .accordion { @apply block; }
+}

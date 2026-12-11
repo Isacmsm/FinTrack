@@ -17,26 +17,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinTrack - Suas finanças no controle</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        /* Bootstrap com a identidade do FinTrack (mesmas variáveis do _LayoutAcesso) */
-        :root {
-            --bs-primary: #059669;
-            --bs-primary-rgb: 5, 150, 105;
-            --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
-            --bs-body-color: #1f2937;
-            --bs-body-bg: #f9fafb;
-            --bs-border-radius: .75rem;
-            --bs-border-radius-lg: 1rem;
-            --bs-border-radius-xl: 1.5rem;
-        }
-
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #f9fafb; color: #1f2937; }
         h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
 
         /* ---- Seu CSS original, sem alteração ---- */
@@ -131,17 +119,17 @@
 <body>
 
     <!-- Header -->
-    <header class="fixed-top header-blur border-bottom">
-        <div class="container d-flex align-items-center justify-content-between py-3">
-            <div class="d-flex align-items-center gap-2">
+    <header class="fixed inset-x-0 top-0 z-30 header-blur border-b">
+        <div class="container flex items-center justify-between py-4">
+            <div class="flex items-center gap-2">
                 <img src="~/images/carteira.png" alt="FinTrack" class="logo-header" />
-                <span class="font-display fs-3 fw-bold text-dark">FinTrack</span>
+                <span class="font-display text-[1.75rem] font-bold text-slate-900">FinTrack</span>
             </div>
-            <div class="d-flex align-items-center gap-2">
-                <a asp-page="/ControleAcesso/Index" class="btn btn-link text-secondary fw-medium text-decoration-none">
+            <div class="flex items-center gap-2">
+                <a asp-page="/ControleAcesso/Index" class="btn btn-link text-slate-500 font-medium no-underline">
                     Entrar
                 </a>
-                <a asp-page="/ControleAcesso/Registro" class="btn btn-success fw-medium px-3"
+                <a asp-page="/ControleAcesso/Registro" class="btn btn-success font-medium px-4"
                    style="background-color: #059669; border-color: #059669;">
                     Criar Conta
                 </a>
@@ -150,23 +138,23 @@
     </header>
 
     <!-- Hero -->
-    <section class="hero-gradient min-vh-100 d-flex align-items-center justify-content-center text-white pt-5">
+    <section class="hero-gradient min-h-screen flex items-center justify-center text-white pt-12">
         <div class="container text-center" style="max-width: 56rem;">
             <div class="fade-in">
-                <img src="~/images/carteira.png" alt="" class="logo-hero d-block mx-auto mb-4" />
+                <img src="~/images/carteira.png" alt="" class="logo-hero block mx-auto mb-6" />
             </div>
-            <h1 class="font-display display-2 fw-bold mb-4 fade-in fade-in-delay-1 lh-1">
+            <h1 class="font-display text-5xl sm:text-7xl leading-none font-bold mb-6 fade-in fade-in-delay-1 leading-none">
                 Suas finanças<br>
-                <span class="text-emerald">no controle.</span>
+                <span class="text-emerald-400">no controle.</span>
             </h1>
-            <p class="fs-4 text-white-50 mb-5 mx-auto fade-in fade-in-delay-2" style="max-width: 42rem;">
+            <p class="text-2xl text-white/60 mb-12 mx-auto fade-in fade-in-delay-2" style="max-width: 42rem;">
                 Organize receitas, despesas e investimentos em um só lugar. Simples, visual e sem complicação.
             </p>
-            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center fade-in fade-in-delay-3">
-                <a asp-page="/ControleAcesso/Registro" class="btn btn-cta btn-lg px-4 py-3 fw-semibold">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in fade-in-delay-3">
+                <a asp-page="/ControleAcesso/Registro" class="btn btn-cta btn-lg px-6 py-4 font-semibold">
                     Começar Agora
                 </a>
-                <a href="#funcionalidades" class="btn btn-outline-hero btn-lg px-4 py-3 fw-semibold">
+                <a href="#funcionalidades" class="btn btn-outline-hero btn-lg px-6 py-4 font-semibold">
                     Ver Funcionalidades
                 </a>
             </div>
@@ -174,13 +162,13 @@
     </section>
 
     <!-- Funcionalidades -->
-    <section id="funcionalidades" class="py-5 my-5">
+    <section id="funcionalidades" class="py-12 my-12">
         <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="font-display display-5 fw-bold text-dark mb-3">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-4xl sm:text-5xl leading-tight font-bold text-slate-900 mb-4">
                     Tudo que você precisa
                 </h2>
-                <p class="fs-5 text-secondary mx-auto" style="max-width: 36rem;">
+                <p class="text-xl text-slate-500 mx-auto" style="max-width: 36rem;">
                     Do controle diário ao planejamento de longo prazo, o FinTrack cobre todas as suas necessidades financeiras.
                 </p>
             </div>
@@ -190,114 +178,114 @@
 
                 <!-- Controle Financeiro -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/carteira.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Controle Financeiro</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Controle Financeiro</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Registre suas receitas e despesas com facilidade. Categorize cada transação e tenha uma visão clara de onde seu dinheiro está indo.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Receitas e despesas</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Categorias personalizáveis</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Orçamento mensal com metas</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Gastos recorrentes e assinaturas</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Receitas e despesas</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Categorias personalizáveis</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Orçamento mensal com metas</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Gastos recorrentes e assinaturas</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Cartões e Parcelas -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/cartao.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Cartões e Parcelas</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Cartões e Parcelas</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Gerencie seus cartões de crédito, acompanhe faturas e controle compras parceladas sem perder nenhuma parcela.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Cadastro de cartões com limite</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Controle de fatura</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Acompanhamento de parcelas</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Impacto nas faturas futuras</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Cadastro de cartões com limite</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Controle de fatura</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Acompanhamento de parcelas</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Impacto nas faturas futuras</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Investimentos e Metas -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/moedas.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Investimentos e Metas</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Investimentos e Metas</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Acompanhe seus investimentos, defina metas de economia e planeje sua liberdade financeira.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Registro de investimentos</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Metas de economia com progresso</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Simulador de liberdade financeira</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Rentabilidade por aplicação</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Registro de investimentos</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Metas de economia com progresso</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Simulador de liberdade financeira</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Rentabilidade por aplicação</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Simuladores -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/dinheiro.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Simuladores</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Simuladores</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Ferramentas inteligentes para te ajudar a tomar decisões financeiras melhores no dia a dia.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Salário-hora</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>À vista vs a prazo</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Comprar vs alugar</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Quanto quero ganhar</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Salário-hora</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>À vista vs a prazo</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Comprar vs alugar</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Quanto quero ganhar</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Relatórios -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/saco-dinheiro.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Relatórios e Dashboard</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Relatórios e Dashboard</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Visualize sua saúde financeira com gráficos claros, DRE pessoal e comparativos entre períodos.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Dashboard com gráficos</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>DRE pessoal anual</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Comparativo mensal</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Alertas de gastos excessivos</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Dashboard com gráficos</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>DRE pessoal anual</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Comparativo mensal</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Alertas de gastos excessivos</li>
                         </ul>
                     </div>
                 </div>
 
                 <!-- Planejamento -->
                 <div class="col">
-                    <div class="card h-100 card-hover border-light-subtle rounded-4 p-4">
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="card h-full card-hover border-slate-200 rounded-2xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
                             <img src="~/images/cofre.png" alt="" class="feature-icon" />
-                            <h3 class="font-display fs-5 fw-bold text-dark mb-0">Planejamento Futuro</h3>
+                            <h3 class="font-display text-xl font-bold text-slate-900 mb-0">Planejamento Futuro</h3>
                         </div>
-                        <p class="text-secondary mb-3">
+                        <p class="text-slate-500 mb-4">
                             Projete seus próximos meses com fluxo de caixa futuro, considerando recorrentes e parcelas.
                         </p>
-                        <ul class="list-unstyled small text-body-secondary mb-0 d-grid gap-2">
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Fluxo de caixa futuro</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Projeção com recorrentes</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Tags e etiquetas</li>
-                            <li class="d-flex align-items-center gap-2"><span class="dot"></span>Importação de extratos (CSV)</li>
+                        <ul class="list-none pl-0 text-sm text-slate-500 mb-0 grid gap-2">
+                            <li class="flex items-center gap-2"><span class="dot"></span>Fluxo de caixa futuro</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Projeção com recorrentes</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Tags e etiquetas</li>
+                            <li class="flex items-center gap-2"><span class="dot"></span>Importação de extratos (CSV)</li>
                         </ul>
                     </div>
                 </div>
@@ -307,17 +295,17 @@
     </section>
 
     <!-- CTA Final -->
-    <section class="py-5 my-5">
+    <section class="py-12 my-12">
         <div class="container text-center" style="max-width: 48rem;">
-            <div class="cta-gradient rounded-4 p-5 glow">
-                <h2 class="font-display display-6 fw-bold text-white mb-3">
+            <div class="cta-gradient rounded-2xl p-12 glow">
+                <h2 class="font-display text-3xl sm:text-[2.5rem] leading-tight font-bold text-white mb-4">
                     Pronto para organizar suas finanças?
                 </h2>
-                <p class="fs-5 mb-4 mx-auto" style="max-width: 36rem; color: #d1fae5;">
+                <p class="text-xl mb-6 mx-auto" style="max-width: 36rem; color: #d1fae5;">
                     Comece agora e tenha o controle total do seu dinheiro. Gratuito, simples e direto ao ponto.
                 </p>
                 <a asp-page="/ControleAcesso/Registro"
-                   class="btn btn-light btn-lg px-4 py-3 fw-semibold" style="color: #047857;">
+                   class="btn btn-light btn-lg px-6 py-4 font-semibold" style="color: #047857;">
                     Criar Minha Conta
                 </a>
             </div>
@@ -325,8 +313,8 @@
     </section>
 
     <!-- Footer -->
-    <footer class="border-top py-4">
-        <div class="container text-center text-secondary small">
+    <footer class="border-t py-6">
+        <div class="container text-center text-slate-500 text-sm">
             <p class="mb-0">&copy; 2026 FinTrack. Feito por Isac Macedo.</p>
         </div>
     </footer>

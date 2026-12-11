@@ -89,43 +89,43 @@
     ViewData["Title"] = "Categorias";
 }
 
-<div class="d-flex align-items-center justify-content-between mb-4">
+<div class="flex items-center justify-between mb-6">
     <div>
-        <h1 class="font-display fs-2 fw-bold text-dark mb-0">Categorias</h1>
-        <p class="text-secondary mt-1 mb-0">Organize suas receitas e despesas</p>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Categorias</h1>
+        <p class="text-slate-500 mt-1 mb-0">Organize suas receitas e despesas</p>
     </div>
     <button type="button" class="btn btn-primary" onclick="abrirModalNova()">
         + Nova categoria
     </button>
 </div>
 
-<div class="alert alert-danger py-2 px-3 small d-none" id="erroGeral"></div>
+<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
 
 <div class="row g-4">
     <div class="col-md-6">
         <div class="card shadow-sm">
-            <div class="card-header bg-white fw-semibold">Receitas</div>
+            <div class="card-header bg-white font-semibold">Receitas</div>
             <ul class="list-group list-group-flush" id="listaReceitas">
                 @foreach (var categoria in Receitas)
                 {
-                    <li class="list-group-item d-flex align-items-center justify-content-between" data-id="@categoria.Id">
+                    <li class="list-group-item flex items-center justify-between" data-id="@categoria.Id">
                         <span>@categoria.Nome</span>
-                        <span class="d-flex align-items-center gap-2">
+                        <span class="flex items-center gap-2">
                             @if (categoria.IdUser == null)
                             {
                                 <span class="badge text-bg-light">Sistema</span>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-sm btn-link text-secondary p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="false">Editar</button>
-                                <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
+                                <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="false">Editar</button>
+                                <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
                             }
                         </span>
                     </li>
                 }
                 @if (Receitas.Count == 0)
                 {
-                    <li class="list-group-item text-secondary small">Nenhuma categoria de receita</li>
+                    <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria de receita</li>
                 }
             </ul>
         </div>
@@ -133,28 +133,28 @@
 
     <div class="col-md-6">
         <div class="card shadow-sm">
-            <div class="card-header bg-white fw-semibold">Despesas</div>
+            <div class="card-header bg-white font-semibold">Despesas</div>
             <ul class="list-group list-group-flush" id="listaDespesas">
                 @foreach (var categoria in Despesas)
                 {
-                    <li class="list-group-item d-flex align-items-center justify-content-between" data-id="@categoria.Id">
+                    <li class="list-group-item flex items-center justify-between" data-id="@categoria.Id">
                         <span>@categoria.Nome</span>
-                        <span class="d-flex align-items-center gap-2">
+                        <span class="flex items-center gap-2">
                             @if (categoria.IdUser == null)
                             {
                                 <span class="badge text-bg-light">Sistema</span>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-sm btn-link text-secondary p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="true">Editar</button>
-                                <button type="button" class="btn btn-sm btn-link text-danger p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
+                                <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="true">Editar</button>
+                                <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
                             }
                         </span>
                     </li>
                 }
                 @if (Despesas.Count == 0)
                 {
-                    <li class="list-group-item text-secondary small">Nenhuma categoria de despesa</li>
+                    <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria de despesa</li>
                 }
             </ul>
         </div>
@@ -173,15 +173,15 @@
             <div class="modal-body">
                 <input type="hidden" id="categoriaId" />
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="categoriaNome" class="form-label">Nome</label>
                     <input type="text" id="categoriaNome" class="form-control" placeholder="Ex.: Mercado" />
-                    <span class="erro-input text-danger small d-none" id="erroNome"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
                 </div>
 
                 <div class="mb-2">
-                    <label class="form-label d-block">Tipo</label>
-                    <div class="btn-group w-100" role="group">
+                    <label class="form-label block">Tipo</label>
+                    <div class="btn-group w-full" role="group">
                         <input type="radio" class="btn-check" name="categoriaTipo" id="tipoReceita" value="false" autocomplete="off" checked>
                         <label class="btn btn-outline-success" for="tipoReceita">Receita</label>
 

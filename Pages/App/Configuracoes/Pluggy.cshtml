@@ -718,17 +718,17 @@
     ViewData["Title"] = "Meu Pluggy";
 }
 
-<h1 class="font-display fs-2 fw-bold text-dark mb-0">Meu Pluggy</h1>
-<p class="text-secondary mt-1">Importe automaticamente as transações do seu banco</p>
+<h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Meu Pluggy</h1>
+<p class="text-slate-500 mt-1">Importe automaticamente as transações do seu banco</p>
 
-<div class="alert alert-danger py-2 px-3 small d-none mt-3" id="erroGeral"></div>
+<div class="alert alert-danger py-2 px-4 text-sm d-none mt-4" id="erroGeral"></div>
 
 <div class="row g-4 mt-1">
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">Como conectar</div>
-            <div class="card-body small">
-                <ol class="mb-0 ps-3">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">Como conectar</div>
+            <div class="card-body text-sm">
+                <ol class="mb-0 pl-4">
                     <li class="mb-2">
                         Acesse <a href="https://dashboard.pluggy.ai" target="_blank" rel="noopener">dashboard.pluggy.ai</a>,
                         crie uma equipe e uma aplicação — isso gera seu <strong>Client ID</strong> e
@@ -740,7 +740,7 @@
                         janela que abre — o banco é registrado automaticamente ao terminar.
                     </li>
                 </ol>
-                <p class="text-secondary small mt-3 mb-0">
+                <p class="text-slate-500 text-sm mt-4 mb-0">
                     Já tem uma conta em <a href="https://meu.pluggy.ai/pt" target="_blank" rel="noopener">meu.pluggy.ai</a>
                     com bancos conectados por lá? Use "Registrar Item ID manualmente" com o Item ID de cada um.
                 </p>
@@ -749,29 +749,29 @@
     </div>
 
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">
                 Credenciais @(TemConexao ? "conectadas" : "")
             </div>
             <div class="card-body">
                 @Html.AntiForgeryToken()
 
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="clientId" class="form-label">Client ID</label>
                     <input type="text" id="clientId" class="form-control" placeholder="00000000-0000-0000-0000-000000000000" />
-                    <span class="erro-input text-danger small d-none" id="erroClientId"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroClientId"></span>
                 </div>
-                <div class="mb-3">
+                <div class="mb-4">
                     <label for="clientSecret" class="form-label">Client Secret</label>
                     <input type="password" id="clientSecret" class="form-control" placeholder="••••••••••••" />
-                    <span class="erro-input text-danger small d-none" id="erroClientSecret"></span>
+                    <span class="erro-input text-red-600 text-sm d-none" id="erroClientSecret"></span>
                 </div>
                 <button type="button" class="btn btn-primary" id="btnSalvarConexao" onclick="salvarConexao()">
                     @(TemConexao ? "Atualizar credenciais" : "Salvar credenciais")
                 </button>
                 @if (TemConexao)
                 {
-                    <p class="text-secondary small mt-2 mb-0">
+                    <p class="text-slate-500 text-sm mt-2 mb-0">
                         Já existe uma credencial salva — só edite se quiser trocar por outra.
                     </p>
                 }
@@ -780,10 +780,10 @@
     </div>
 </div>
 
-<div class="card shadow-sm mt-4">
-    <div class="card-header bg-white d-flex align-items-center justify-content-between">
-        <span class="fw-semibold">Bancos conectados</span>
-        <span class="d-flex gap-2">
+<div class="card shadow-sm mt-6">
+    <div class="card-header bg-white flex items-center justify-between">
+        <span class="font-semibold">Bancos conectados</span>
+        <span class="flex gap-2">
             <button type="button" class="btn btn-sm btn-outline-secondary" onclick="abrirModalItem()">Registrar Item ID manualmente</button>
             <button type="button" class="btn btn-sm btn-primary" id="btnConectarBanco" onclick="conectarNovoBanco()">+ Conectar novo banco</button>
         </span>
@@ -791,22 +791,22 @@
     <ul class="list-group list-group-flush" id="listaItems">
         @foreach (var item in Items)
         {
-            <li class="list-group-item d-flex align-items-center justify-content-between">
-                <div class="d-flex align-items-center gap-2">
+            <li class="list-group-item flex items-center justify-between">
+                <div class="flex items-center gap-2">
                     @if (!string.IsNullOrWhiteSpace(item.IconeUrl))
                     {
-                        <img src="@item.IconeUrl" alt="" width="32" height="32" class="rounded flex-shrink-0" />
+                        <img src="@item.IconeUrl" alt="" width="32" height="32" class="rounded-md shrink-0" />
                     }
                     <div>
-                        <div class="fw-medium">@(item.NomeConector ?? "Banco conectado")</div>
-                        <div class="text-secondary small">
+                        <div class="font-medium">@(item.NomeConector ?? "Banco conectado")</div>
+                        <div class="text-slate-500 text-sm">
                             Status: @(item.Status ?? "—") ·
                             @* Gravado em UTC (DateTime.UtcNow logo acima), exibido no fuso local — ver Data/Fuso.cs. *@
                             Última sincronização: @(Fuso.ParaLocal(item.UltimaSincronizacao)?.ToString("dd/MM/yyyy HH:mm") ?? "nunca")
                         </div>
                     </div>
                 </div>
-                <span class="d-flex gap-2">
+                <span class="flex gap-2">
                     <button type="button" class="btn btn-sm btn-outline-secondary btn-buscar" data-id="@item.Id" title="Lê o que a Pluggy já tem, sem pedir atualização ao banco">
                         Buscar
                     </button>
@@ -821,7 +821,7 @@
         }
         @if (Items.Count == 0)
         {
-            <li class="list-group-item text-secondary small">Nenhum banco registrado ainda</li>
+            <li class="list-group-item text-slate-500 text-sm">Nenhum banco registrado ainda</li>
         }
     </ul>
 </div>
@@ -837,7 +837,7 @@
             <div class="modal-body">
                 <label for="itemId" class="form-label">Item ID</label>
                 <input type="text" id="itemId" class="form-control" placeholder="00000000-0000-0000-0000-000000000000" />
-                <span class="erro-input text-danger small d-none" id="erroItemId"></span>
+                <span class="erro-input text-red-600 text-sm d-none" id="erroItemId"></span>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>

@@ -142,76 +142,76 @@
 
     string ClasseBarra(LinhaOrcamento l) => l.PercentualMeta switch
     {
-        null => "bg-secondary-subtle",
-        > 100 when l.Despesa => "bg-danger",
-        _ when l.Despesa => "bg-success",
-        < 100 => "bg-warning",
-        _ => "bg-success"
+        null => "bg-slate-200",
+        > 100 when l.Despesa => "bg-red-500",
+        _ when l.Despesa => "bg-emerald-500",
+        < 100 => "bg-amber-400",
+        _ => "bg-emerald-500"
     };
 }
 
-<div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+<div class="flex items-center justify-between mb-6 flex-wrap gap-4">
     <div>
-        <h1 class="font-display fs-2 fw-bold text-dark mb-0">Orçamento</h1>
-        <p class="text-secondary mt-1 mb-0">Meta por categoria x o que já foi realizado no mês</p>
+        <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Orçamento</h1>
+        <p class="text-slate-500 mt-1 mb-0">Meta por categoria x o que já foi realizado no mês</p>
     </div>
     <input type="month" class="form-control" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
 </div>
 
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-6">
     <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Receita orçada</p>
-                <p class="fs-5 fw-bold text-success mb-0">@TotalReceitaMeta.ToString("C", culturaBr)</p>
-                <p class="text-secondary small mb-0">Realizado: @TotalReceitaRealizado.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-1">Receita orçada</p>
+                <p class="text-xl font-bold text-emerald-600 mb-0">@TotalReceitaMeta.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-0">Realizado: @TotalReceitaRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Despesa orçada</p>
-                <p class="fs-5 fw-bold text-danger mb-0">@TotalDespesaMeta.ToString("C", culturaBr)</p>
-                <p class="text-secondary small mb-0">Realizado: @TotalDespesaRealizado.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-1">Despesa orçada</p>
+                <p class="text-xl font-bold text-red-600 mb-0">@TotalDespesaMeta.ToString("C", culturaBr)</p>
+                <p class="text-slate-500 text-sm mb-0">Realizado: @TotalDespesaRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Saldo orçado</p>
+                <p class="text-slate-500 text-sm mb-1">Saldo orçado</p>
                 @{ var saldoOrcado = TotalReceitaMeta - TotalDespesaMeta; }
-                <p class="fs-5 fw-bold @(saldoOrcado >= 0 ? "text-success" : "text-danger") mb-0">@saldoOrcado.ToString("C", culturaBr)</p>
+                <p class="text-xl font-bold @(saldoOrcado >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@saldoOrcado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-100">
+        <div class="card shadow-sm h-full">
             <div class="card-body">
-                <p class="text-secondary small mb-1">Saldo realizado</p>
+                <p class="text-slate-500 text-sm mb-1">Saldo realizado</p>
                 @{ var saldoRealizado = TotalReceitaRealizado - TotalDespesaRealizado; }
-                <p class="fs-5 fw-bold @(saldoRealizado >= 0 ? "text-success" : "text-danger") mb-0">@saldoRealizado.ToString("C", culturaBr)</p>
+                <p class="text-xl font-bold @(saldoRealizado >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@saldoRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-3 small d-none" id="erroGeral"></div>
+<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
 
 @Html.AntiForgeryToken()
 
 <div class="row g-4">
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">Receitas</div>
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">Receitas</div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr>
                             <th>Categoria</th>
                             <th style="width: 140px;">Meta</th>
-                            <th class="text-end">Realizado</th>
+                            <th class="text-right">Realizado</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -227,18 +227,18 @@
                                 <td>
                                     <input type="number" step="0.01" min="0" class="form-control form-control-sm input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
                                 </td>
-                                <td class="text-end text-success fw-semibold">
+                                <td class="text-right text-emerald-600 font-semibold">
                                     @linha.Realizado.ToString("C", culturaBr)
                                     @if (linha.PercentualMeta is decimal p)
                                     {
-                                        <div class="text-secondary small fw-normal">@p.ToString("0", culturaBr)% da meta</div>
+                                        <div class="text-slate-500 text-sm font-normal">@p.ToString("0", culturaBr)% da meta</div>
                                     }
                                 </td>
                             </tr>
                         }
                         @if (Receitas.Count == 0)
                         {
-                            <tr><td colspan="3" class="text-center text-secondary py-3">Nenhuma categoria de receita</td></tr>
+                            <tr><td colspan="3" class="text-center text-slate-500 py-4">Nenhuma categoria de receita</td></tr>
                         }
                     </tbody>
                 </table>
@@ -247,15 +247,15 @@
     </div>
 
     <div class="col-lg-6">
-        <div class="card shadow-sm h-100">
-            <div class="card-header bg-white fw-semibold">Despesas</div>
+        <div class="card shadow-sm h-full">
+            <div class="card-header bg-white font-semibold">Despesas</div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
                         <tr>
                             <th>Categoria</th>
                             <th style="width: 140px;">Meta</th>
-                            <th class="text-end">Realizado</th>
+                            <th class="text-right">Realizado</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -271,22 +271,22 @@
                                 <td>
                                     <input type="number" step="0.01" min="0" class="form-control form-control-sm input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
                                 </td>
-                                <td class="text-end text-danger fw-semibold">
+                                <td class="text-right text-red-600 font-semibold">
                                     @linha.Realizado.ToString("C", culturaBr)
                                     @if (linha.PercentualMeta is decimal p)
                                     {
-                                        <div class="text-secondary small fw-normal">@p.ToString("0", culturaBr)% da meta</div>
+                                        <div class="text-slate-500 text-sm font-normal">@p.ToString("0", culturaBr)% da meta</div>
                                     }
                                     else if (TotalReceitaRealizado > 0 && linha.Realizado > 0)
                                     {
-                                        <div class="text-secondary small fw-normal">@Math.Round(linha.Realizado / TotalReceitaRealizado * 100, 0).ToString("0", culturaBr)% da receita</div>
+                                        <div class="text-slate-500 text-sm font-normal">@Math.Round(linha.Realizado / TotalReceitaRealizado * 100, 0).ToString("0", culturaBr)% da receita</div>
                                     }
                                 </td>
                             </tr>
                         }
                         @if (Despesas.Count == 0)
                         {
-                            <tr><td colspan="3" class="text-center text-secondary py-3">Nenhuma categoria de despesa</td></tr>
+                            <tr><td colspan="3" class="text-center text-slate-500 py-4">Nenhuma categoria de despesa</td></tr>
                         }
                     </tbody>
                 </table>
@@ -295,7 +295,7 @@
     </div>
 </div>
 
-<div class="d-flex justify-content-end mt-3">
+<div class="flex justify-end mt-4">
     <button type="button" class="btn btn-primary" id="btnSalvarOrcamento" onclick="salvarOrcamento()">Salvar metas</button>
 </div>
 
