@@ -74,7 +74,7 @@
     ViewData["Title"] = "Login Admin";
 }
 
-<div class="card-glass rounded-2xl shadow-xl p-6 md:p-12 w-full" style="max-width: 26rem;">
+<div class="bg-white/95 rounded-2xl shadow-xl p-6 md:p-12 w-full" style="max-width: 26rem;">
 
     <div class="text-center mb-6">
         <h1 class="font-display text-[1.75rem] font-bold text-slate-900 mb-0">FinTrack Admin</h1>
@@ -85,20 +85,20 @@
         @Html.AntiForgeryToken()
 
         <div class="mb-4">
-            <label for="email" class="form-label text-sm font-medium text-slate-900">E-mail</label>
-            <input type="email" id="email" name="email" class="form-control form-control-lg"/>
-            <span class="erro-input text-red-600 text-sm d-none" id="erroEmail"></span>
+            <label for="email" class="mb-1.5 block text-sm font-medium text-slate-900">E-mail</label>
+            <input type="email" id="email" name="email" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-xl px-4 py-3 text-base"/>
+            <span class="hidden erro-input text-red-600 text-sm" id="erroEmail"></span>
         </div>
 
         <div class="mb-4">
-            <label for="senha" class="form-label text-sm font-medium text-slate-900">Senha</label>
-            <input type="password" id="senha" name="senha" class="form-control form-control-lg"/>
-            <span class="erro-input text-red-600 text-sm d-none" id="erroSenha"></span>
+            <label for="senha" class="mb-1.5 block text-sm font-medium text-slate-900">Senha</label>
+            <input type="password" id="senha" name="senha" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-xl px-4 py-3 text-base"/>
+            <span class="hidden erro-input text-red-600 text-sm" id="erroSenha"></span>
         </div>
 
-        <div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+        <div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
-        <button type="button" class="btn btn-admin w-full font-semibold py-4" id="btnLogin" onclick="fazerLogin()">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg transition-colors disabled:opacity-50 px-4 text-base bg-gradient-to-br from-indigo-500 to-indigo-600 text-white hover:opacity-90 w-full font-semibold py-4" id="btnLogin" onclick="fazerLogin()">
             Entrar
         </button>
     </div>

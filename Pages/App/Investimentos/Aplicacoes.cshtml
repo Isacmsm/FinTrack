@@ -148,7 +148,7 @@
     var grupos = Investimentos.GroupBy(i => i.Tipo).OrderByDescending(g => g.Sum(i => i.Saldo));
     var patrimonioTotal = Investimentos.Sum(i => i.Saldo);
 
-    Func<PluggyInvestimento, object?> linhaInvestimento = @<li class="list-group-item">
+    Func<PluggyInvestimento, object?> linhaInvestimento = @<li class="px-4 py-3">
         @{
             var rendimento = Rendimento(item);
             var descricaoTaxa = DescreverTaxa(item);
@@ -181,7 +181,7 @@
                     }
                     @if (item.Status == "PENDING")
                     {
-                        <span class="badge text-bg-light border text-slate-500 ml-1">Em processamento</span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 border text-slate-500 ml-1">Em processamento</span>
                     }
                 </div>
             </div>
@@ -203,8 +203,8 @@
 
 @if (Investimentos.Count > 0)
 {
-    <div class="card shadow-sm mt-4">
-        <div class="card-body flex items-center justify-between flex-wrap gap-2">
+    <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mt-4">
+        <div class="flex-auto p-5 flex items-center justify-between flex-wrap gap-2">
             <span class="text-slate-500">Patrimônio total em investimentos</span>
             <span class="text-2xl font-bold text-slate-900">@patrimonioTotal.ToString("C", culturaBr)</span>
         </div>
@@ -216,8 +216,8 @@
     {
         var totalGrupo = grupo.Sum(i => i.Saldo);
 
-        <div class="card shadow-sm">
-            <div class="card-header bg-white">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="rounded-t-xl border-b border-slate-100 px-5 py-4">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <span class="font-semibold">@TituloTipo(grupo.Key)</span>
                     <span class="font-bold">@totalGrupo.ToString("C", culturaBr)</span>
@@ -234,7 +234,7 @@
                     (taxa/indexador), que se mantém igual dentro de uma mesma caixinha mesmo com o CDB sendo
                     renovado todo dia.
                 </div>
-                <div class="accordion accordion-flush">
+                <div>
                     @foreach (var subgrupo in subgrupos)
                     {
                         var totalSubgrupo = subgrupo.Sum(i => i.Saldo);
@@ -245,11 +245,11 @@
                             <summary class="px-4 py-2 flex items-center justify-between flex-wrap gap-2" style="cursor: pointer;">
                                 <span>
                                     <span class="font-medium">@(condicao ?? TituloSubtipo(subtipo))</span>
-                                    <span class="badge text-bg-light border text-slate-500 ml-1">@qtd posiç@(qtd == 1 ? "ão" : "ões")</span>
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 border text-slate-500 ml-1">@qtd posiç@(qtd == 1 ? "ão" : "ões")</span>
                                 </span>
                                 <span class="font-semibold">@totalSubgrupo.ToString("C", culturaBr)</span>
                             </summary>
-                            <ul class="list-group list-group-flush">
+                            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                                 @foreach (var inv in subgrupo.OrderBy(i => i.DataAplicacao))
                                 {
                                     @linhaInvestimento(inv)
@@ -261,7 +261,7 @@
             }
             else
             {
-                <ul class="list-group list-group-flush">
+                <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                     @foreach (var inv in grupo.OrderByDescending(i => i.Saldo))
                     {
                         @linhaInvestimento(inv)
@@ -273,8 +273,8 @@
 
     @if (Investimentos.Count == 0)
     {
-        <div class="card shadow-sm">
-            <div class="card-body text-slate-500 text-sm text-center py-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex-auto px-5 py-6 text-center text-sm text-slate-500">
                 @if (TemSincronizacao)
                 {
                     <span>Nenhuma posição em aberto no momento — todas as aplicações sincronizadas já foram resgatadas.</span>

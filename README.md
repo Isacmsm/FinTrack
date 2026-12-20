@@ -33,7 +33,7 @@ O projeto também serve como laboratório de estudo para a transição do **.NET
 | **Banco de dados** | SQL Server 2025 (Docker) |
 | **Acesso a dados** | Entity Framework Core 10 · Migrations |
 | **Autenticação** | Sessão + `IPasswordHasher` (PBKDF2). Sem ASP.NET Identity |
-| **Front-end** | Tailwind CSS 4 · JS do Bootstrap 5.3 (só modal, collapse e dropdown) · jQuery · AJAX |
+| **Front-end** | Tailwind CSS 4 · jQuery · AJAX · `<dialog>` nativo pros modais |
 | **Fontes** | Outfit (títulos) · Plus Jakarta Sans (corpo) |
 | **Paleta** | Tons de verde/esmeralda |
 
@@ -54,7 +54,7 @@ O projeto também serve como laboratório de estudo para a transição do **.NET
 | **Registro de usuário** | Criação de conta com validação de nome, e-mail e senha |
 | **Hash de senha** | `IPasswordHasher` (PBKDF2, salt por usuário). Contas antigas em texto puro são convertidas automaticamente no primeiro login |
 | **Verificação de sessão** | `VerificaSessaoFilter` protege toda a pasta `/App`, redirecionando quem não está logado |
-| **Layout autenticado** | Header + sidebar com 6 grupos de menu colapsáveis e dropdown de perfil, via o JS do Bootstrap (sem JS próprio) |
+| **Layout autenticado** | Menu lateral com 6 grupos colapsáveis, item da página atual destacado, menu de perfil e versão de celular. Comportamento em `wwwroot/js/site.js` |
 | **Layout de Acesso** | Layout compartilhado para login/registro com glass-morphism e animações |
 | **EF Core + Migrations** | DbContext e entidades mapeadas para as 6 tabelas; schema versionado em migrations |
 | **Validação em C#** | Classe `Validador`, que acumula erros e devolve um por campo |

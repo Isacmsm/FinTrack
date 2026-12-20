@@ -174,8 +174,8 @@
     </div>
     <form method="get" class="flex items-end gap-2 flex-wrap">
         <div>
-            <label for="mesSel" class="form-label text-xs mb-1">Mês</label>
-            <select id="mesSel" name="mes" class="form-select form-select-sm" onchange="this.form.submit()">
+            <label for="mesSel" class="block font-medium text-slate-700 text-xs mb-1">Mês</label>
+            <select id="mesSel" name="mes" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-md px-2.5 py-1.5 text-xs pr-8" onchange="this.form.submit()">
                 @foreach (var (valor, nome) in OpcoesMes)
                 {
                     <option value="@valor" selected="@(valor == MesSelecionado)">@nome</option>
@@ -183,8 +183,8 @@
             </select>
         </div>
         <div>
-            <label for="comSel" class="form-label text-xs mb-1">Comparar com</label>
-            <select id="comSel" name="com" class="form-select form-select-sm" onchange="this.form.submit()">
+            <label for="comSel" class="block font-medium text-slate-700 text-xs mb-1">Comparar com</label>
+            <select id="comSel" name="com" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-md px-2.5 py-1.5 text-xs pr-8" onchange="this.form.submit()">
                 @foreach (var (valor, nome) in OpcoesMes)
                 {
                     <option value="@valor" selected="@(valor == MesComparado)">@nome</option>
@@ -193,57 +193,57 @@
         </div>
         @if (MesAtualParcial)
         {
-            <div class="form-check mb-1">
-                <input class="form-check-input" type="checkbox" id="periodoInteiro" name="periodo" value="inteiro"
+            <div class="flex min-h-6 items-center gap-2 mb-1">
+                <input class="size-4 shrink-0 cursor-pointer rounded border-slate-300 accent-primaria-600" type="checkbox" id="periodoInteiro" name="periodo" value="inteiro"
                        checked="@(!MesmoPeriodo)" onchange="this.form.submit()" />
-                <label class="form-check-label text-sm" for="periodoInteiro">Outro mês inteiro</label>
+                <label class="cursor-pointer text-slate-700 text-sm" for="periodoInteiro">Outro mês inteiro</label>
             </div>
         }
     </form>
 </div>
 
-<div class="row g-3 my-1 mb-6">
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+<div class="grid grid-cols-12 gap-4 mt-5 mb-6">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Receitas em @NomeMesAtual</p>
                 <p class="text-2xl font-bold text-emerald-600 mb-0">@ReceitasMesAtual.ToString("C", culturaBr)</p>
                 <p class="text-slate-500 text-sm mb-0">@NomeMesAnterior: @ReceitasMesAnterior.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Despesas em @NomeMesAtual</p>
                 <p class="text-2xl font-bold text-red-600 mb-0">@DespesasMesAtual.ToString("C", culturaBr)</p>
                 <p class="text-slate-500 text-sm mb-0">@NomeMesAnterior: @DespesasMesAnterior.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo em @NomeMesAtual</p>
                 @{ var saldoAtual = ReceitasMesAtual - DespesasMesAtual; }
-                <p class="text-2xl font-bold @(saldoAtual >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@saldoAtual.ToString("C", culturaBr)</p>
+                <p class="text-2xl font-bold mb-0 @(saldoAtual >= 0 ? "text-emerald-600" : "text-red-600")">@saldoAtual.ToString("C", culturaBr)</p>
                 @{ var saldoAnterior = ReceitasMesAnterior - DespesasMesAnterior; }
                 <p class="text-slate-500 text-sm mb-0">@NomeMesAnterior: @saldoAnterior.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Variação das despesas</p>
                 @{
                     var variacaoDespesas = DespesasMesAnterior > 0
                         ? Math.Round((DespesasMesAtual - DespesasMesAnterior) / DespesasMesAnterior * 100, 1)
                         : (decimal?)null;
                 }
-                @if (variacaoDespesas is decimal v)
+                @if (variacaoDespesas is decimal variacao)
                 {
-                    <p class="text-2xl font-bold @(v > 0 ? "text-red-600" : "text-emerald-600") mb-0">@(v > 0 ? "+" : "")@v.ToString("0.#", culturaBr)%</p>
+                    <p class="text-2xl font-bold mb-0 @(variacao > 0 ? "text-red-600" : "text-emerald-600")">@(variacao > 0 ? "+" : "")@variacao.ToString("0.#", culturaBr)%</p>
                 }
                 else
                 {
@@ -255,33 +255,33 @@
     </div>
 </div>
 
-<div class="card shadow-sm mb-6">
-    <div class="card-header bg-white font-semibold">Despesas por categoria — @NomeMesAnterior x @NomeMesAtual</div>
-    <div class="card-body">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mb-6">
+    <div class="border-b border-slate-100 px-5 py-4 font-semibold">Despesas por categoria — @NomeMesAnterior x @NomeMesAtual</div>
+    <div class="flex-auto p-5">
         <div id="graficoComparativo"></div>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white font-semibold">Detalhamento por categoria</div>
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="border-b border-slate-100 px-5 py-4 font-semibold">Detalhamento por categoria</div>
+    <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+        <table class="w-full text-sm text-slate-700 align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Categoria</th>
-                    <th class="text-right">@NomeMesAnterior</th>
-                    <th class="text-right">@NomeMesAtual</th>
-                    <th class="text-right">Variação</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">@NomeMesAnterior</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">@NomeMesAtual</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Variação</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
                 @foreach (var linha in ComparativoCategorias)
                 {
-                    <tr>
-                        <td>@linha.Nome</td>
-                        <td class="text-right">@linha.Anterior.ToString("C", culturaBr)</td>
-                        <td class="text-right font-semibold">@linha.Atual.ToString("C", culturaBr)</td>
-                        <td class="text-right @(linha.DeltaPercentual is > 0 ? "text-red-600" : linha.DeltaPercentual is < 0 ? "text-emerald-600" : "text-slate-500")">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-3 py-2.5 border-b border-slate-100">@linha.Nome</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@linha.Anterior.ToString("C", culturaBr)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right font-semibold">@linha.Atual.ToString("C", culturaBr)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right @(linha.DeltaPercentual is > 0 ? "text-red-600" : linha.DeltaPercentual is < 0 ? "text-emerald-600" : "text-slate-500")">
                             @if (linha.DeltaPercentual is decimal d)
                             {
                                 @((d > 0 ? "+" : "") + d.ToString("0.#", culturaBr) + "%")
@@ -295,8 +295,8 @@
                 }
                 @if (ComparativoCategorias.Count == 0)
                 {
-                    <tr>
-                        <td colspan="4" class="text-center text-slate-500 py-6">Sem despesas nos dois meses</td>
+                    <tr class="hover:bg-slate-50">
+                        <td colspan="4" class="px-3 border-b border-slate-100 text-center text-slate-500 py-6">Sem despesas nos dois meses</td>
                     </tr>
                 }
             </tbody>
@@ -304,44 +304,44 @@
     </div>
 </div>
 
-<div class="card shadow-sm mt-6">
-    <div class="card-header bg-white font-semibold">Despesas por categoria nos últimos @MesesDoHistorico.Count meses</div>
-    <div class="table-responsive">
-        <table class="table table-sm table-hover align-middle mb-0">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mt-6">
+    <div class="border-b border-slate-100 px-5 py-4 font-semibold">Despesas por categoria nos últimos @MesesDoHistorico.Count meses</div>
+    <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+        <table class="w-full text-sm text-slate-700 align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Categoria</th>
+                    <th class="px-2 py-1.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
                     @foreach (var d in MesesDoHistorico)
                     {
-                        <th class="text-right capitalize whitespace-nowrap">@d.ToString("MMM/yy", culturaBr)</th>
+                        <th class="px-2 py-1.5 border-b border-slate-100 text-xs font-semibold tracking-wide bg-slate-50 text-slate-500 text-right capitalize whitespace-nowrap">@d.ToString("MMM/yy", culturaBr)</th>
                     }
-                    <th class="text-right">Média</th>
+                    <th class="px-2 py-1.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Média</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
                 @foreach (var (nome, valores) in Historico)
                 {
                     var comValor = valores.Where(v => v > 0).ToList();
                     var media = comValor.Count > 0 ? comValor.Average() : 0;
-                    <tr>
-                        <td>@nome</td>
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-2 py-1.5 border-b border-slate-100">@nome</td>
                         @foreach (var v in valores)
                         {
-                            <td class="text-right whitespace-nowrap @(v == 0 ? "text-slate-400" : media > 0 && v > media * 1.3m ? "text-red-600 font-semibold" : "")">@(v == 0 ? "—" : v.ToString("C0", culturaBr))</td>
+                            <td class="px-2 py-1.5 border-b border-slate-100 text-right whitespace-nowrap @(v == 0 ? "text-slate-400" : media > 0 && v > media * 1.3m ? "text-red-600 font-semibold" : "")">@(v == 0 ? "—" : v.ToString("C0", culturaBr))</td>
                         }
-                        <td class="text-right whitespace-nowrap text-slate-500">@media.ToString("C0", culturaBr)</td>
+                        <td class="px-2 py-1.5 border-b border-slate-100 text-right whitespace-nowrap text-slate-500">@media.ToString("C0", culturaBr)</td>
                     </tr>
                 }
                 @if (Historico.Count == 0)
                 {
-                    <tr>
-                        <td colspan="@(MesesDoHistorico.Count + 2)" class="text-center text-slate-500 py-6">Sem despesas nesse período</td>
+                    <tr class="hover:bg-slate-50">
+                        <td colspan="@(MesesDoHistorico.Count + 2)" class="px-2 border-b border-slate-100 text-center text-slate-500 py-6">Sem despesas nesse período</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
-    <div class="card-footer text-xs text-slate-500">
+    <div class="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
         Em vermelho, meses com gasto mais de 30% acima da média da categoria. A média ignora os meses sem gasto@(MesAtualParcial ? "; o mês atual vai até hoje" : "").
     </div>
 </div>

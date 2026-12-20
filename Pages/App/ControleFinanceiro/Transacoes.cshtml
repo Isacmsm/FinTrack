@@ -216,33 +216,33 @@
         <p class="text-slate-500 mt-1 mb-0">Suas receitas e despesas do mês</p>
     </div>
     <div class="flex items-center gap-2">
-        <input type="month" class="form-control" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
-        <button type="button" class="btn btn-primary whitespace-nowrap" onclick="abrirModalNova()">+ Nova transação</button>
+        <input type="month" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700 whitespace-nowrap" onclick="abrirModalNova()">+ Nova transação</button>
     </div>
 </div>
 
-<div class="row g-3 mb-6">
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+<div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Receitas no mês</p>
                 <p class="text-2xl font-bold text-emerald-600 mb-0">@TotalReceitas.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Despesas no mês</p>
                 <p class="text-2xl font-bold text-red-600 mb-0">@TotalDespesas.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo do mês</p>
-                <p class="text-2xl font-bold @((TotalReceitas - TotalDespesas) >= 0 ? "text-emerald-600" : "text-red-600") mb-0">
+                <p class="text-2xl font-bold mb-0 @((TotalReceitas - TotalDespesas) >= 0 ? "text-emerald-600" : "text-red-600")">
                     @((TotalReceitas - TotalDespesas).ToString("C", culturaBr))
                 </p>
             </div>
@@ -250,37 +250,37 @@
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+        <table class="w-full text-sm text-slate-700 align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Data</th>
-                    <th>Descrição</th>
-                    <th>Categoria</th>
-                    <th class="text-right">Valor</th>
-                    <th class="text-right">Ações</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Data</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Descrição</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Valor</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Ações</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
                 @foreach (var transacao in Transacoes)
                 {
                     var despesa = transacao.IdCategoriaNavigation.Tipo;
-                    <tr>
-                        <td>@transacao.Data.ToString("dd/MM/yyyy")</td>
-                        <td>@transacao.Desc</td>
-                        <td>@transacao.IdCategoriaNavigation.Nome</td>
-                        <td class="text-right @(despesa ? "text-red-600" : "text-emerald-600") font-semibold">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-3 py-2.5 border-b border-slate-100">@transacao.Data.ToString("dd/MM/yyyy")</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100">@transacao.Desc</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100">@transacao.IdCategoriaNavigation.Nome</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right font-semibold @(despesa ? "text-red-600" : "text-emerald-600")">
                             @((despesa ? "- " : "+ "))@transacao.Valor.ToString("C", culturaBr)
                             @if (transacao.MoedaOriginalCodigo is not null)
                             {
                                 <div class="text-sm text-slate-500 font-normal">@transacao.MoedaOriginalCodigo @transacao.ValorMoedaOriginal?.ToString("N2", culturaBr)</div>
                             }
                         </td>
-                        <td class="text-right">
-                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-transacao"
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 mr-2 acao-editar-transacao"
                                     data-id="@transacao.Id"
                                     data-descricao="@transacao.Desc"
                                     data-valor="@transacao.Valor.ToString(CultureInfo.InvariantCulture)"
@@ -288,14 +288,14 @@
                                     data-categoria="@transacao.IdCategoria"
                                     data-chave="@ChavesComercio[transacao.Id]"
                                     data-qtd-outras="@(ContagemPorChaveComercio[ChavesComercio[transacao.Id]] - 1)">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-transacao" data-id="@transacao.Id">Excluir</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-transacao" data-id="@transacao.Id">Excluir</button>
                         </td>
                     </tr>
                 }
                 @if (Transacoes.Count == 0)
                 {
-                    <tr>
-                        <td colspan="5" class="text-center text-slate-500 py-6">Nenhuma transação neste mês</td>
+                    <tr class="hover:bg-slate-50">
+                        <td colspan="5" class="px-3 border-b border-slate-100 text-center text-slate-500 py-6">Nenhuma transação neste mês</td>
                     </tr>
                 }
             </tbody>
@@ -304,39 +304,37 @@
 </div>
 
 <!-- Modal de criação/edição -->
-<div class="modal fade" id="modalTransacao" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog id="modalTransacao" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
             @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalTransacao">Nova transação</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+                <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalTransacao">Nova transação</h5>
+                <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
             </div>
-            <div class="modal-body">
+            <div class="px-6 py-5">
                 <input type="hidden" id="transacaoId" />
 
                 <div class="mb-4">
-                    <label for="transacaoDescricao" class="form-label">Descrição</label>
-                    <input type="text" id="transacaoDescricao" class="form-control" placeholder="Ex.: Supermercado" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroDescricao"></span>
+                    <label for="transacaoDescricao" class="mb-1.5 block text-sm font-medium text-slate-700">Descrição</label>
+                    <input type="text" id="transacaoDescricao" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Supermercado" />
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroDescricao"></span>
                 </div>
 
-                <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <label for="transacaoValor" class="form-label">Valor</label>
-                        <input type="number" step="0.01" min="0" id="transacaoValor" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroValor"></span>
+                <div class="grid grid-cols-12 gap-4 mb-4">
+                    <div class="col-span-6">
+                        <label for="transacaoValor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor</label>
+                        <input type="number" step="0.01" min="0" id="transacaoValor" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroValor"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="transacaoData" class="form-label">Data</label>
-                        <input type="date" id="transacaoData" class="form-control" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroData"></span>
+                    <div class="col-span-6">
+                        <label for="transacaoData" class="mb-1.5 block text-sm font-medium text-slate-700">Data</label>
+                        <input type="date" id="transacaoData" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroData"></span>
                     </div>
                 </div>
 
                 <div class="mb-2">
-                    <label for="transacaoCategoria" class="form-label">Categoria</label>
-                    <select id="transacaoCategoria" class="form-select">
+                    <label for="transacaoCategoria" class="mb-1.5 block text-sm font-medium text-slate-700">Categoria</label>
+                    <select id="transacaoCategoria" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm pr-8">
                         <option value="">Selecione...</option>
                         <option value="nova">+ Criar nova categoria...</option>
                         <optgroup label="Receitas">
@@ -352,54 +350,52 @@
                             }
                         </optgroup>
                     </select>
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroCategoria"></span>
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroCategoria"></span>
                 </div>
 
-                <div class="mb-4 d-none" id="blocoNovaCategoria">
-                    <label for="novaCategoriaNome" class="form-label">Nome da nova categoria</label>
-                    <input type="text" id="novaCategoriaNome" class="form-control" placeholder="Ex.: Delivery" />
-                    <div class="form-check form-check-inline mt-2">
-                        <input class="form-check-input" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoDespesa" value="despesa" checked>
-                        <label class="form-check-label text-sm" for="novaCategoriaTipoDespesa">Despesa</label>
+                <div class="hidden mb-4" id="blocoNovaCategoria">
+                    <label for="novaCategoriaNome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome da nova categoria</label>
+                    <input type="text" id="novaCategoriaNome" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Delivery" />
+                    <div class="inline-flex items-center gap-2 mr-4 mt-2">
+                        <input class="size-4 shrink-0 cursor-pointer rounded border-slate-300 accent-primaria-600" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoDespesa" value="despesa" checked>
+                        <label class="cursor-pointer text-slate-700 text-sm" for="novaCategoriaTipoDespesa">Despesa</label>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoReceita" value="receita">
-                        <label class="form-check-label text-sm" for="novaCategoriaTipoReceita">Receita</label>
+                    <div class="inline-flex items-center gap-2 mr-4">
+                        <input class="size-4 shrink-0 cursor-pointer rounded border-slate-300 accent-primaria-600" type="radio" name="novaCategoriaTipo" id="novaCategoriaTipoReceita" value="receita">
+                        <label class="cursor-pointer text-slate-700 text-sm" for="novaCategoriaTipoReceita">Receita</label>
                     </div>
                 </div>
 
-                <div class="mb-2 d-none" id="blocoAplicarTodas">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="aplicarTodasComercio">
-                        <label class="form-check-label text-sm" for="aplicarTodasComercio">
+                <div class="hidden mb-2" id="blocoAplicarTodas">
+                    <div class="flex items-center gap-2">
+                        <input class="size-4 shrink-0 cursor-pointer rounded border-slate-300 accent-primaria-600" type="checkbox" id="aplicarTodasComercio">
+                        <label class="cursor-pointer text-slate-700 text-sm" for="aplicarTodasComercio">
                             Aplicar esta categoria às outras <strong id="qtdOutrasComercio"></strong> transações de "<strong id="chaveComercioTexto"></strong>" (todos os meses)
                         </label>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarTransacao" onclick="salvarTransacao()">Salvar</button>
+            <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarTransacao" onclick="salvarTransacao()">Salvar</button>
             </div>
-        </div>
-    </div>
-</div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalTransacao = new bootstrap.Modal(document.getElementById('modalTransacao'));
+        const modalTransacao = criarModal('modalTransacao');
 
         function mudarMes(mes) {
             window.location = '/App/ControleFinanceiro/Transacoes?mes=' + mes;
         }
 
         function esconderBlocoNovaCategoria() {
-            $('#blocoNovaCategoria').addClass('d-none');
+            $('#blocoNovaCategoria').addClass('hidden');
             $('#novaCategoriaNome').val('');
         }
 
         function esconderBlocoAplicarTodas() {
-            $('#blocoAplicarTodas').addClass('d-none');
+            $('#blocoAplicarTodas').addClass('hidden');
             $('#aplicarTodasComercio').prop('checked', false);
         }
 
@@ -430,7 +426,7 @@
                 $('#chaveComercioTexto').text(chave);
                 $('#qtdOutrasComercio').text(qtdOutras);
                 $('#aplicarTodasComercio').prop('checked', false);
-                $('#blocoAplicarTodas').removeClass('d-none');
+                $('#blocoAplicarTodas').removeClass('hidden');
             } else {
                 esconderBlocoAplicarTodas();
             }
@@ -440,18 +436,18 @@
 
         $('#transacaoCategoria').on('change', function () {
             if ($(this).val() === 'nova') {
-                $('#blocoNovaCategoria').removeClass('d-none');
+                $('#blocoNovaCategoria').removeClass('hidden');
             } else {
                 esconderBlocoNovaCategoria();
             }
         });
 
-        $(document).on('click', '.btn-editar-transacao', function () {
+        $(document).on('click', '.acao-editar-transacao', function () {
             const $btn = $(this);
             abrirModalEditar($btn.data('id'), $btn.data('descricao'), $btn.data('valor'), $btn.data('data'), $btn.data('categoria'), $btn.data('chave'), $btn.data('qtd-outras'));
         });
 
-        $(document).on('click', '.btn-excluir-transacao', function () {
+        $(document).on('click', '.acao-excluir-transacao', function () {
             excluirTransacao($(this).data('id'));
         });
 

@@ -262,21 +262,21 @@
         <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Alertas</h1>
         <p class="text-slate-500 mt-1 mb-0">Coisas fora do padrão em @NomeMesAtual e o que vem pela frente</p>
     </div>
-    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="abrirModalConfig()">Configurar limites</button>
+    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" onclick="abrirModalConfig()">Configurar limites</button>
 </div>
 
-<div class="row g-4 mt-1">
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+<div class="grid grid-cols-12 gap-6 mt-6">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Faturas vencendo
                 <span class="text-slate-500 font-normal text-sm">(em até @Config.DiasAvisoFatura @(Config.DiasAvisoFatura == 1 ? "dia" : "dias"))</span>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @foreach (var f in FaturasProximas)
                 {
                     var vencida = f.Vencimento.Date < DateTime.Today;
-                    <li class="list-group-item flex justify-between items-center">
+                    <li class="px-4 py-3 flex justify-between items-center">
                         <div>
                             <div class="font-medium">@f.Conta</div>
                             <div class="text-sm @(vencida ? "text-red-600" : "text-slate-500")">
@@ -288,22 +288,22 @@
                 }
                 @if (FaturasProximas.Count == 0)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Nenhuma fatura em aberto vencendo nesse prazo</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma fatura em aberto vencendo nesse prazo</li>
                 }
             </ul>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Saldo projetado
                 <span class="text-slate-500 font-normal text-sm">(abaixo de @Config.SaldoMinimo.ToString("C", culturaBr) nos próximos @DiasProjecaoSaldo dias)</span>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @if (SaldoAbaixoDoMinimo is { } dia)
                 {
-                    <li class="list-group-item flex justify-between items-center">
+                    <li class="px-4 py-3 flex justify-between items-center">
                         <div>
                             <div class="font-medium">O saldo fica abaixo do mínimo em @dia.Data.ToString("dd/MM", culturaBr)</div>
                             <div class="text-slate-500 text-sm">Veja o dia a dia no <a href="/App/Planejamento/FluxoCaixa">Fluxo de caixa</a></div>
@@ -313,22 +313,22 @@
                 }
                 else
                 {
-                    <li class="list-group-item text-slate-500 text-sm">O saldo projetado fica acima do mínimo, com o que está marcado em Recorrentes e no Planejamento</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">O saldo projetado fica acima do mínimo, com o que está marcado em Recorrentes e no Planejamento</li>
                 }
             </ul>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Orçamento perto do limite
                 <span class="text-slate-500 font-normal text-sm">(@Config.PercentualOrcamento% da meta ou mais)</span>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @foreach (var o in OrcamentosNoLimite)
                 {
-                    <li class="list-group-item flex justify-between items-center">
+                    <li class="px-4 py-3 flex justify-between items-center">
                         <div>
                             <div class="font-medium">@o.Nome</div>
                             <div class="text-slate-500 text-sm">Meta de @o.Meta.ToString("C", culturaBr)</div>
@@ -341,26 +341,26 @@
                 }
                 @if (!TemOrcamento)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Nenhuma meta de despesa no <a href="/App/ControleFinanceiro/Orcamento">Orçamento</a> ainda</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma meta de despesa no <a href="/App/ControleFinanceiro/Orcamento">Orçamento</a> ainda</li>
                 }
                 else if (OrcamentosNoLimite.Count == 0)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Todas as categorias abaixo de @Config.PercentualOrcamento% da meta</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Todas as categorias abaixo de @Config.PercentualOrcamento% da meta</li>
                 }
             </ul>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Comércio repetido este mês
                 <span class="text-slate-500 font-normal text-sm">(@QuantidadeMinimaComercioRepetido+ compras)</span>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @foreach (var alerta in ComerciosRepetidos)
                 {
-                    <li class="list-group-item flex justify-between items-center">
+                    <li class="px-4 py-3 flex justify-between items-center">
                         <div>
                             <div class="font-medium">@alerta.Nome</div>
                             <div class="text-slate-500 text-sm">@alerta.Quantidade compras em @NomeMesAtual</div>
@@ -370,22 +370,22 @@
                 }
                 @if (ComerciosRepetidos.Count == 0)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Nenhum comércio com @QuantidadeMinimaComercioRepetido ou mais compras neste mês</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Nenhum comércio com @QuantidadeMinimaComercioRepetido ou mais compras neste mês</li>
                 }
             </ul>
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Categoria acima da média
                 <span class="text-slate-500 font-normal text-sm">(@Config.PercentualAcimaDaMedia%+ acima da média)</span>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @if (!HistoricoSuficiente)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">
+                    <li class="px-4 py-3 text-slate-500 text-sm">
                         Ainda não há histórico de meses anteriores suficiente pra calcular uma média — volte depois de mais alguns meses de dados sincronizados.
                     </li>
                 }
@@ -393,7 +393,7 @@
                 {
                     @foreach (var alerta in CategoriasAcimaDaMedia)
                     {
-                        <li class="list-group-item flex justify-between items-center">
+                        <li class="px-4 py-3 flex justify-between items-center">
                             <div>
                                 <div class="font-medium">@alerta.Nome</div>
                                 <div class="text-slate-500 text-sm">
@@ -408,7 +408,7 @@
                     }
                     @if (CategoriasAcimaDaMedia.Count == 0)
                     {
-                        <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria acima da média neste mês</li>
+                        <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma categoria acima da média neste mês</li>
                     }
                 }
             </ul>
@@ -416,61 +416,57 @@
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none mt-4" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm mt-4" id="erroGeral"></div>
 
-<div class="modal fade" id="modalConfig" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog id="modalConfig" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
             @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title">Limites dos alertas</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+                <h5 class="mb-0 font-display text-lg font-semibold text-slate-900">Limites dos alertas</h5>
+                <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
             </div>
-            <div class="modal-body">
-                <div class="row g-3">
-                    <div class="col-6">
-                        <label for="cfgCompras" class="form-label">Compras no mesmo comércio</label>
-                        <input type="number" min="2" max="50" id="cfgCompras" class="form-control" value="@Config.MinimoComprasMesmoComercio" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroMinimoComprasMesmoComercio"></span>
+            <div class="px-6 py-5">
+                <div class="grid grid-cols-12 gap-4">
+                    <div class="col-span-6">
+                        <label for="cfgCompras" class="mb-1.5 block text-sm font-medium text-slate-700">Compras no mesmo comércio</label>
+                        <input type="number" min="2" max="50" id="cfgCompras" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.MinimoComprasMesmoComercio" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroMinimoComprasMesmoComercio"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="cfgAcima" class="form-label">% acima da média</label>
-                        <input type="number" min="1" max="500" id="cfgAcima" class="form-control" value="@Config.PercentualAcimaDaMedia" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroPercentualAcimaDaMedia"></span>
+                    <div class="col-span-6">
+                        <label for="cfgAcima" class="mb-1.5 block text-sm font-medium text-slate-700">% acima da média</label>
+                        <input type="number" min="1" max="500" id="cfgAcima" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.PercentualAcimaDaMedia" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroPercentualAcimaDaMedia"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="cfgMeses" class="form-label">Meses na média</label>
-                        <input type="number" min="1" max="12" id="cfgMeses" class="form-control" value="@Config.MesesParaMedia" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroMesesParaMedia"></span>
+                    <div class="col-span-6">
+                        <label for="cfgMeses" class="mb-1.5 block text-sm font-medium text-slate-700">Meses na média</label>
+                        <input type="number" min="1" max="12" id="cfgMeses" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.MesesParaMedia" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroMesesParaMedia"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="cfgOrcamento" class="form-label">% da meta do Orçamento</label>
-                        <input type="number" min="1" max="200" id="cfgOrcamento" class="form-control" value="@Config.PercentualOrcamento" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroPercentualOrcamento"></span>
+                    <div class="col-span-6">
+                        <label for="cfgOrcamento" class="mb-1.5 block text-sm font-medium text-slate-700">% da meta do Orçamento</label>
+                        <input type="number" min="1" max="200" id="cfgOrcamento" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.PercentualOrcamento" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroPercentualOrcamento"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="cfgFatura" class="form-label">Avisar fatura com (dias)</label>
-                        <input type="number" min="0" max="31" id="cfgFatura" class="form-control" value="@Config.DiasAvisoFatura" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroDiasAvisoFatura"></span>
+                    <div class="col-span-6">
+                        <label for="cfgFatura" class="mb-1.5 block text-sm font-medium text-slate-700">Avisar fatura com (dias)</label>
+                        <input type="number" min="0" max="31" id="cfgFatura" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.DiasAvisoFatura" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroDiasAvisoFatura"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="cfgSaldo" class="form-label">Saldo mínimo em conta</label>
-                        <input type="number" step="0.01" id="cfgSaldo" class="form-control" value="@Config.SaldoMinimo.ToString(CultureInfo.InvariantCulture)" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroSaldoMinimo"></span>
+                    <div class="col-span-6">
+                        <label for="cfgSaldo" class="mb-1.5 block text-sm font-medium text-slate-700">Saldo mínimo em conta</label>
+                        <input type="number" step="0.01" id="cfgSaldo" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Config.SaldoMinimo.ToString(CultureInfo.InvariantCulture)" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroSaldoMinimo"></span>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarConfig" onclick="salvarConfig()">Salvar</button>
+            <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarConfig" onclick="salvarConfig()">Salvar</button>
             </div>
-        </div>
-    </div>
-</div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalConfig = new bootstrap.Modal(document.getElementById('modalConfig'));
+        const modalConfig = criarModal('modalConfig');
 
         function abrirModalConfig() {
             limparErros();

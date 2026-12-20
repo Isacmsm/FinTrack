@@ -136,118 +136,118 @@
     ViewData["Aba"] = "dashboard";
 }
 
-<div class="row g-3 mb-6">
-    <div class="col-6 col-md-3">
-        <div class="card card-admin p-4 h-full">
-            <div class="text-slate-500 text-sm">Ambiente</div>
+<div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-6 md:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
+            <div class="text-slate-400 text-sm">Ambiente</div>
             <div class="text-2xl font-bold">@Ambiente_Nome</div>
         </div>
     </div>
-    <div class="col-6 col-md-3">
-        <div class="card card-admin p-4 h-full">
-            <div class="text-slate-500 text-sm">Uptime</div>
+    <div class="col-span-6 md:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
+            <div class="text-slate-400 text-sm">Uptime</div>
             <div class="text-2xl font-bold">@Uptime.Days d @Uptime.Hours h @Uptime.Minutes min</div>
-            <div class="text-slate-500 text-sm">desde @Fuso.Curto(Status.IniciadoEm)</div>
+            <div class="text-slate-400 text-sm">desde @Fuso.Curto(Status.IniciadoEm)</div>
         </div>
     </div>
-    <div class="col-6 col-md-3">
-        <div class="card card-admin p-4 h-full">
-            <div class="text-slate-500 text-sm">Banco de dados</div>
+    <div class="col-span-6 md:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
+            <div class="text-slate-400 text-sm">Banco de dados</div>
             <div class="text-2xl font-bold">
                 @if (BancoOk)
                 {
-                    <span class="text-emerald-600"><i class="bi bi-check-circle"></i> OK</span>
-                    <span class="text-sm text-slate-500">(@BancoMs ms)</span>
+                    <span class="text-emerald-400"><svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> OK</span>
+                    <span class="text-sm text-slate-400">(@BancoMs ms)</span>
                 }
                 else
                 {
-                    <span class="text-red-600"><i class="bi bi-x-circle"></i> Falhou</span>
+                    <span class="text-red-400"><svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Falhou</span>
                 }
             </div>
         </div>
     </div>
-    <div class="col-6 col-md-3">
-        <div class="card card-admin p-4 h-full">
-            <div class="text-slate-500 text-sm">Migrations</div>
+    <div class="col-span-6 md:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
+            <div class="text-slate-400 text-sm">Migrations</div>
             <div class="text-2xl font-bold">
                 @MigracoesAplicadas aplicadas
                 @if (MigracoesPendentes.Count > 0)
                 {
-                    <span class="text-amber-600 text-sm block">@MigracoesPendentes.Count pendente(s)</span>
+                    <span class="text-amber-400 text-sm block">@MigracoesPendentes.Count pendente(s)</span>
                 }
             </div>
         </div>
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-lg-7">
-        <div class="card card-admin p-4 h-full">
+<div class="grid grid-cols-12 gap-4">
+    <div class="col-span-12 lg:col-span-7">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
             <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
                 <h2 class="text-base font-semibold mb-0">
-                    <i class="bi bi-broadcast mr-1"></i> Quem tá online agora
-                    <span class="badge text-bg-secondary ml-1" id="contadorOnline">—</span>
+                    <svg class="inline-block size-4 shrink-0 align-[-0.2em] mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.348 14.651a3.75 3.75 0 010-5.303m5.304 0a3.75 3.75 0 010 5.303m-7.425 2.122a6.75 6.75 0 010-9.546m9.546 0a6.75 6.75 0 010 9.546M5.106 18.894c-3.808-3.808-3.808-9.98 0-13.789m13.788 0c3.808 3.808 3.808 9.981 0 13.79M12 12h.008v.007H12V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg> Quem tá online agora
+                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-600 text-slate-100 ml-1" id="contadorOnline">—</span>
                 </h2>
                 <div class="flex items-center gap-2">
-                    <span class="text-sm text-slate-500" id="atualizadoEm"></span>
-                    <div class="form-check form-switch mb-0">
-                        <input class="form-check-input" type="checkbox" role="switch" id="autoAtualizar" checked>
-                        <label class="form-check-label text-sm text-slate-500" for="autoAtualizar">ao vivo</label>
+                    <span class="text-sm text-slate-400" id="atualizadoEm"></span>
+                    <div class="flex items-center gap-2">
+                        <input class="relative h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-600 transition-colors checked:bg-primaria-600 before:absolute before:left-0.5 before:top-0.5 before:size-4 before:rounded-full before:bg-white before:shadow-sm before:transition-transform checked:before:translate-x-4" type="checkbox" role="switch" id="autoAtualizar" checked>
+                        <label class="cursor-pointer text-sm text-slate-400" for="autoAtualizar">ao vivo</label>
                     </div>
-                    <button class="btn btn-sm btn-outline-light" id="btnAtualizar" title="Atualizar agora">
-                        <i class="bi bi-arrow-clockwise"></i>
+                    <button class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-white/40 text-slate-100 hover:bg-white/10" id="btnAtualizar" title="Atualizar agora">
+                        <svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
                     </button>
                 </div>
             </div>
 
-            <div class="table-responsive">
-                <table class="table table-dark table-sm mb-0">
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                <table class="w-full text-sm text-slate-200 mb-0">
                     <thead>
                     <tr>
-                        <th>Usuário</th>
-                        <th>Página atual</th>
-                        <th class="text-right">Última atividade</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Usuário</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Página atual</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400 text-right">Última atividade</th>
                     </tr>
                     </thead>
-                    <tbody id="corpoOnline">
-                    <tr><td colspan="3" class="text-slate-500 text-sm">Carregando…</td></tr>
+                    <tbody class="[&>tr:last-child>*]:border-b-0 [&_td]:border-b [&_td]:border-white/10 [&_td]:px-2 [&_td]:py-1.5" id="corpoOnline">
+                    <tr><td colspan="3" class="px-2 py-1.5 border-b border-white/10 text-slate-400 text-sm">Carregando…</td></tr>
                     </tbody>
                 </table>
             </div>
-            <div class="text-slate-500 text-sm mt-2">
+            <div class="text-slate-400 text-sm mt-2">
                 Sessões rastreadas em memória: <span id="rastreadas">@PresencasRastreadas</span>
                 <span class="ml-1">(entradas paradas há mais de 30 min são descartadas sozinhas)</span>
             </div>
         </div>
     </div>
 
-    <div class="col-lg-5">
-        <div class="card card-admin p-4 h-full">
-            <h2 class="text-base font-semibold mb-4"><i class="bi bi-arrow-repeat mr-1"></i> Últimas sincronizações Pluggy</h2>
+    <div class="col-span-12 lg:col-span-5">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4 h-full">
+            <h2 class="text-base font-semibold mb-4"><svg class="inline-block size-4 shrink-0 align-[-0.2em] mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg> Últimas sincronizações Pluggy</h2>
             @if (UltimosSyncsPluggy.Count == 0)
             {
-                <p class="text-slate-500 text-sm mb-0">Nenhum item Pluggy conectado.</p>
+                <p class="text-slate-400 text-sm mb-0">Nenhum item Pluggy conectado.</p>
             }
             else
             {
-                <div class="table-responsive">
-                    <table class="table table-dark table-sm mb-0">
+                <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                    <table class="w-full text-sm text-slate-200 mb-0">
                         <thead>
                         <tr>
-                            <th>Usuário</th>
-                            <th>Conector</th>
-                            <th>Status</th>
-                            <th>Última sync</th>
+                            <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Usuário</th>
+                            <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Conector</th>
+                            <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Status</th>
+                            <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Última sync</th>
                         </tr>
                         </thead>
-                        <tbody>
+                        <tbody class="[&>tr:last-child>*]:border-b-0">
                         @foreach (var s in UltimosSyncsPluggy)
                         {
                             <tr>
-                                <td>@s.Usuario</td>
-                                <td>@s.Conector</td>
-                                <td>@s.Status</td>
-                                <td>@Fuso.Curto(s.UltimaSincronizacao)</td>
+                                <td class="px-2 py-1.5 border-b border-white/10">@s.Usuario</td>
+                                <td class="px-2 py-1.5 border-b border-white/10">@s.Conector</td>
+                                <td class="px-2 py-1.5 border-b border-white/10">@s.Status</td>
+                                <td class="px-2 py-1.5 border-b border-white/10">@Fuso.Curto(s.UltimaSincronizacao)</td>
                             </tr>
                         }
                         </tbody>
@@ -258,29 +258,29 @@
     </div>
 </div>
 
-<div class="row g-3 mt-1">
-    <div class="col-12">
-        <div class="card card-admin p-4">
-            <h2 class="text-base font-semibold mb-1"><i class="bi bi-clock-history mr-1"></i> Sessões recentes</h2>
-            <p class="text-slate-500 text-sm mb-4">
+<div class="grid grid-cols-12 gap-4 mt-4">
+    <div class="col-span-12">
+        <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4">
+            <h2 class="text-base font-semibold mb-1"><svg class="inline-block size-4 shrink-0 align-[-0.2em] mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Sessões recentes</h2>
+            <p class="text-slate-400 text-sm mb-4">
                 Fim é sempre uma estimativa — "logout" é preciso (veio do botão Sair), "heartbeat" é
                 o último ping antes de parar, "restart" é o app tendo caído/reiniciado com a sessão
                 ainda aberta. Horários no fuso do servidor.
             </p>
 
-            <div class="table-responsive">
-                <table class="table table-dark table-sm mb-0">
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                <table class="w-full text-sm text-slate-200 mb-0">
                     <thead>
                     <tr>
-                        <th>Usuário</th>
-                        <th>Início</th>
-                        <th>Fim</th>
-                        <th>Duração</th>
-                        <th>Motivo</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Usuário</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Início</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Fim</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Duração</th>
+                        <th class="px-2 py-1.5 border-b border-white/10 text-left text-xs font-semibold uppercase tracking-wide bg-white/5 text-slate-400">Motivo</th>
                     </tr>
                     </thead>
-                    <tbody id="corpoSessoes">
-                    <tr><td colspan="5" class="text-slate-500 text-sm">Carregando…</td></tr>
+                    <tbody class="[&>tr:last-child>*]:border-b-0 [&_td]:border-b [&_td]:border-white/10 [&_td]:px-2 [&_td]:py-1.5" id="corpoSessoes">
+                    <tr><td colspan="5" class="px-2 py-1.5 border-b border-white/10 text-slate-400 text-sm">Carregando…</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -305,25 +305,25 @@
                 $('#atualizadoEm').text('atualizado ' + dados.atualizadoEm);
 
                 $('#corpoOnline').html(online.length === 0
-                    ? '<tr><td colspan="3" class="text-slate-500 text-sm">Ninguém online no momento.</td></tr>'
+                    ? '<tr><td colspan="3" class="text-slate-400 text-sm">Ninguém online no momento.</td></tr>'
                     : online.map(function (p) {
                         return '<tr><td>' + escapar(p.usuario) + '</td>' +
-                            '<td><code class="text-sky-600">' + escapar(p.caminho) + '</code></td>' +
-                            '<td class="text-right text-slate-500">' + p.segundos + 's atrás</td></tr>';
+                            '<td><code class="text-sky-400">' + escapar(p.caminho) + '</code></td>' +
+                            '<td class="text-right text-slate-400">' + p.segundos + 's atrás</td></tr>';
                     }).join(''));
 
                 var sessoes = dados.sessoes || [];
                 $('#corpoSessoes').html(sessoes.length === 0
-                    ? '<tr><td colspan="5" class="text-slate-500 text-sm">Nenhuma sessão registrada ainda.</td></tr>'
+                    ? '<tr><td colspan="5" class="text-slate-400 text-sm">Nenhuma sessão registrada ainda.</td></tr>'
                     : sessoes.map(function (s) {
                         var fim = s.emAndamento
-                            ? '<span class="text-emerald-600">em andamento</span>'
+                            ? '<span class="text-emerald-400">em andamento</span>'
                             : escapar(s.fim);
                         return '<tr><td>' + escapar(s.usuario) + '</td>' +
                             '<td>' + escapar(s.inicio) + '</td>' +
                             '<td>' + fim + '</td>' +
                             '<td>' + escapar(s.duracao) + '</td>' +
-                            '<td><span class="text-slate-500 text-sm">' + escapar(s.motivo || '—') + '</span></td></tr>';
+                            '<td><span class="text-slate-400 text-sm">' + escapar(s.motivo || '—') + '</span></td></tr>';
                     }).join(''));
             }
 

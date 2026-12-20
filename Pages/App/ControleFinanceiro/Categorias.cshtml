@@ -94,67 +94,67 @@
         <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Categorias</h1>
         <p class="text-slate-500 mt-1 mb-0">Organize suas receitas e despesas</p>
     </div>
-    <button type="button" class="btn btn-primary" onclick="abrirModalNova()">
+    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" onclick="abrirModalNova()">
         + Nova categoria
     </button>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
-<div class="row g-4">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-white font-semibold">Receitas</div>
-            <ul class="list-group list-group-flush" id="listaReceitas">
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 md:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">Receitas</div>
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0" id="listaReceitas">
                 @foreach (var categoria in Receitas)
                 {
-                    <li class="list-group-item flex items-center justify-between" data-id="@categoria.Id">
+                    <li class="px-4 py-3 flex items-center justify-between" data-id="@categoria.Id">
                         <span>@categoria.Nome</span>
                         <span class="flex items-center gap-2">
                             @if (categoria.IdUser == null)
                             {
-                                <span class="badge text-bg-light">Sistema</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700">Sistema</span>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="false">Editar</button>
-                                <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
+                                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 acao-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="false">Editar</button>
+                                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-categoria" data-id="@categoria.Id">Excluir</button>
                             }
                         </span>
                     </li>
                 }
                 @if (Receitas.Count == 0)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria de receita</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma categoria de receita</li>
                 }
             </ul>
         </div>
     </div>
 
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-white font-semibold">Despesas</div>
-            <ul class="list-group list-group-flush" id="listaDespesas">
+    <div class="col-span-12 md:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">Despesas</div>
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0" id="listaDespesas">
                 @foreach (var categoria in Despesas)
                 {
-                    <li class="list-group-item flex items-center justify-between" data-id="@categoria.Id">
+                    <li class="px-4 py-3 flex items-center justify-between" data-id="@categoria.Id">
                         <span>@categoria.Nome</span>
                         <span class="flex items-center gap-2">
                             @if (categoria.IdUser == null)
                             {
-                                <span class="badge text-bg-light">Sistema</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700">Sistema</span>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="true">Editar</button>
-                                <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-categoria" data-id="@categoria.Id">Excluir</button>
+                                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 acao-editar-categoria" data-id="@categoria.Id" data-nome="@categoria.Nome" data-tipo="true">Editar</button>
+                                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-categoria" data-id="@categoria.Id">Excluir</button>
                             }
                         </span>
                     </li>
                 }
                 @if (Despesas.Count == 0)
                 {
-                    <li class="list-group-item text-slate-500 text-sm">Nenhuma categoria de despesa</li>
+                    <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma categoria de despesa</li>
                 }
             </ul>
         </div>
@@ -162,45 +162,38 @@
 </div>
 
 <!-- Modal de criação/edição -->
-<div class="modal fade" id="modalCategoria" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalCategoria">Nova categoria</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <input type="hidden" id="categoriaId" />
+<dialog id="modalCategoria" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+    @Html.AntiForgeryToken()
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalCategoria">Nova categoria</h5>
+        <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div class="px-6 py-5">
+        <input type="hidden" id="categoriaId" />
 
-                <div class="mb-4">
-                    <label for="categoriaNome" class="form-label">Nome</label>
-                    <input type="text" id="categoriaNome" class="form-control" placeholder="Ex.: Mercado" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
-                </div>
+        <div class="mb-4">
+            <label for="categoriaNome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome</label>
+            <input type="text" id="categoriaNome" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Mercado" />
+            <span class="hidden erro-input text-red-600 text-sm" id="erroNome"></span>
+        </div>
 
-                <div class="mb-2">
-                    <label class="form-label block">Tipo</label>
-                    <div class="btn-group w-full" role="group">
-                        <input type="radio" class="btn-check" name="categoriaTipo" id="tipoReceita" value="false" autocomplete="off" checked>
-                        <label class="btn btn-outline-success" for="tipoReceita">Receita</label>
-
-                        <input type="radio" class="btn-check" name="categoriaTipo" id="tipoDespesa" value="true" autocomplete="off">
-                        <label class="btn btn-outline-danger" for="tipoDespesa">Despesa</label>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarCategoria" onclick="salvarCategoria()">Salvar</button>
+        <div class="mb-2">
+            <label class="mb-1.5 text-sm font-medium text-slate-700 block">Tipo</label>
+            <div class="grid w-full grid-flow-col auto-cols-fr gap-1 rounded-lg p-1 bg-slate-100" role="radiogroup">
+                <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 has-checked:bg-white has-checked:shadow-xs has-focus-visible:ring-2 has-focus-visible:ring-primaria-500/40 has-checked:text-emerald-700"><input type="radio" class="sr-only" name="categoriaTipo" id="tipoReceita" value="false" autocomplete="off" checked>Receita</label>
+                <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 has-checked:bg-white has-checked:shadow-xs has-focus-visible:ring-2 has-focus-visible:ring-primaria-500/40 has-checked:text-red-600"><input type="radio" class="sr-only" name="categoriaTipo" id="tipoDespesa" value="true" autocomplete="off">Despesa</label>
             </div>
         </div>
     </div>
-</div>
+    <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarCategoria" onclick="salvarCategoria()">Salvar</button>
+    </div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalCategoria = new bootstrap.Modal(document.getElementById('modalCategoria'));
+        const modalCategoria = criarModal('modalCategoria');
 
         function abrirModalNova() {
             limparErros();
@@ -220,12 +213,12 @@
             modalCategoria.show();
         }
 
-        $(document).on('click', '.btn-editar-categoria', function () {
+        $(document).on('click', '.acao-editar-categoria', function () {
             const $btn = $(this);
             abrirModalEditar($btn.data('id'), $btn.data('nome'), $btn.data('tipo') === true || $btn.data('tipo') === 'true');
         });
 
-        $(document).on('click', '.btn-excluir-categoria', function () {
+        $(document).on('click', '.acao-excluir-categoria', function () {
             excluirCategoria($(this).data('id'));
         });
 

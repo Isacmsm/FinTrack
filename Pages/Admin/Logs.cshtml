@@ -28,40 +28,40 @@
 <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
     <div>
         <h1 class="text-2xl font-bold text-white mb-0">Log da aplicação</h1>
-        <p class="text-slate-500 text-sm mb-0">
+        <p class="text-slate-400 text-sm mb-0">
             Um arquivo por dia, apagado depois de 15 dias. Erros inesperados dos handlers caem aqui com o
             stack trace inteiro. O que a Pluggy devolve <strong>não</strong> passa por aqui — fica em
-            <a href="/Admin/Pluggy" class="text-sky-600">Pluggy</a>.
+            <a href="/Admin/Pluggy" class="text-sky-400">Pluggy</a>.
         </p>
     </div>
     <div class="flex items-center gap-2">
-        <select id="seletorData" class="form-select form-select-sm bg-slate-900 text-slate-100 border-slate-600" style="width: auto;">
+        <select id="seletorData" class="block w-auto border shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:opacity-50 rounded-md px-2.5 py-1.5 text-xs pr-8 bg-slate-900 text-slate-100 border-slate-600">
             @foreach (var d in Datas)
             {
                 <option value="@d">@d[6..8]/@d[4..6]/@d[..4]</option>
             }
         </select>
-        <button class="btn btn-sm btn-outline-light" id="btnVer"><i class="bi bi-arrow-clockwise"></i></button>
-        <button class="btn btn-sm btn-outline-info" id="btnCopiar"><i class="bi bi-clipboard mr-1"></i> Copiar</button>
+        <button class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-white/40 text-slate-100 hover:bg-white/10" id="btnVer"><svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg></button>
+        <button class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-sky-400 text-sky-400 hover:bg-sky-400/10" id="btnCopiar"><svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg> Copiar</button>
     </div>
 </div>
 
 @if (Datas.Count == 0)
 {
-    <div class="card card-admin p-6 text-center">
-        <p class="text-slate-500 text-sm mb-0">Nenhum arquivo de log em disco ainda.</p>
+    <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-6 text-center">
+        <p class="text-slate-400 text-sm mb-0">Nenhum arquivo de log em disco ainda.</p>
     </div>
 }
 else
 {
-    <div class="card card-admin p-4">
+    <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4">
         <div class="flex items-center gap-2 mb-4">
-            <div class="input-group input-group-sm" style="max-width: 22rem;">
-                <span class="input-group-text bg-slate-900 text-slate-500 border-slate-600"><i class="bi bi-funnel"></i></span>
-                <input type="text" id="filtro" class="form-control bg-slate-900 text-slate-100 border-slate-600"
+            <div class="relative w-full max-w-sm">
+                <svg class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" /></svg>
+                <input type="text" id="filtro" class="block w-full rounded-lg border border-slate-600 bg-slate-900 py-1.5 pl-9 pr-3 text-sm text-slate-100 shadow-xs placeholder:text-slate-400 focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20"
                        placeholder="filtrar linhas (ex.: ERR, Pluggy, /App/)">
             </div>
-            <span class="text-sm text-slate-500" id="contadorLinhas"></span>
+            <span class="text-sm text-slate-400" id="contadorLinhas"></span>
         </div>
 
         <pre class="log-viewer texto-corrido mb-0" id="conteudo">Carregando…</pre>
@@ -118,7 +118,7 @@ else
                 var botao = this;
                 navigator.clipboard.writeText($('#conteudo').text()).then(function () {
                     var antes = botao.innerHTML;
-                    botao.innerHTML = '<i class="bi bi-check2 mr-1"></i> Copiado';
+                    botao.innerHTML = '<svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg> Copiado';
                     setTimeout(function () { botao.innerHTML = antes; }, 1500);
                 });
             });

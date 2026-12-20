@@ -721,13 +721,13 @@
 <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Meu Pluggy</h1>
 <p class="text-slate-500 mt-1">Importe automaticamente as transações do seu banco</p>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none mt-4" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm mt-4" id="erroGeral"></div>
 
-<div class="row g-4 mt-1">
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">Como conectar</div>
-            <div class="card-body text-sm">
+<div class="grid grid-cols-12 gap-6 mt-6">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">Como conectar</div>
+            <div class="flex-auto p-5 text-sm">
                 <ol class="mb-0 pl-4">
                     <li class="mb-2">
                         Acesse <a href="https://dashboard.pluggy.ai" target="_blank" rel="noopener">dashboard.pluggy.ai</a>,
@@ -748,25 +748,25 @@
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">
                 Credenciais @(TemConexao ? "conectadas" : "")
             </div>
-            <div class="card-body">
+            <div class="flex-auto p-5">
                 @Html.AntiForgeryToken()
 
                 <div class="mb-4">
-                    <label for="clientId" class="form-label">Client ID</label>
-                    <input type="text" id="clientId" class="form-control" placeholder="00000000-0000-0000-0000-000000000000" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroClientId"></span>
+                    <label for="clientId" class="mb-1.5 block text-sm font-medium text-slate-700">Client ID</label>
+                    <input type="text" id="clientId" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="00000000-0000-0000-0000-000000000000" />
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroClientId"></span>
                 </div>
                 <div class="mb-4">
-                    <label for="clientSecret" class="form-label">Client Secret</label>
-                    <input type="password" id="clientSecret" class="form-control" placeholder="••••••••••••" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroClientSecret"></span>
+                    <label for="clientSecret" class="mb-1.5 block text-sm font-medium text-slate-700">Client Secret</label>
+                    <input type="password" id="clientSecret" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="••••••••••••" />
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroClientSecret"></span>
                 </div>
-                <button type="button" class="btn btn-primary" id="btnSalvarConexao" onclick="salvarConexao()">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarConexao" onclick="salvarConexao()">
                     @(TemConexao ? "Atualizar credenciais" : "Salvar credenciais")
                 </button>
                 @if (TemConexao)
@@ -780,18 +780,18 @@
     </div>
 </div>
 
-<div class="card shadow-sm mt-6">
-    <div class="card-header bg-white flex items-center justify-between">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mt-6">
+    <div class="border-b border-slate-100 px-5 py-4 flex items-center justify-between">
         <span class="font-semibold">Bancos conectados</span>
         <span class="flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="abrirModalItem()">Registrar Item ID manualmente</button>
-            <button type="button" class="btn btn-sm btn-primary" id="btnConectarBanco" onclick="conectarNovoBanco()">+ Conectar novo banco</button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" onclick="abrirModalItem()">Registrar Item ID manualmente</button>
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnConectarBanco" onclick="conectarNovoBanco()">+ Conectar novo banco</button>
         </span>
     </div>
-    <ul class="list-group list-group-flush" id="listaItems">
+    <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0" id="listaItems">
         @foreach (var item in Items)
         {
-            <li class="list-group-item flex items-center justify-between">
+            <li class="px-4 py-3 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     @if (!string.IsNullOrWhiteSpace(item.IconeUrl))
                     {
@@ -807,13 +807,13 @@
                     </div>
                 </div>
                 <span class="flex gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary btn-buscar" data-id="@item.Id" title="Lê o que a Pluggy já tem, sem pedir atualização ao banco">
+                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 acao-buscar" data-id="@item.Id" title="Lê o que a Pluggy já tem, sem pedir atualização ao banco">
                         Buscar
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-primary btn-atualizar" data-id="@item.Id" title="Pede à Pluggy pra buscar dados novos — best-effort, pode não ter efeito no Meu Pluggy. A atualização de verdade é diária/automática, ou manual em meu.pluggy.ai">
+                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-primaria-600 text-primaria-700 hover:bg-primaria-50 acao-atualizar" data-id="@item.Id" title="Pede à Pluggy pra buscar dados novos — best-effort, pode não ter efeito no Meu Pluggy. A atualização de verdade é diária/automática, ou manual em meu.pluggy.ai">
                         Atualizar
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-danger btn-excluir" data-id="@item.Id" data-nome="@(item.NomeConector ?? "este banco")" title="Remove a conexão da Pluggy e daqui. As transações já importadas continuam no seu extrato.">
+                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-red-300 text-red-600 hover:bg-red-50 acao-excluir" data-id="@item.Id" data-nome="@(item.NomeConector ?? "este banco")" title="Remove a conexão da Pluggy e daqui. As transações já importadas continuam no seu extrato.">
                         Excluir
                     </button>
                 </span>
@@ -821,36 +821,32 @@
         }
         @if (Items.Count == 0)
         {
-            <li class="list-group-item text-slate-500 text-sm">Nenhum banco registrado ainda</li>
+            <li class="px-4 py-3 text-slate-500 text-sm">Nenhum banco registrado ainda</li>
         }
     </ul>
 </div>
 
 <!-- Modal registrar Item ID -->
-<div class="modal fade" id="modalItem" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Registrar Item ID</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<dialog id="modalItem" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+            <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+                <h5 class="mb-0 font-display text-lg font-semibold text-slate-900">Registrar Item ID</h5>
+                <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
             </div>
-            <div class="modal-body">
-                <label for="itemId" class="form-label">Item ID</label>
-                <input type="text" id="itemId" class="form-control" placeholder="00000000-0000-0000-0000-000000000000" />
-                <span class="erro-input text-red-600 text-sm d-none" id="erroItemId"></span>
+            <div class="px-6 py-5">
+                <label for="itemId" class="mb-1.5 block text-sm font-medium text-slate-700">Item ID</label>
+                <input type="text" id="itemId" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="00000000-0000-0000-0000-000000000000" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroItemId"></span>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnRegistrarItem" onclick="registrarItem()">Registrar</button>
+            <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnRegistrarItem" onclick="registrarItem()">Registrar</button>
             </div>
-        </div>
-    </div>
-</div>
+</dialog>
 
 @section Scripts {
     <script src="https://cdn.pluggy.ai/pluggy-connect/v2.8.2/pluggy-connect.js"></script>
     <script>
-        const modalItem = new bootstrap.Modal(document.getElementById('modalItem'));
+        const modalItem = criarModal('modalItem');
 
         function token() {
             return $('input[name="__RequestVerificationToken"]').first().val();
@@ -984,15 +980,15 @@
             });
         }
 
-        $(document).on('click', '.btn-buscar', function () {
+        $(document).on('click', '.acao-buscar', function () {
             executarImportacao($(this), 'Buscar', 'Buscando...');
         });
 
-        $(document).on('click', '.btn-atualizar', function () {
+        $(document).on('click', '.acao-atualizar', function () {
             executarImportacao($(this), 'Atualizar', 'Atualizando...');
         });
 
-        $(document).on('click', '.btn-excluir', function () {
+        $(document).on('click', '.acao-excluir', function () {
             var $btn = $(this);
             if (!confirm('Excluir a conexão com ' + $btn.data('nome') + '? As transações já importadas continuam no seu extrato.')) return;
 

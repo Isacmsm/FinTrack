@@ -221,15 +221,15 @@
     <div class="flex items-center gap-2">
         @foreach (var opcao in new[] { 3, 6, 12 })
         {
-            <a href="?meses=@opcao" class="btn btn-sm @(Meses == opcao ? "btn-primary" : "btn-outline-secondary")">@opcao meses</a>
+            <a href="?meses=@opcao" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold no-underline transition-colors hover:no-underline px-3 py-1.5 text-xs @(Meses == opcao ? "border border-transparent bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50")">@opcao meses</a>
         }
     </div>
 </div>
 
-<div class="row g-3 mb-6">
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+<div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo em conta hoje</p>
                 <p class="text-2xl font-bold text-slate-900 mb-0">@Dinheiro(SaldoInicial)</p>
                 @if (!TemContaCorrente)
@@ -239,33 +239,33 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Sobra média por mês</p>
-                <p class="text-2xl font-bold @(sobraMedia >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@Dinheiro(sobraMedia)</p>
+                <p class="text-2xl font-bold mb-0 @(sobraMedia >= 0 ? "text-emerald-600" : "text-red-600")">@Dinheiro(sobraMedia)</p>
                 <p class="text-xs text-slate-500 mt-1 mb-0">Sem contar o mês atual</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Mês mais apertado</p>
                 @if (maisApertado is not null)
                 {
-                    <p class="text-2xl font-bold @(maisApertado.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600") mb-0">@Dinheiro(maisApertado.SaldoFinal)</p>
+                    <p class="text-2xl font-bold mb-0 @(maisApertado.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600")">@Dinheiro(maisApertado.SaldoFinal)</p>
                     <p class="text-xs text-slate-500 mt-1 mb-0">Saldo no fim de @NomeMes(maisApertado.Mes)</p>
                 }
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <div class="flex items-start justify-between gap-2">
                     <p class="text-slate-500 text-sm mb-1">Teto de gastos por mês</p>
-                    <button type="button" class="btn btn-sm btn-link p-0" onclick="abrirModalTeto()">Alterar</button>
+                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs text-primaria-700 hover:underline p-0" onclick="abrirModalTeto()">Alterar</button>
                 </div>
                 <p class="text-2xl font-bold text-slate-900 mb-0">@Dinheiro(Teto)</p>
                 <p class="text-xs text-slate-500 mt-1 mb-0">Mercado, lazer, compras: o que não é fixo</p>
@@ -274,11 +274,11 @@
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
 @if (primeiroNegativo is not null)
 {
-    <div class="alert alert-warning">
+    <div class="mb-4 rounded-xl border px-4 py-3 text-sm border-amber-200 bg-amber-50 text-amber-800">
         Em <strong>@NomeMes(primeiroNegativo.Mes)</strong> o dinheiro não fecha: o saldo termina em
         <strong>@Dinheiro(primeiroNegativo.SaldoFinal)</strong>. Dá pra ajustar o teto, os aportes das caixinhas
         ou adiar algum lançamento planejado.
@@ -286,65 +286,65 @@
 }
 @if (Teto == 0)
 {
-    <div class="alert alert-secondary text-sm">
+    <div class="mb-4 rounded-xl border px-4 py-3 border-slate-200 bg-slate-50 text-slate-600 text-sm">
         Você ainda não definiu um teto de gastos, então a projeção considera que nada além do que é fixo vai ser gasto.
         @if (TotalOrcamentoDespesas > 0)
         {
             <span>Suas metas de despesa no Orçamento somam @Dinheiro(TotalOrcamentoDespesas).</span>
         }
-        <button type="button" class="btn btn-sm btn-link p-0 align-baseline" onclick="abrirModalTeto()">Definir teto</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs text-primaria-700 hover:underline p-0 align-baseline" onclick="abrirModalTeto()">Definir teto</button>
     </div>
 }
 
 <!-- ============ PROJEÇÃO ============ -->
-<div class="card shadow-sm mb-6">
-    <div class="card-header bg-white flex items-center justify-between flex-wrap gap-2">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mb-6">
+    <div class="border-b border-slate-100 px-5 py-4 flex items-center justify-between flex-wrap gap-2">
         <span class="font-semibold">Mês a mês</span>
         <span class="text-xs text-slate-500">
             Entradas e despesas fixas vêm de <a asp-page="/App/ControleFinanceiro/Recorrentes">Recorrentes</a>;
             faturas, do cartão sincronizado.
         </span>
     </div>
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
+    <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+        <table class="w-full text-sm text-slate-700 align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Mês</th>
-                    <th class="text-right">Entradas</th>
-                    <th class="text-right">Faturas</th>
-                    <th class="text-right">Fixas</th>
-                    <th class="text-right">Planejadas</th>
-                    <th class="text-right">Caixinhas</th>
-                    <th class="text-right">Teto</th>
-                    <th class="text-right">Sobra</th>
-                    <th class="text-right">Saldo no fim</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Mês</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Entradas</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Faturas</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Fixas</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Planejadas</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Caixinhas</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Teto</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Sobra</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Saldo no fim</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
                 @foreach (var m in meses)
                 {
                     <tr>
-                        <td class="whitespace-nowrap">
+                        <td class="px-3 py-2.5 border-b border-slate-100 whitespace-nowrap">
                             <span class="font-medium capitalize">@NomeMes(m.Mes)</span>
                             @if (m.Parcial)
                             {
-                                <span class="badge text-bg-light ml-1">a partir de hoje</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 ml-1">a partir de hoje</span>
                             }
                         </td>
-                        <td class="text-right text-emerald-600">@Dinheiro(m.TotalEntradas)</td>
-                        <td class="text-right">@Dinheiro(m.TotalFaturas)</td>
-                        <td class="text-right">@Dinheiro(m.TotalFixas)</td>
-                        <td class="text-right">@Dinheiro(m.TotalPlanejadas)</td>
-                        <td class="text-right">@Dinheiro(m.TotalCaixinhas)</td>
-                        <td class="text-right">@Dinheiro(m.Teto)</td>
-                        <td class="text-right font-semibold @(m.Sobra >= 0 ? "text-emerald-600" : "text-red-600")">@Dinheiro(m.Sobra)</td>
-                        <td class="text-right font-semibold @(m.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600")">@Dinheiro(m.SaldoFinal)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right text-emerald-600">@Dinheiro(m.TotalEntradas)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(m.TotalFaturas)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(m.TotalFixas)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(m.TotalPlanejadas)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(m.TotalCaixinhas)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(m.Teto)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right font-semibold @(m.Sobra >= 0 ? "text-emerald-600" : "text-red-600")">@Dinheiro(m.Sobra)</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right font-semibold @(m.SaldoFinal >= 0 ? "text-slate-900" : "text-red-600")">@Dinheiro(m.SaldoFinal)</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
-    <div class="card-footer">
+    <div class="border-t border-slate-100 px-5 py-3">
         <details>
             <summary class="text-sm font-medium text-slate-600">Ver o que entra em cada mês</summary>
             <div class="grid gap-4 mt-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -366,7 +366,7 @@
                             <ul class="list-none pl-0 mb-0 text-sm">
                                 @foreach (var item in itens)
                                 {
-                                    <li class="flex justify-between gap-2"><span class="truncate">@item.Descricao</span><span class="@cor whitespace-nowrap">@Dinheiro(item.Valor)</span></li>
+                                    <li class="flex justify-between gap-2"><span class="truncate">@item.Descricao</span><span class="whitespace-nowrap @cor">@Dinheiro(item.Valor)</span></li>
                                 }
                             </ul>
                         }
@@ -382,51 +382,51 @@
     </div>
 </div>
 
-<div class="row g-4">
+<div class="grid grid-cols-12 gap-6">
     <!-- ============ CAIXINHAS ============ -->
-    <div class="col-lg-7">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white flex items-center justify-between">
+    <div class="col-span-12 lg:col-span-7">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 flex items-center justify-between">
                 <span class="font-semibold">Caixinhas e objetivos</span>
-                <button type="button" class="btn btn-sm btn-primary" onclick="abrirModalCaixinha()">+ Nova caixinha</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" onclick="abrirModalCaixinha()">+ Nova caixinha</button>
             </div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                <table class="w-full text-sm text-slate-700 align-middle mb-0">
                     <thead>
                         <tr>
-                            <th>Caixinha</th>
-                            <th class="text-right">Guardado</th>
-                            <th class="text-right">Por mês</th>
-                            <th>Previsão</th>
-                            <th class="text-right">Ações</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Caixinha</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Guardado</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Por mês</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Previsão</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Ações</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="[&>tr:last-child>*]:border-b-0">
                         @foreach (var p in Resultado.Caixinhas)
                         {
                             var c = Caixinhas.First(x => x.Id == p.Id);
                             <tr>
-                                <td>
+                                <td class="px-3 py-2.5 border-b border-slate-100">
                                     <span class="font-medium">@p.Nome</span>
                                     @if (p.ValorMeta is { } meta)
                                     {
                                         var pct = Math.Min(100, Math.Round(p.SaldoAtual / meta * 100));
-                                        <div class="progress mt-1" style="height: 6px;">
-                                            <div class="progress-bar" style="width: @pct.ToString(CultureInfo.InvariantCulture)%;"></div>
+                                        <div class="flex h-1.5 overflow-hidden rounded-full bg-slate-100 mt-1">
+                                            <div class="h-full rounded-full bg-primaria-500 transition-[width] duration-500" style="width: @pct.ToString(CultureInfo.InvariantCulture)%;"></div>
                                         </div>
                                         <span class="text-xs text-slate-500">Meta @Dinheiro(meta)@(p.DataAlvo is { } alvo ? $" até {NomeMes(alvo)}" : "")</span>
                                     }
                                 </td>
-                                <td class="text-right">@Dinheiro(p.SaldoAtual)</td>
-                                <td class="text-right">@Dinheiro(p.AporteMensal)</td>
-                                <td class="text-sm">
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(p.SaldoAtual)</td>
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-right">@Dinheiro(p.AporteMensal)</td>
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-sm">
                                     @if (p.ValorMeta is null)
                                     {
                                         <span class="text-slate-500">Sem meta: @Dinheiro(p.SaldoNoFim) no fim do período</span>
                                     }
                                     else if (p.MetaJaAtingida)
                                     {
-                                        <span class="badge text-bg-success">Meta atingida</span>
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-800">Meta atingida</span>
                                     }
                                     else if (p.MesAtingeMeta is { } atinge)
                                     {
@@ -445,22 +445,22 @@
                                         }
                                     }
                                 </td>
-                                <td class="text-right whitespace-nowrap">
-                                    <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-caixinha"
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-right whitespace-nowrap">
+                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 mr-2 acao-editar-caixinha"
                                             data-id="@c.Id"
                                             data-nome="@c.Nome"
                                             data-saldo="@c.SaldoAtual.ToString(CultureInfo.InvariantCulture)"
                                             data-aporte="@c.AporteMensal.ToString(CultureInfo.InvariantCulture)"
                                             data-meta="@(c.ValorMeta?.ToString(CultureInfo.InvariantCulture) ?? "")"
                                             data-alvo="@(c.DataAlvo?.ToString("yyyy-MM") ?? "")">Editar</button>
-                                    <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-caixinha" data-id="@c.Id">Excluir</button>
+                                    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-caixinha" data-id="@c.Id">Excluir</button>
                                 </td>
                             </tr>
                         }
                         @if (Caixinhas.Count == 0)
                         {
                             <tr>
-                                <td colspan="5" class="text-center text-slate-500 py-6">
+                                <td colspan="5" class="px-3 border-b border-slate-100 text-center text-slate-500 py-6">
                                     Nenhuma caixinha ainda. Crie uma pra reserva de emergência, viagem ou o que quiser juntar.
                                 </td>
                             </tr>
@@ -472,35 +472,35 @@
     </div>
 
     <!-- ============ LANÇAMENTOS PLANEJADOS ============ -->
-    <div class="col-lg-5">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white flex items-center justify-between">
+    <div class="col-span-12 lg:col-span-5">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 flex items-center justify-between">
                 <span class="font-semibold">Entradas e saídas de um mês só</span>
-                <button type="button" class="btn btn-sm btn-primary" onclick="abrirModalLancamento()">+ Novo</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" onclick="abrirModalLancamento()">+ Novo</button>
             </div>
-            <ul class="list-group list-group-flush">
+            <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
                 @foreach (var l in Lancamentos)
                 {
-                    <li class="list-group-item flex items-center justify-between gap-2">
+                    <li class="px-4 py-3 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <div class="font-medium truncate">@l.Descricao</div>
                             <div class="text-xs text-slate-500 capitalize">@NomeMes(l.Mes)</div>
                         </div>
                         <div class="flex items-center gap-4 whitespace-nowrap">
                             <span class="font-semibold @(l.Despesa ? "text-red-600" : "text-emerald-600")">@(l.Despesa ? "- " : "+ ")@Dinheiro(l.Valor)</span>
-                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 btn-editar-lancamento"
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 acao-editar-lancamento"
                                     data-id="@l.Id"
                                     data-mes="@l.Mes.ToString("yyyy-MM")"
                                     data-descricao="@l.Descricao"
                                     data-valor="@l.Valor.ToString(CultureInfo.InvariantCulture)"
                                     data-despesa="@l.Despesa.ToString().ToLowerInvariant()">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-lancamento" data-id="@l.Id">Excluir</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-lancamento" data-id="@l.Id">Excluir</button>
                         </div>
                     </li>
                 }
                 @if (Lancamentos.Count == 0)
                 {
-                    <li class="list-group-item text-center text-slate-500 text-sm py-6">
+                    <li class="px-4 text-center text-slate-500 text-sm py-6">
                         13º, férias, IPVA, uma viagem: o que só acontece num mês.
                     </li>
                 }
@@ -510,143 +510,128 @@
 </div>
 
 <!-- Modal: teto -->
-<div class="modal fade" id="modalTeto" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title">Teto de gastos por mês</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <p class="text-sm text-slate-500">
-                    Quanto você pretende gastar por mês com o que não é fixo: mercado, lazer, delivery, compras.
-                    Despesas fixas ficam em Recorrentes.
-                </p>
-                <label for="tetoValor" class="form-label">Valor</label>
-                <input type="number" step="0.01" min="0" id="tetoValor" class="form-control" value="@Teto.ToString(CultureInfo.InvariantCulture)" />
-                <span class="erro-input text-red-600 text-sm d-none" id="erroValor"></span>
-                @if (TotalOrcamentoDespesas > 0)
-                {
-                    <button type="button" class="btn btn-sm btn-link p-0 mt-2" onclick="$('#tetoValor').val('@TotalOrcamentoDespesas.ToString(CultureInfo.InvariantCulture)')">
-                        Usar o total das metas de despesa do Orçamento (@Dinheiro(TotalOrcamentoDespesas))
-                    </button>
-                }
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarTeto" onclick="salvarTeto()">Salvar</button>
-            </div>
-        </div>
+<dialog id="modalTeto" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+    @Html.AntiForgeryToken()
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <h5 class="mb-0 font-display text-lg font-semibold text-slate-900">Teto de gastos por mês</h5>
+        <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
     </div>
-</div>
+    <div class="px-6 py-5">
+        <p class="text-sm text-slate-500">
+            Quanto você pretende gastar por mês com o que não é fixo: mercado, lazer, delivery, compras.
+            Despesas fixas ficam em Recorrentes.
+        </p>
+        <label for="tetoValor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor</label>
+        <input type="number" step="0.01" min="0" id="tetoValor" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" value="@Teto.ToString(CultureInfo.InvariantCulture)" />
+        <span class="hidden erro-input text-red-600 text-sm" id="erroValor"></span>
+        @if (TotalOrcamentoDespesas > 0)
+        {
+            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs text-primaria-700 hover:underline p-0 mt-2" onclick="$('#tetoValor').val('@TotalOrcamentoDespesas.ToString(CultureInfo.InvariantCulture)')">
+                Usar o total das metas de despesa do Orçamento (@Dinheiro(TotalOrcamentoDespesas))
+            </button>
+        }
+    </div>
+    <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarTeto" onclick="salvarTeto()">Salvar</button>
+    </div>
+</dialog>
 
 <!-- Modal: caixinha -->
-<div class="modal fade" id="modalCaixinha" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalCaixinha">Nova caixinha</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<dialog id="modalCaixinha" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalCaixinha">Nova caixinha</h5>
+        <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div class="px-6 py-5">
+        <input type="hidden" id="caixinhaId" />
+
+        <div class="mb-4">
+            <label for="caixinhaNome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome</label>
+            <input type="text" id="caixinhaNome" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Reserva de emergência" />
+            <span class="hidden erro-input text-red-600 text-sm" id="erroNome"></span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 mb-4">
+            <div class="col-span-6">
+                <label for="caixinhaSaldo" class="mb-1.5 block text-sm font-medium text-slate-700">Já guardado</label>
+                <input type="number" step="0.01" min="0" id="caixinhaSaldo" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroSaldoAtual"></span>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="caixinhaId" />
-
-                <div class="mb-4">
-                    <label for="caixinhaNome" class="form-label">Nome</label>
-                    <input type="text" id="caixinhaNome" class="form-control" placeholder="Ex.: Reserva de emergência" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
-                </div>
-
-                <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <label for="caixinhaSaldo" class="form-label">Já guardado</label>
-                        <input type="number" step="0.01" min="0" id="caixinhaSaldo" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroSaldoAtual"></span>
-                    </div>
-                    <div class="col-6">
-                        <label for="caixinhaAporte" class="form-label">Guardar por mês</label>
-                        <input type="number" step="0.01" min="0" id="caixinhaAporte" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroAporteMensal"></span>
-                    </div>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-6">
-                        <label for="caixinhaMeta" class="form-label">Meta (opcional)</label>
-                        <input type="number" step="0.01" min="0" id="caixinhaMeta" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorMeta"></span>
-                    </div>
-                    <div class="col-6">
-                        <label for="caixinhaAlvo" class="form-label">Até quando (opcional)</label>
-                        <input type="month" id="caixinhaAlvo" class="form-control" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroDataAlvo"></span>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-500 mt-2 mb-0">Quando a meta é atingida, a projeção para de guardar dinheiro nela.</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarCaixinha" onclick="salvarCaixinha()">Salvar</button>
+            <div class="col-span-6">
+                <label for="caixinhaAporte" class="mb-1.5 block text-sm font-medium text-slate-700">Guardar por mês</label>
+                <input type="number" step="0.01" min="0" id="caixinhaAporte" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroAporteMensal"></span>
             </div>
         </div>
+
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-6">
+                <label for="caixinhaMeta" class="mb-1.5 block text-sm font-medium text-slate-700">Meta (opcional)</label>
+                <input type="number" step="0.01" min="0" id="caixinhaMeta" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroValorMeta"></span>
+            </div>
+            <div class="col-span-6">
+                <label for="caixinhaAlvo" class="mb-1.5 block text-sm font-medium text-slate-700">Até quando (opcional)</label>
+                <input type="month" id="caixinhaAlvo" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroDataAlvo"></span>
+            </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-2 mb-0">Quando a meta é atingida, a projeção para de guardar dinheiro nela.</p>
     </div>
-</div>
+    <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarCaixinha" onclick="salvarCaixinha()">Salvar</button>
+    </div>
+</dialog>
 
 <!-- Modal: lançamento planejado -->
-<div class="modal fade" id="modalLancamento" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalLancamento">Nova entrada ou saída</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<dialog id="modalLancamento" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalLancamento">Nova entrada ou saída</h5>
+        <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div class="px-6 py-5">
+        <input type="hidden" id="lancamentoId" />
+
+        <div class="mb-4">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">Tipo</label>
+            <div class="grid w-full grid-flow-col auto-cols-fr gap-1 rounded-lg p-1 bg-slate-100" role="radiogroup">
+                <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 has-focus-visible:ring-2 has-focus-visible:ring-primaria-500/40 has-checked:bg-white has-checked:shadow-xs has-checked:text-red-600"><input type="radio" class="sr-only" name="lancamentoTipo" id="lancamentoSaida" value="true" autocomplete="off" checked>Saída</label>
+                <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-600 hover:text-slate-900 has-focus-visible:ring-2 has-focus-visible:ring-primaria-500/40 has-checked:bg-white has-checked:shadow-xs has-checked:text-emerald-700"><input type="radio" class="sr-only" name="lancamentoTipo" id="lancamentoEntrada" value="false" autocomplete="off">Entrada</label>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="lancamentoId" />
+        </div>
 
-                <div class="mb-4">
-                    <label class="form-label block">Tipo</label>
-                    <div class="btn-group w-full" role="group">
-                        <input type="radio" class="btn-check" name="lancamentoTipo" id="lancamentoSaida" value="true" autocomplete="off" checked>
-                        <label class="btn btn-outline-danger" for="lancamentoSaida">Saída</label>
+        <div class="mb-4">
+            <label for="lancamentoDescricao" class="mb-1.5 block text-sm font-medium text-slate-700">Descrição</label>
+            <input type="text" id="lancamentoDescricao" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: IPVA" />
+            <span class="hidden erro-input text-red-600 text-sm" id="erroDescricao"></span>
+        </div>
 
-                        <input type="radio" class="btn-check" name="lancamentoTipo" id="lancamentoEntrada" value="false" autocomplete="off">
-                        <label class="btn btn-outline-success" for="lancamentoEntrada">Entrada</label>
-                    </div>
-                </div>
-
-                <div class="mb-4">
-                    <label for="lancamentoDescricao" class="form-label">Descrição</label>
-                    <input type="text" id="lancamentoDescricao" class="form-control" placeholder="Ex.: IPVA" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroDescricao"></span>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-6">
-                        <label for="lancamentoMes" class="form-label">Mês</label>
-                        <input type="month" id="lancamentoMes" class="form-control" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroMes"></span>
-                    </div>
-                    <div class="col-6">
-                        <label for="lancamentoValor" class="form-label">Valor</label>
-                        <input type="number" step="0.01" min="0" id="lancamentoValor" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorLancamento"></span>
-                    </div>
-                </div>
+        <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-6">
+                <label for="lancamentoMes" class="mb-1.5 block text-sm font-medium text-slate-700">Mês</label>
+                <input type="month" id="lancamentoMes" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroMes"></span>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarLancamento" onclick="salvarLancamento()">Salvar</button>
+            <div class="col-span-6">
+                <label for="lancamentoValor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor</label>
+                <input type="number" step="0.01" min="0" id="lancamentoValor" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroValorLancamento"></span>
             </div>
         </div>
     </div>
-</div>
+    <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarLancamento" onclick="salvarLancamento()">Salvar</button>
+    </div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalTeto = new bootstrap.Modal(document.getElementById('modalTeto'));
-        const modalCaixinha = new bootstrap.Modal(document.getElementById('modalCaixinha'));
-        const modalLancamento = new bootstrap.Modal(document.getElementById('modalLancamento'));
+        const modalTeto = criarModal('modalTeto');
+        const modalCaixinha = criarModal('modalCaixinha');
+        const modalLancamento = criarModal('modalLancamento');
 
         function token() {
             return $('input[name="__RequestVerificationToken"]').first().val();
@@ -658,8 +643,8 @@
         }
 
         function limparErrosPlanejamento() {
-            $('.erro-input').addClass('d-none').text('');
-            $('#erroGeral').addClass('d-none').text('');
+            $('.erro-input').addClass('hidden').text('');
+            $('#erroGeral').addClass('hidden').text('');
         }
 
         // Mesmo formato que o site.js lê (errosInput + mensagem). Alguns nomes
@@ -671,7 +656,7 @@
                 (resp.errosInput || []).forEach(function (erro) {
                     const nome = erro.nomeInput;
                     const id = (mapa && mapa[nome]) || ('erro' + nome.charAt(0).toUpperCase() + nome.slice(1));
-                    $(prefixoModal + ' #' + id).text(erro.mensagem).removeClass('d-none');
+                    $(prefixoModal + ' #' + id).text(erro.mensagem).removeClass('hidden');
                 });
                 if (resp.mensagem) alert(resp.mensagem);
             } else {
@@ -721,7 +706,7 @@
             modalCaixinha.show();
         }
 
-        $(document).on('click', '.btn-editar-caixinha', function () {
+        $(document).on('click', '.acao-editar-caixinha', function () {
             const b = $(this);
             abrirModalCaixinha({
                 id: b.data('id'), nome: b.data('nome'), saldo: b.data('saldo'),
@@ -729,7 +714,7 @@
             });
         });
 
-        $(document).on('click', '.btn-excluir-caixinha', function () {
+        $(document).on('click', '.acao-excluir-caixinha', function () {
             if (!confirm('Excluir esta caixinha do planejamento?')) return;
             postar('ExcluirCaixinha', { id: $(this).data('id') }, null,
                 function () { alert('Erro ao excluir a caixinha.'); });
@@ -761,7 +746,7 @@
             modalLancamento.show();
         }
 
-        $(document).on('click', '.btn-editar-lancamento', function () {
+        $(document).on('click', '.acao-editar-lancamento', function () {
             const b = $(this);
             abrirModalLancamento({
                 id: b.data('id'), mes: b.data('mes'), descricao: b.data('descricao'),
@@ -769,7 +754,7 @@
             });
         });
 
-        $(document).on('click', '.btn-excluir-lancamento', function () {
+        $(document).on('click', '.acao-excluir-lancamento', function () {
             if (!confirm('Excluir este lançamento planejado?')) return;
             postar('ExcluirLancamento', { id: $(this).data('id') }, null,
                 function () { alert('Erro ao excluir o lançamento.'); });

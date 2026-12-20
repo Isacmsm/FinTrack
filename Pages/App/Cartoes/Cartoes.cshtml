@@ -70,12 +70,12 @@
 <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Meus cartões</h1>
 <p class="text-slate-500 mt-1">Cartões de crédito identificados nas suas conexões Pluggy</p>
 
-<div class="row g-4 mt-1">
+<div class="grid grid-cols-12 gap-6 mt-6">
     @foreach (var cartao in Cartoes)
     {
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm h-full">
-                <div class="card-body">
+        <div class="col-span-12 md:col-span-6 lg:col-span-5">
+            <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+                <div class="flex-auto p-5">
                     <p class="text-slate-500 text-sm mb-2">@cartao.Nome</p>
 
                     @if (cartao.CicloAberto is FaturaResumo aberto)
@@ -105,10 +105,10 @@
                             Última fatura fechada · vence @fechada.DataVencimento.ToString("dd/MM/yyyy")
                         </p>
                         <p class="font-semibold mb-1">@fechada.ValorTotal.ToString("C", culturaBr)</p>
-                        <span class="badge @classeStatus">@textoStatus</span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap @classeStatus">@textoStatus</span>
                         @if (fechada.EmAtraso)
                         {
-                            <span class="badge text-bg-danger">Vencida</span>
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-red-100 text-red-700">Vencida</span>
                         }
                         @if (fechada.StatusPagamento == "Parcialmente paga")
                         {
@@ -130,7 +130,7 @@
                         <p class="text-slate-500 text-sm mb-0">Clique em Buscar/Atualizar no Meu Pluggy pra trazer os dados da fatura</p>
                     }
                 </div>
-                <div class="card-footer bg-white border-t-0 pt-0">
+                <div class="px-5 pb-3">
                     <a asp-page="/App/Cartoes/Faturas" class="text-sm no-underline">Ver faturas</a>
                     <span class="text-slate-500 mx-1">·</span>
                     <a asp-page="/App/Cartoes/Parcelas" class="text-sm no-underline">Ver parcelas</a>
@@ -140,9 +140,9 @@
     }
     @if (Cartoes.Count == 0)
     {
-        <div class="col-12">
-            <div class="card shadow-sm">
-                <div class="card-body text-slate-500 text-sm text-center py-6">
+        <div class="col-span-12">
+            <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex-auto px-5 py-6 text-slate-500 text-sm text-center">
                     Nenhum cartão de crédito identificado ainda. Sincronize uma conexão em
                     <a asp-page="/App/Configuracoes/Pluggy" class="no-underline">Meu Pluggy</a> pra importar.
                 </div>

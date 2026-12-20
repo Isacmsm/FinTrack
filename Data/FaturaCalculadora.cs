@@ -641,10 +641,10 @@ public static class FaturaCalculadora
 
     public static (string Texto, string Classe) BadgeStatusPagamento(string status) => status switch
     {
-        "Paga" => ("Paga", "text-bg-success"),
-        "Parcialmente paga" => ("Parcialmente paga", "text-bg-warning"),
-        "Em aberto" => ("Em aberto", "text-bg-light border text-secondary"),
-        "Quitada fora da fatura" => ("Quitada fora da fatura", "text-bg-info"),
-        _ => ("Sem confirmação de pagamento", "text-bg-light border text-secondary")
+        "Paga" => ("Paga", "bg-emerald-100 text-emerald-800"),
+        "Parcialmente paga" => ("Parcialmente paga", "bg-amber-100 text-amber-800"),
+        "Em aberto" => ("Em aberto", "border border-slate-200 bg-slate-50 text-slate-600"),
+        "Quitada fora da fatura" => ("Quitada fora da fatura", "bg-sky-100 text-sky-800"),
+        _ => ("Sem confirmação de pagamento", "border border-slate-200 bg-slate-50 text-slate-600")
     };
 }

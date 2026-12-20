@@ -146,32 +146,32 @@
         <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Recorrentes</h1>
         <p class="text-slate-500 mt-1 mb-0">Lançamentos que se repetem todo mês</p>
     </div>
-    <button type="button" class="btn btn-primary whitespace-nowrap" onclick="abrirModalNovo()">+ Novo recorrente</button>
+    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700 whitespace-nowrap" onclick="abrirModalNovo()">+ Novo recorrente</button>
 </div>
 
-<div class="row g-3 mb-6">
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+<div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Receitas recorrentes/mês</p>
                 <p class="text-2xl font-bold text-emerald-600 mb-0">@ReceitasRecorrentesMes.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Despesas recorrentes/mês</p>
                 <p class="text-2xl font-bold text-red-600 mb-0">@DespesasRecorrentesMes.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 md:col-span-4">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo recorrente/mês</p>
                 @{ var saldoRecorrente = ReceitasRecorrentesMes - DespesasRecorrentesMes; }
-                <p class="text-2xl font-bold @(saldoRecorrente >= 0 ? "text-emerald-600" : "text-red-600") mb-0">
+                <p class="text-2xl font-bold mb-0 @(saldoRecorrente >= 0 ? "text-emerald-600" : "text-red-600")">
                     @saldoRecorrente.ToString("C", culturaBr)
                 </p>
             </div>
@@ -179,61 +179,61 @@
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
-<div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+        <table class="w-full text-sm text-slate-700 align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Descrição</th>
-                    <th>Categoria</th>
-                    <th>Dia</th>
-                    <th class="text-right">Valor</th>
-                    <th>Status</th>
-                    <th class="text-right">Ações</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Descrição</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Dia</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Valor</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Status</th>
+                    <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Ações</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
                 @foreach (var recorrente in Recorrentes)
                 {
                     var despesa = recorrente.IdCategoriaNavigation.Tipo;
-                    <tr class="@(recorrente.Ativo ? "" : "text-slate-500")">
-                        <td>@recorrente.Descricao</td>
-                        <td>@recorrente.IdCategoriaNavigation.Nome</td>
-                        <td>Todo dia @recorrente.DiaVencimento</td>
-                        <td class="text-right @(recorrente.Ativo ? (despesa ? "text-red-600" : "text-emerald-600") : "") font-semibold">
+                    <tr class="hover:bg-slate-50 @(recorrente.Ativo ? "" : "text-slate-500")">
+                        <td class="px-3 py-2.5 border-b border-slate-100">@recorrente.Descricao</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100">@recorrente.IdCategoriaNavigation.Nome</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100">Todo dia @recorrente.DiaVencimento</td>
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right font-semibold @(recorrente.Ativo ? (despesa ? "text-red-600" : "text-emerald-600") : "")">
                             @((despesa ? "- " : "+ "))@recorrente.Valor.ToString("C", culturaBr)
                         </td>
-                        <td>
+                        <td class="px-3 py-2.5 border-b border-slate-100">
                             @if (recorrente.Ativo)
                             {
-                                <span class="badge text-bg-success">Ativo</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-800">Ativo</span>
                             }
                             else
                             {
-                                <span class="badge text-bg-light border">Inativo</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 border">Inativo</span>
                             }
                         </td>
-                        <td class="text-right">
-                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-recorrente"
+                        <td class="px-3 py-2.5 border-b border-slate-100 text-right">
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 mr-2 acao-editar-recorrente"
                                     data-id="@recorrente.Id"
                                     data-descricao="@recorrente.Descricao"
                                     data-valor="@recorrente.Valor.ToString(CultureInfo.InvariantCulture)"
                                     data-dia="@recorrente.DiaVencimento"
                                     data-categoria="@recorrente.IdCategoria"
                                     data-ativo="@recorrente.Ativo.ToString().ToLowerInvariant()">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-alternar-recorrente" data-id="@recorrente.Id">
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 mr-2 acao-alternar-recorrente" data-id="@recorrente.Id">
                                 @(recorrente.Ativo ? "Desativar" : "Ativar")
                             </button>
-                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-recorrente" data-id="@recorrente.Id">Excluir</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-recorrente" data-id="@recorrente.Id">Excluir</button>
                         </td>
                     </tr>
                 }
                 @if (Recorrentes.Count == 0)
                 {
-                    <tr>
-                        <td colspan="6" class="text-center text-slate-500 py-6">Nenhum recorrente cadastrado</td>
+                    <tr class="hover:bg-slate-50">
+                        <td colspan="6" class="px-3 border-b border-slate-100 text-center text-slate-500 py-6">Nenhum recorrente cadastrado</td>
                     </tr>
                 }
             </tbody>
@@ -242,39 +242,37 @@
 </div>
 
 <!-- Modal de criação/edição -->
-<div class="modal fade" id="modalRecorrente" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
+<dialog id="modalRecorrente" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
             @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalRecorrente">Novo recorrente</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+                <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalRecorrente">Novo recorrente</h5>
+                <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
             </div>
-            <div class="modal-body">
+            <div class="px-6 py-5">
                 <input type="hidden" id="recorrenteId" />
 
                 <div class="mb-4">
-                    <label for="recorrenteDescricao" class="form-label">Descrição</label>
-                    <input type="text" id="recorrenteDescricao" class="form-control" placeholder="Ex.: Aluguel" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroDescricao"></span>
+                    <label for="recorrenteDescricao" class="mb-1.5 block text-sm font-medium text-slate-700">Descrição</label>
+                    <input type="text" id="recorrenteDescricao" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Aluguel" />
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroDescricao"></span>
                 </div>
 
-                <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <label for="recorrenteValor" class="form-label">Valor</label>
-                        <input type="number" step="0.01" min="0" id="recorrenteValor" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroValor"></span>
+                <div class="grid grid-cols-12 gap-4 mb-4">
+                    <div class="col-span-6">
+                        <label for="recorrenteValor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor</label>
+                        <input type="number" step="0.01" min="0" id="recorrenteValor" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroValor"></span>
                     </div>
-                    <div class="col-6">
-                        <label for="recorrenteDia" class="form-label">Dia do vencimento</label>
-                        <input type="number" step="1" min="1" max="31" id="recorrenteDia" class="form-control" placeholder="Ex.: 10" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroDiaVencimento"></span>
+                    <div class="col-span-6">
+                        <label for="recorrenteDia" class="mb-1.5 block text-sm font-medium text-slate-700">Dia do vencimento</label>
+                        <input type="number" step="1" min="1" max="31" id="recorrenteDia" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: 10" />
+                        <span class="hidden erro-input text-red-600 text-sm" id="erroDiaVencimento"></span>
                     </div>
                 </div>
 
                 <div class="mb-4">
-                    <label for="recorrenteCategoria" class="form-label">Categoria</label>
-                    <select id="recorrenteCategoria" class="form-select">
+                    <label for="recorrenteCategoria" class="mb-1.5 block text-sm font-medium text-slate-700">Categoria</label>
+                    <select id="recorrenteCategoria" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm pr-8">
                         <option value="">Selecione...</option>
                         <optgroup label="Receitas">
                             @foreach (var categoria in Categorias.Where(c => !c.Tipo))
@@ -289,25 +287,23 @@
                             }
                         </optgroup>
                     </select>
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroCategoria"></span>
+                    <span class="hidden erro-input text-red-600 text-sm" id="erroCategoria"></span>
                 </div>
 
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" id="recorrenteAtivo" checked>
-                    <label class="form-check-label" for="recorrenteAtivo">Ativo</label>
+                <div class="flex items-center gap-2">
+                    <input class="relative h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-full bg-slate-300 transition-colors checked:bg-primaria-600 before:absolute before:left-0.5 before:top-0.5 before:size-4 before:rounded-full before:bg-white before:shadow-sm before:transition-transform checked:before:translate-x-4" type="checkbox" role="switch" id="recorrenteAtivo" checked>
+                    <label class="cursor-pointer text-sm text-slate-700" for="recorrenteAtivo">Ativo</label>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarRecorrente" onclick="salvarRecorrente()">Salvar</button>
+            <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+                <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarRecorrente" onclick="salvarRecorrente()">Salvar</button>
             </div>
-        </div>
-    </div>
-</div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalRecorrente = new bootstrap.Modal(document.getElementById('modalRecorrente'));
+        const modalRecorrente = criarModal('modalRecorrente');
 
         function token() {
             return $('input[name="__RequestVerificationToken"]').first().val();
@@ -337,16 +333,16 @@
             modalRecorrente.show();
         }
 
-        $(document).on('click', '.btn-editar-recorrente', function () {
+        $(document).on('click', '.acao-editar-recorrente', function () {
             const $btn = $(this);
             abrirModalEditar($btn.data('id'), $btn.data('descricao'), $btn.data('valor'), $btn.data('dia'), $btn.data('categoria'), $btn.data('ativo') === true || $btn.data('ativo') === 'true');
         });
 
-        $(document).on('click', '.btn-excluir-recorrente', function () {
+        $(document).on('click', '.acao-excluir-recorrente', function () {
             excluirRecorrente($(this).data('id'));
         });
 
-        $(document).on('click', '.btn-alternar-recorrente', function () {
+        $(document).on('click', '.acao-alternar-recorrente', function () {
             alternarAtivo($(this).data('id'));
         });
 

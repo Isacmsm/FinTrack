@@ -29,7 +29,7 @@ services:
       # na exibição por Data/Fuso.cs.
       TZ: America/Sao_Paulo
       ConnectionStrings__FinTrack: "Server=sqlserver;Database=FinTrack;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
-      # Bootstrap do primeiro Operador (login do painel /admin) — só roda
+      # Criação do primeiro Operador (login do painel /admin) — só roda
       # uma vez, quando a tabela Operador ainda está vazia (ver Program.cs).
       Admin__Email: "${ADMIN_EMAIL}"
       Admin__SenhaInicial: "${ADMIN_SENHA_INICIAL}"

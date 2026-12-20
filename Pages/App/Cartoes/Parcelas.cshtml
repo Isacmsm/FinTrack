@@ -94,12 +94,12 @@
 <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Parcelas</h1>
 <p class="text-slate-500 mt-1">Compras parceladas no cartão de crédito</p>
 
-<div class="card shadow-sm mt-4">
-    <div class="card-header bg-white font-semibold">Em andamento</div>
-    <ul class="list-group list-group-flush">
+<div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mt-4">
+    <div class="border-b border-slate-100 px-5 py-4 font-semibold">Em andamento</div>
+    <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
         @foreach (var compra in EmAndamento)
         {
-            <li class="list-group-item">
+            <li class="px-4 py-3">
                 <div class="flex justify-between items-center">
                     <div>
                         <div class="font-medium">@compra.Descricao</div>
@@ -119,32 +119,32 @@
                         }
                     </div>
                 </div>
-                <div class="progress mt-2" style="height: 4px;">
-                    <div class="progress-bar" role="progressbar" style="width: @(compra.ParcelaTotal > 0 ? compra.ParcelaAtual * 100 / compra.ParcelaTotal : 0)%;"></div>
+                <div class="flex h-1 overflow-hidden rounded-full bg-slate-100 mt-2">
+                    <div class="h-full rounded-full bg-primaria-500 transition-[width] duration-500" role="progressbar" style="width: @(compra.ParcelaTotal > 0 ? compra.ParcelaAtual * 100 / compra.ParcelaTotal : 0)%;"></div>
                 </div>
             </li>
         }
         @if (EmAndamento.Count == 0 && ConectorSemDadosDeParcelamento)
         {
-            <li class="list-group-item text-slate-500 text-sm">
+            <li class="px-4 py-3 text-slate-500 text-sm">
                 Seu conector de cartão não devolve dado de parcelamento por transação — não é que não haja compra parcelada, é que a Pluggy não expõe isso pra essa conexão.
             </li>
         }
         else if (EmAndamento.Count == 0)
         {
-            <li class="list-group-item text-slate-500 text-sm">Nenhuma compra parcelada em andamento</li>
+            <li class="px-4 py-3 text-slate-500 text-sm">Nenhuma compra parcelada em andamento</li>
         }
     </ul>
 </div>
 
 @if (Quitadas.Count > 0)
 {
-    <div class="card shadow-sm mt-6">
-        <div class="card-header bg-white font-semibold">Quitadas recentemente</div>
-        <ul class="list-group list-group-flush">
+    <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm mt-6">
+        <div class="border-b border-slate-100 px-5 py-4 font-semibold">Quitadas recentemente</div>
+        <ul class="mb-0 flex list-none flex-col divide-y divide-slate-100 pl-0">
             @foreach (var compra in Quitadas)
             {
-                <li class="list-group-item flex justify-between items-center text-slate-500">
+                <li class="px-4 py-3 flex justify-between items-center text-slate-500">
                     <div>
                         <span class="font-medium">@compra.Descricao</span>
                         <span class="text-sm"> · @compra.ContaNome · @compra.ParcelaTotal parcela(s)</span>

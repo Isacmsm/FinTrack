@@ -155,79 +155,79 @@
         <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Orçamento</h1>
         <p class="text-slate-500 mt-1 mb-0">Meta por categoria x o que já foi realizado no mês</p>
     </div>
-    <input type="month" class="form-control" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
+    <input type="month" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" id="filtroMes" value="@MesSelecionado" onchange="mudarMes(this.value)" />
 </div>
 
-<div class="row g-3 mb-6">
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+<div class="grid grid-cols-12 gap-4 mb-6">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Receita orçada</p>
                 <p class="text-xl font-bold text-emerald-600 mb-0">@TotalReceitaMeta.ToString("C", culturaBr)</p>
                 <p class="text-slate-500 text-sm mb-0">Realizado: @TotalReceitaRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Despesa orçada</p>
                 <p class="text-xl font-bold text-red-600 mb-0">@TotalDespesaMeta.ToString("C", culturaBr)</p>
                 <p class="text-slate-500 text-sm mb-0">Realizado: @TotalDespesaRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo orçado</p>
                 @{ var saldoOrcado = TotalReceitaMeta - TotalDespesaMeta; }
-                <p class="text-xl font-bold @(saldoOrcado >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@saldoOrcado.ToString("C", culturaBr)</p>
+                <p class="text-xl font-bold mb-0 @(saldoOrcado >= 0 ? "text-emerald-600" : "text-red-600")">@saldoOrcado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
-    <div class="col-sm-6 col-lg-3">
-        <div class="card shadow-sm h-full">
-            <div class="card-body">
+    <div class="col-span-12 sm:col-span-6 lg:col-span-3">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="flex-auto p-5">
                 <p class="text-slate-500 text-sm mb-1">Saldo realizado</p>
                 @{ var saldoRealizado = TotalReceitaRealizado - TotalDespesaRealizado; }
-                <p class="text-xl font-bold @(saldoRealizado >= 0 ? "text-emerald-600" : "text-red-600") mb-0">@saldoRealizado.ToString("C", culturaBr)</p>
+                <p class="text-xl font-bold mb-0 @(saldoRealizado >= 0 ? "text-emerald-600" : "text-red-600")">@saldoRealizado.ToString("C", culturaBr)</p>
             </div>
         </div>
     </div>
 </div>
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
 @Html.AntiForgeryToken()
 
-<div class="row g-4">
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">Receitas</div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
+<div class="grid grid-cols-12 gap-6">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">Receitas</div>
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                <table class="w-full text-sm text-slate-700 align-middle mb-0">
                     <thead>
                         <tr>
-                            <th>Categoria</th>
-                            <th style="width: 140px;">Meta</th>
-                            <th class="text-right">Realizado</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500" style="width: 140px;">Meta</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Realizado</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="[&>tr:last-child>*]:border-b-0">
                         @foreach (var linha in Receitas)
                         {
                             <tr>
-                                <td>
+                                <td class="px-3 py-2.5 border-b border-slate-100">
                                     @linha.Nome
-                                    <div class="progress mt-1" style="height: 4px;">
-                                        <div class="progress-bar @ClasseBarra(linha)" style="width: @(Math.Min(linha.PercentualMeta ?? 0, 100))%;"></div>
+                                    <div class="flex h-1 overflow-hidden rounded-full bg-slate-100 mt-1">
+                                        <div class="h-full rounded-full transition-[width] duration-500 @ClasseBarra(linha)" style="width: @(Math.Min(linha.PercentualMeta ?? 0, 100))%;"></div>
                                     </div>
                                 </td>
-                                <td>
-                                    <input type="number" step="0.01" min="0" class="form-control form-control-sm input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
+                                <td class="px-3 py-2.5 border-b border-slate-100">
+                                    <input type="number" step="0.01" min="0" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-md px-2.5 py-1.5 text-xs input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
                                 </td>
-                                <td class="text-right text-emerald-600 font-semibold">
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-right text-emerald-600 font-semibold">
                                     @linha.Realizado.ToString("C", culturaBr)
                                     @if (linha.PercentualMeta is decimal p)
                                     {
@@ -238,7 +238,7 @@
                         }
                         @if (Receitas.Count == 0)
                         {
-                            <tr><td colspan="3" class="text-center text-slate-500 py-4">Nenhuma categoria de receita</td></tr>
+                            <tr><td colspan="3" class="px-3 border-b border-slate-100 text-center text-slate-500 py-4">Nenhuma categoria de receita</td></tr>
                         }
                     </tbody>
                 </table>
@@ -246,32 +246,32 @@
         </div>
     </div>
 
-    <div class="col-lg-6">
-        <div class="card shadow-sm h-full">
-            <div class="card-header bg-white font-semibold">Despesas</div>
-            <div class="table-responsive">
-                <table class="table align-middle mb-0">
+    <div class="col-span-12 lg:col-span-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+            <div class="border-b border-slate-100 px-5 py-4 font-semibold">Despesas</div>
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
+                <table class="w-full text-sm text-slate-700 align-middle mb-0">
                     <thead>
                         <tr>
-                            <th>Categoria</th>
-                            <th style="width: 140px;">Meta</th>
-                            <th class="text-right">Realizado</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500">Categoria</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-left text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500" style="width: 140px;">Meta</th>
+                            <th class="px-3 py-2.5 border-b border-slate-100 text-xs font-semibold uppercase tracking-wide bg-slate-50 text-slate-500 text-right">Realizado</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="[&>tr:last-child>*]:border-b-0">
                         @foreach (var linha in Despesas)
                         {
                             <tr>
-                                <td>
+                                <td class="px-3 py-2.5 border-b border-slate-100">
                                     @linha.Nome
-                                    <div class="progress mt-1" style="height: 4px;">
-                                        <div class="progress-bar @ClasseBarra(linha)" style="width: @(Math.Min(linha.PercentualMeta ?? 0, 100))%;"></div>
+                                    <div class="flex h-1 overflow-hidden rounded-full bg-slate-100 mt-1">
+                                        <div class="h-full rounded-full transition-[width] duration-500 @ClasseBarra(linha)" style="width: @(Math.Min(linha.PercentualMeta ?? 0, 100))%;"></div>
                                     </div>
                                 </td>
-                                <td>
-                                    <input type="number" step="0.01" min="0" class="form-control form-control-sm input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
+                                <td class="px-3 py-2.5 border-b border-slate-100">
+                                    <input type="number" step="0.01" min="0" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-md px-2.5 py-1.5 text-xs input-meta" data-id-categoria="@linha.IdCategoria" value="@(linha.Meta > 0 ? linha.Meta.ToString(CultureInfo.InvariantCulture) : "")" placeholder="0,00" />
                                 </td>
-                                <td class="text-right text-red-600 font-semibold">
+                                <td class="px-3 py-2.5 border-b border-slate-100 text-right text-red-600 font-semibold">
                                     @linha.Realizado.ToString("C", culturaBr)
                                     @if (linha.PercentualMeta is decimal p)
                                     {
@@ -286,7 +286,7 @@
                         }
                         @if (Despesas.Count == 0)
                         {
-                            <tr><td colspan="3" class="text-center text-slate-500 py-4">Nenhuma categoria de despesa</td></tr>
+                            <tr><td colspan="3" class="px-3 border-b border-slate-100 text-center text-slate-500 py-4">Nenhuma categoria de despesa</td></tr>
                         }
                     </tbody>
                 </table>
@@ -296,7 +296,7 @@
 </div>
 
 <div class="flex justify-end mt-4">
-    <button type="button" class="btn btn-primary" id="btnSalvarOrcamento" onclick="salvarOrcamento()">Salvar metas</button>
+    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarOrcamento" onclick="salvarOrcamento()">Salvar metas</button>
 </div>
 
 @section Scripts {

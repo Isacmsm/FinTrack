@@ -61,9 +61,9 @@
 
     private static string ClasseDoTipo(string tipo) => tipo switch
     {
-        "BRUTO" => "text-bg-warning",
-        "SALVO" => "text-bg-success",
-        _ => "text-bg-secondary"
+        "BRUTO" => "bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30",
+        "SALVO" => "bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30",
+        _ => "bg-white/10 text-slate-300 ring-1 ring-white/15"
     };
 
     private static string Tamanho(int bytes) =>
@@ -83,8 +83,8 @@
             <strong class="text-amber-600">Dado bancário real.</strong>
             Guarda só a <strong>última</strong> sincronização de cada usuário — a busca nova apaga a anterior,
             e nada disso passa pelo log da aplicação nem fica em memória.
-            Cada busca grava pares <span class="badge text-bg-warning">BRUTO</span> (o que a Pluggy devolveu,
-            antes de qualquer filtro) e <span class="badge text-bg-success">SALVO</span> (o que virou registro
+            Cada busca grava pares <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap @ClasseDoTipo("BRUTO")">BRUTO</span> (o que a Pluggy devolveu,
+            antes de qualquer filtro) e <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap @ClasseDoTipo("SALVO")">SALVO</span> (o que virou registro
             local), com a mesma chave — o que aparece num e não no outro foi lido e descartado.
         </p>
     </div>
@@ -92,32 +92,32 @@
 
 @if (Usuarios.Count == 0)
 {
-    <div class="card card-admin p-6 text-center">
-        <p class="text-slate-500 text-sm mb-0">
+    <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-6 text-center">
+        <p class="text-slate-400 text-sm mb-0">
             Nenhum log ainda — peça pra alguém rodar um "Buscar" em Meu Pluggy pra gerar.
         </p>
     </div>
 }
 else
 {
-    <div class="row g-3">
-        <div class="col-lg-3">
-            <div class="card card-admin p-4">
-                <h2 class="text-base font-semibold mb-4"><i class="bi bi-people mr-1"></i> Usuários</h2>
-                <div class="list-group list-group-flush">
+    <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-12 lg:col-span-3">
+            <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4">
+                <h2 class="text-base font-semibold mb-4"><svg class="inline-block size-4 shrink-0 align-[-0.2em] mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg> Usuários</h2>
+                <div class="mb-0 flex list-none flex-col divide-y divide-white/10 pl-0">
                     @foreach (var usuario in Usuarios)
                     {
                         var ativo = usuario.IdUser == IdSelecionado;
                         <a href="/Admin/Pluggy?u=@usuario.IdUser"
-                           class="list-group-item list-group-item-action bg-transparent border-slate-500/25 @(ativo ? "text-white font-semibold" : "text-slate-500")">
+                           class="px-4 py-3 block w-full text-left no-underline transition-colors hover:bg-white/5 hover:no-underline @(ativo ? "text-white font-semibold" : "text-slate-400 hover:text-slate-200")">
                             <div class="flex justify-between items-center">
                                 <span>@usuario.Nome</span>
                                 @if (ativo)
                                 {
-                                    <i class="bi bi-caret-right-fill text-sky-600"></i>
+                                    <svg class="inline-block size-4 shrink-0 align-[-0.2em] text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                                 }
                             </div>
-                            <div class="text-sm text-slate-500">
+                            <div class="text-sm text-slate-400">
                                 @Fuso.Curto(usuario.ModificadoEm) · @Tamanho((int)usuario.Bytes)
                             </div>
                         </a>
@@ -126,34 +126,29 @@ else
             </div>
         </div>
 
-        <div class="col-lg-9">
-            <div class="card card-admin p-4">
+        <div class="col-span-12 lg:col-span-9">
+            <div class="flex min-w-0 flex-col rounded-xl border border-white/5 bg-slate-800 text-slate-200 shadow-xs p-4">
                 <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
                     <h2 class="text-base font-semibold mb-0">
-                        <i class="bi bi-bank mr-1"></i>
+                        <svg class="inline-block size-4 shrink-0 align-[-0.2em] mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" /></svg>
                         Última busca de @(Usuarios.First(x => x.IdUser == IdSelecionado).Nome)
-                        <span class="badge text-bg-secondary ml-1">@Eventos.Count eventos</span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-white/10 text-slate-300 ring-1 ring-white/15 ml-1">@Eventos.Count eventos</span>
                     </h2>
                     <div class="flex items-center gap-2">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <input type="radio" class="btn-check" name="filtroTipo" id="tipoTodos" value="" checked>
-                            <label class="btn btn-outline-light" for="tipoTodos">Todos</label>
-
-                            <input type="radio" class="btn-check" name="filtroTipo" id="tipoBruto" value="BRUTO">
-                            <label class="btn btn-outline-warning" for="tipoBruto">BRUTO</label>
-
-                            <input type="radio" class="btn-check" name="filtroTipo" id="tipoSalvo" value="SALVO">
-                            <label class="btn btn-outline-success" for="tipoSalvo">SALVO</label>
+                        <div class="inline-flex gap-1 rounded-lg p-1 bg-white/5 ring-1 ring-white/10" role="radiogroup">
+                            <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 has-focus-visible:ring-2 has-focus-visible:ring-sky-400 has-checked:bg-white/10 has-checked:text-white"><input type="radio" class="sr-only" name="filtroTipo" id="tipoTodos" value="" checked>Todos</label>
+                            <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 has-focus-visible:ring-2 has-focus-visible:ring-sky-400 has-checked:bg-white/10 has-checked:text-amber-300"><input type="radio" class="sr-only" name="filtroTipo" id="tipoBruto" value="BRUTO">BRUTO</label>
+                            <label class="cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 has-focus-visible:ring-2 has-focus-visible:ring-sky-400 has-checked:bg-white/10 has-checked:text-emerald-400"><input type="radio" class="sr-only" name="filtroTipo" id="tipoSalvo" value="SALVO">SALVO</label>
                         </div>
-                        <a class="btn btn-sm btn-outline-info" href="/Admin/Pluggy?handler=Baixar&u=@IdSelecionado">
-                            <i class="bi bi-download mr-1"></i> Baixar tudo
+                        <a class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-sky-400 text-sky-400 hover:bg-sky-400/10" href="/Admin/Pluggy?handler=Baixar&u=@IdSelecionado">
+                            <svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg> Baixar tudo
                         </a>
                     </div>
                 </div>
 
                 @if (Eventos.Count == 0)
                 {
-                    <p class="text-slate-500 text-sm mb-0">Arquivo vazio ou sendo escrito neste momento.</p>
+                    <p class="text-slate-400 text-sm mb-0">Arquivo vazio ou sendo escrito neste momento.</p>
                 }
 
                 <div class="grid gap-2" id="listaEventos">
@@ -162,21 +157,21 @@ else
                         <details class="evento border border-slate-500/25 rounded-md"
                                  data-tipo="@evento.Tipo" data-indice="@evento.Indice">
                             <summary class="px-4 py-2 flex items-center gap-2 flex-wrap" style="cursor: pointer;">
-                                <span class="badge @ClasseDoTipo(evento.Tipo)">@evento.Tipo</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap @ClasseDoTipo(evento.Tipo)">@evento.Tipo</span>
                                 <span class="font-semibold">@evento.Operacao</span>
-                                <code class="text-sky-600 text-sm">@evento.Chave</code>
-                                <span class="ml-auto text-sm text-slate-500">
+                                <code class="text-sky-400 text-sm">@evento.Chave</code>
+                                <span class="ml-auto text-sm text-slate-400">
                                     @Fuso.ParaLocal(evento.Momento).ToString("HH:mm:ss") · @Tamanho(evento.Bytes)
                                 </span>
                             </summary>
                             <div class="px-4 pb-4">
                                 @if (evento.Nota is { Length: > 0 })
                                 {
-                                    <p class="text-sm text-slate-500 border-l border-slate-600 pl-2 mb-2">@evento.Nota</p>
+                                    <p class="text-sm text-slate-400 border-l border-slate-600 pl-2 mb-2">@evento.Nota</p>
                                 }
                                 <div class="flex justify-end mb-1">
-                                    <button class="btn btn-sm btn-outline-light btn-copiar" type="button">
-                                        <i class="bi bi-clipboard mr-1"></i> Copiar JSON
+                                    <button class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-3 py-1.5 text-xs border border-white/40 text-slate-100 hover:bg-white/10 acao-copiar" type="button">
+                                        <svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" /></svg> Copiar JSON
                                     </button>
                                 </div>
                                 <pre class="log-viewer mb-0 conteudo">Abrindo…</pre>
@@ -226,12 +221,12 @@ else
                     });
             });
 
-            $('#listaEventos').on('click', '.btn-copiar', function () {
+            $('#listaEventos').on('click', '.acao-copiar', function () {
                 var botao = this;
                 var txt = $(this).closest('details').find('.conteudo').text();
                 navigator.clipboard.writeText(txt).then(function () {
                     var antes = botao.innerHTML;
-                    botao.innerHTML = '<i class="bi bi-check2 mr-1"></i> Copiado';
+                    botao.innerHTML = '<svg class="inline-block size-4 shrink-0 align-[-0.2em]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg> Copiado';
                     setTimeout(function () { botao.innerHTML = antes; }, 1500);
                 });
             });

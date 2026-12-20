@@ -19,32 +19,27 @@
 <body class="flex flex-col min-h-screen">
 
 <header>
-    <nav class="navbar navbar-expand bg-white border-b shadow-sm">
-        <div class="container">
-            <a class="navbar-brand font-display text-xl font-bold text-slate-900" asp-area="" asp-page="/Index">FinTrack</a>
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" asp-area="" asp-page="/Index">Home</a>
-                </li>
-            </ul>
+    <nav class="border-b border-slate-200 bg-white shadow-sm">
+        <div class="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <a class="font-display text-xl font-bold text-slate-900 no-underline hover:no-underline" asp-area="" asp-page="/Index">FinTrack</a>
+            <a class="text-sm font-medium text-slate-600 no-underline hover:text-slate-900 hover:no-underline" asp-area="" asp-page="/Index">Home</a>
         </div>
     </nav>
 </header>
 
-<div class="container grow">
+<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 grow">
     <main role="main" class="py-6">
         @RenderBody()
     </main>
 </div>
 
-<footer class="border-t text-slate-500 text-sm py-4">
-    <div class="container">
+<footer class="border-t border-slate-200 text-slate-500 text-sm py-4">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         &copy; 2026 - FinTrack
     </div>
 </footer>
 
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>
 
 @await RenderSectionAsync("Scripts", required: false)

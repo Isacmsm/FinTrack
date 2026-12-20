@@ -54,7 +54,7 @@
 <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Faturas</h1>
 <p class="text-slate-500 mt-1">Valores vindos direto da Pluggy — os mesmos do Meu Pluggy</p>
 
-<div class="alert alert-secondary py-2 px-4 text-sm mt-4 mb-0">
+<div class="rounded-xl border border-slate-200 bg-slate-50 text-slate-600 py-2 px-4 text-sm mt-4 mb-0">
     Cada fatura é um ciclo de fechamento do cartão. O pagamento entra na fatura fechada mais recente que ainda
     tinha saldo — o que sobra vira adiantamento do ciclo seguinte, e o banco já desconta isso do valor da
     próxima fatura. Faturas marcadas como <strong>prevista</strong> ainda não foram fechadas pelo banco:
@@ -66,8 +66,8 @@
     {
         var (textoStatus, classeStatus) = fatura.StatusPagamento is { Length: > 0 } s ? FaturaCalculadora.BadgeStatusPagamento(s) : ("", "");
 
-        <details class="card shadow-sm" open="@(fatura.Estado == EstadoFatura.Aberta ? "open" : null)">
-            <summary class="card-header bg-white flex items-center justify-between flex-wrap gap-2" style="cursor: pointer;">
+        <details class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm" open="@(fatura.Estado == EstadoFatura.Aberta ? "open" : null)">
+            <summary class="border-b border-slate-100 px-5 py-4 flex items-center justify-between flex-wrap gap-2" style="cursor: pointer;">
                 <span class="flex items-center gap-2 flex-wrap">
                     <span class="font-semibold">@fatura.ContaNome</span>
                     <span class="text-slate-500">·</span>
@@ -76,20 +76,23 @@
                     @switch (fatura.Estado)
                     {
                         case EstadoFatura.Aberta:
-                            <span class="badge text-bg-primary">Em aberto</span>
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-primaria-600 text-white">Em aberto</span>
                             <span class="text-slate-500 text-sm">fecha @fatura.DataFechamento.ToString("dd/MM")</span>
                             break;
 
                         case EstadoFatura.Futura:
-                            <span class="badge text-bg-light border text-slate-500">Futura</span>
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 border text-slate-500">Futura</span>
                             break;
 
                         default:
-                            <span class="badge text-bg-light border">Fechada</span>
-                            <span class="badge @classeStatus">@textoStatus</span>
+                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 border">Fechada</span>
+                            @if (textoStatus.Length > 0)
+                            {
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap @classeStatus">@textoStatus</span>
+                            }
                             @if (fatura.EmAtraso)
                             {
-                                <span class="badge text-bg-danger">Vencida</span>
+                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-red-100 text-red-700">Vencida</span>
                             }
                             @if (fatura.ValorMinimo is decimal minimo && minimo > 0)
                             {
@@ -100,7 +103,7 @@
 
                     @if (!fatura.TemFaturaOficial)
                     {
-                        <span class="badge text-bg-light border text-slate-500">prevista</span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 border text-slate-500">prevista</span>
                     }
                 </span>
                 <span class="font-bold text-red-600">@fatura.ValorTotal.ToString("C", culturaBr)</span>
@@ -121,8 +124,8 @@
                         <span class="font-semibold ml-2">= Falta: @fatura.SaldoRestante.ToString("C", culturaBr)</span>
                     }
                 </div>
-                <table class="table table-sm align-middle mb-0 border-b">
-                    <tbody>
+                <table class="w-full text-sm text-slate-700 align-middle mb-0 border-b">
+                    <tbody class="[&>tr:last-child>*]:border-b-0">
                         @* O rótulo vem de qual lista o pagamento veio, não de comparar
                            valores: adiantamento e pagamento podem coincidir em data e
                            valor, e aí um Contains marcaria os dois iguais. *@
@@ -132,15 +135,15 @@
                                 .OrderBy(x => x.Item1.Data))
                         {
                             <tr>
-                                <td class="text-slate-500" style="width: 110px;">@pagamento.Data.ToString("dd/MM/yyyy")</td>
-                                <td>@(adiantado ? "Pagamento adiantado (antes do fechamento)" : "Pagamento da fatura")</td>
-                                <td class="text-right text-emerald-600 font-semibold" style="width: 140px;">+ @pagamento.Valor.ToString("C", culturaBr)</td>
+                                <td class="px-2 py-1.5 border-b border-slate-100 text-slate-500" style="width: 110px;">@pagamento.Data.ToString("dd/MM/yyyy")</td>
+                                <td class="px-2 py-1.5 border-b border-slate-100">@(adiantado ? "Pagamento adiantado (antes do fechamento)" : "Pagamento da fatura")</td>
+                                <td class="px-2 py-1.5 border-b border-slate-100 text-right text-emerald-600 font-semibold" style="width: 140px;">+ @pagamento.Valor.ToString("C", culturaBr)</td>
                             </tr>
                         }
                     </tbody>
                 </table>
             }
-            <div class="table-responsive">
+            <div class="first:rounded-t-[inherit] last:rounded-b-[inherit] overflow-x-auto">
                 @if (fatura.Transacoes.Count == 0)
                 {
                     <p class="text-slate-500 text-sm text-center py-4 mb-0 px-4">
@@ -150,21 +153,21 @@
                 }
                 else
                 {
-                    <table class="table table-sm align-middle mb-0">
-                        <tbody>
+                    <table class="w-full text-sm text-slate-700 align-middle mb-0">
+                        <tbody class="[&>tr:last-child>*]:border-b-0">
                             @foreach (var transacao in fatura.Transacoes)
                             {
                                 var despesa = transacao.IdCategoriaNavigation.Tipo;
                                 <tr>
-                                    <td class="text-slate-500" style="width: 110px;">@transacao.Data.ToString("dd/MM/yyyy")</td>
-                                    <td>
+                                    <td class="px-2 py-1.5 border-b border-slate-100 text-slate-500" style="width: 110px;">@transacao.Data.ToString("dd/MM/yyyy")</td>
+                                    <td class="px-2 py-1.5 border-b border-slate-100">
                                         @(transacao.MerchantNome ?? transacao.Desc)
                                         @if (transacao.PluggyParcelaTotal is int total && total > 1)
                                         {
-                                            <span class="badge text-bg-light border ml-1">parcela @transacao.PluggyParcelaAtual/@total</span>
+                                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-slate-100 text-slate-700 border ml-1">parcela @transacao.PluggyParcelaAtual/@total</span>
                                         }
                                     </td>
-                                    <td class="text-right font-semibold @(despesa ? "text-red-600" : "text-emerald-600")" style="width: 140px;">
+                                    <td class="px-2 py-1.5 border-b border-slate-100 text-right font-semibold @(despesa ? "text-red-600" : "text-emerald-600")" style="width: 140px;">
                                         @((despesa ? "- " : "+ "))@transacao.Valor.ToString("C", culturaBr)
                                         @if (transacao.MoedaOriginalCodigo is not null)
                                         {
@@ -194,8 +197,8 @@
     }
     @if (Faturas.Count == 0)
     {
-        <div class="card shadow-sm">
-            <div class="card-body text-slate-500 text-sm text-center py-6">
+        <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="flex-auto px-5 py-6 text-center text-sm text-slate-500">
                 Nenhuma fatura sincronizada ainda. Clique em Buscar/Atualizar em
                 <a asp-page="/App/Configuracoes/Pluggy" class="no-underline">Meu Pluggy</a> pra importar.
             </div>

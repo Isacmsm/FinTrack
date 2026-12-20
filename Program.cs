@@ -189,7 +189,7 @@ if (!app.Environment.IsDevelopment())
     scope.ServiceProvider.GetRequiredService<FinTrackDbContext>().Database.Migrate();
 }
 
-// Bootstrap do primeiro Operador: não existe página de registro pro painel
+// Criação do primeiro Operador: não existe página de registro pro painel
 // /admin de propósito (ver Models/Operador.cs), então a única conta nasce
 // daqui, a partir de "Admin:Email"/"Admin:SenhaInicial" na configuração. Só
 // roda se a tabela estiver vazia e a configuração estiver presente — sem ela,

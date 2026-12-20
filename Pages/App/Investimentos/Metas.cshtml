@@ -162,25 +162,25 @@
         <h1 class="font-display text-3xl font-bold text-slate-900 mb-0">Metas</h1>
         <p class="text-slate-500 mt-1 mb-0">Progresso puxado direto do saldo sincronizado em Aplicações</p>
     </div>
-    <button type="button" class="btn btn-primary whitespace-nowrap" onclick="abrirModalNovo()">+ Nova meta</button>
+    <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700 whitespace-nowrap" onclick="abrirModalNovo()">+ Nova meta</button>
 </div>
 
 @if (!TemSincronizacao)
 {
-    <div class="alert alert-warning py-2 px-4 text-sm">
+    <div class="mb-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 py-2 px-4 text-sm">
         Nenhum investimento sincronizado ainda. Conecte uma conta em
         <a href="/App/Configuracoes/Pluggy">Configurações &gt; Pluggy</a> pra que o progresso das metas seja calculado.
     </div>
 }
 
-<div class="alert alert-danger py-2 px-4 text-sm d-none" id="erroGeral"></div>
+<div class="mb-4 rounded-xl border border-red-200 bg-red-50 text-red-700 hidden py-2 px-4 text-sm" id="erroGeral"></div>
 
-<div class="row g-3">
+<div class="grid grid-cols-12 gap-4">
     @foreach (var meta in Metas)
     {
-        <div class="col-md-6 col-xl-4">
-            <div class="card shadow-sm h-full">
-                <div class="card-body">
+        <div class="col-span-12 md:col-span-6 xl:col-span-4">
+            <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm h-full">
+                <div class="flex-auto p-5">
                     <div class="flex justify-between items-start mb-2">
                         <div>
                             <h6 class="font-semibold mb-0">@meta.Nome</h6>
@@ -194,18 +194,18 @@
                             }
                         </div>
                         <div>
-                            <button type="button" class="btn btn-sm btn-link text-slate-500 p-0 mr-2 btn-editar-meta"
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-slate-500 p-0 mr-2 acao-editar-meta"
                                     data-id="@meta.Id"
                                     data-nome="@meta.Nome"
                                     data-valor-alvo="@meta.ValorAlvo.ToString(CultureInfo.InvariantCulture)"
                                     data-data-alvo="@(meta.DataAlvo?.ToString("yyyy-MM-dd"))"
                                     data-tipo-scope="@meta.TipoScope">Editar</button>
-                            <button type="button" class="btn btn-sm btn-link text-red-600 p-0 btn-excluir-meta" data-id="@meta.Id">Excluir</button>
+                            <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 text-xs hover:underline text-red-600 p-0 acao-excluir-meta" data-id="@meta.Id">Excluir</button>
                         </div>
                     </div>
 
-                    <div class="progress mb-2" style="height: 8px;">
-                        <div class="progress-bar @(meta.Atingida ? "bg-emerald-500" : "bg-emerald-600")" style="width: @meta.Percentual%;"></div>
+                    <div class="flex h-2 overflow-hidden rounded-full bg-slate-100 mb-2">
+                        <div class="h-full rounded-full transition-[width] duration-500 @(meta.Atingida ? "bg-emerald-500" : "bg-emerald-600")" style="width: @meta.Percentual%;"></div>
                     </div>
 
                     <div class="flex justify-between text-sm mb-1">
@@ -215,7 +215,7 @@
 
                     @if (meta.Atingida)
                     {
-                        <span class="badge text-bg-success">Meta atingida</span>
+                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap bg-emerald-100 text-emerald-800">Meta atingida</span>
                     }
                     else if (meta.DataAlvo is null)
                     {
@@ -239,67 +239,63 @@
     }
     @if (Metas.Count == 0)
     {
-        <div class="col-12">
-            <div class="card shadow-sm">
-                <div class="card-body text-center text-slate-500 py-6">Nenhuma meta cadastrada</div>
+        <div class="col-span-12">
+            <div class="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white shadow-sm">
+                <div class="flex-auto px-5 py-6 text-center text-slate-500">Nenhuma meta cadastrada</div>
             </div>
         </div>
     }
 </div>
 
 <!-- Modal de criação/edição -->
-<div class="modal fade" id="modalMeta" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            @Html.AntiForgeryToken()
-            <div class="modal-header">
-                <h5 class="modal-title" id="tituloModalMeta">Nova meta</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+<dialog id="modalMeta" class="m-auto w-[calc(100%-2rem)] max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-sm">
+    @Html.AntiForgeryToken()
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+        <h5 class="mb-0 font-display text-lg font-semibold text-slate-900" id="tituloModalMeta">Nova meta</h5>
+        <button type="button" class="-m-1.5 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600" data-fechar-modal aria-label="Fechar"><svg class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+    </div>
+    <div class="px-6 py-5">
+        <input type="hidden" id="metaId" />
+
+        <div class="mb-4">
+            <label for="metaNome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome</label>
+            <input type="text" id="metaNome" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="Ex.: Reserva de emergência" />
+            <span class="hidden erro-input text-red-600 text-sm" id="erroNome"></span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-4 mb-4">
+            <div class="col-span-6">
+                <label for="metaValorAlvo" class="mb-1.5 block text-sm font-medium text-slate-700">Valor alvo</label>
+                <input type="number" step="0.01" min="0" id="metaValorAlvo" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" placeholder="0,00" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroValorAlvo"></span>
             </div>
-            <div class="modal-body">
-                <input type="hidden" id="metaId" />
-
-                <div class="mb-4">
-                    <label for="metaNome" class="form-label">Nome</label>
-                    <input type="text" id="metaNome" class="form-control" placeholder="Ex.: Reserva de emergência" />
-                    <span class="erro-input text-red-600 text-sm d-none" id="erroNome"></span>
-                </div>
-
-                <div class="row g-3 mb-4">
-                    <div class="col-6">
-                        <label for="metaValorAlvo" class="form-label">Valor alvo</label>
-                        <input type="number" step="0.01" min="0" id="metaValorAlvo" class="form-control" placeholder="0,00" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroValorAlvo"></span>
-                    </div>
-                    <div class="col-6">
-                        <label for="metaDataAlvo" class="form-label">Prazo (opcional)</label>
-                        <input type="date" id="metaDataAlvo" class="form-control" />
-                        <span class="erro-input text-red-600 text-sm d-none" id="erroDataAlvo"></span>
-                    </div>
-                </div>
-
-                <div class="mb-4">
-                    <label for="metaTipoScope" class="form-label">Considerar apenas (opcional)</label>
-                    <select id="metaTipoScope" class="form-select">
-                        <option value="">Todos os investimentos</option>
-                        @foreach (var (tipo, titulo) in TituloTipo)
-                        {
-                            <option value="@tipo">@titulo</option>
-                        }
-                    </select>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-primary" id="btnSalvarMeta" onclick="salvarMeta()">Salvar</button>
+            <div class="col-span-6">
+                <label for="metaDataAlvo" class="mb-1.5 block text-sm font-medium text-slate-700">Prazo (opcional)</label>
+                <input type="date" id="metaDataAlvo" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm" />
+                <span class="hidden erro-input text-red-600 text-sm" id="erroDataAlvo"></span>
             </div>
         </div>
+
+        <div class="mb-4">
+            <label for="metaTipoScope" class="mb-1.5 block text-sm font-medium text-slate-700">Considerar apenas (opcional)</label>
+            <select id="metaTipoScope" class="block w-full border border-slate-300 bg-white shadow-xs focus:border-primaria-500 focus:outline-none focus:ring-3 focus:ring-primaria-500/20 disabled:bg-slate-100 rounded-lg px-3 py-2 text-sm pr-8">
+                <option value="">Todos os investimentos</option>
+                @foreach (var (tipo, titulo) in TituloTipo)
+                {
+                    <option value="@tipo">@titulo</option>
+                }
+            </select>
+        </div>
     </div>
-</div>
+    <div class="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-slate-100 text-slate-700 hover:bg-slate-200" data-fechar-modal>Cancelar</button>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors disabled:opacity-50 px-4 py-2 text-sm bg-primaria-600 text-white shadow-xs hover:bg-primaria-700" id="btnSalvarMeta" onclick="salvarMeta()">Salvar</button>
+    </div>
+</dialog>
 
 @section Scripts {
     <script>
-        const modalMeta = new bootstrap.Modal(document.getElementById('modalMeta'));
+        const modalMeta = criarModal('modalMeta');
 
         function token() {
             return $('input[name="__RequestVerificationToken"]').first().val();
@@ -327,12 +323,12 @@
             modalMeta.show();
         }
 
-        $(document).on('click', '.btn-editar-meta', function () {
+        $(document).on('click', '.acao-editar-meta', function () {
             const $btn = $(this);
             abrirModalEditar($btn.data('id'), $btn.data('nome'), $btn.data('valor-alvo'), $btn.data('data-alvo'), $btn.data('tipo-scope'));
         });
 
-        $(document).on('click', '.btn-excluir-meta', function () {
+        $(document).on('click', '.acao-excluir-meta', function () {
             excluirMeta($(this).data('id'));
         });
 
